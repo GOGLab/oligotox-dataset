@@ -1,0 +1,4 @@
+# Every file is committed and checked out byte for byte. The data files are the committed blobs of the
+# curation repository and their checksums are published in data/MANIFEST.csv, so no line-ending conversion
+# may touch them.
+* -text
