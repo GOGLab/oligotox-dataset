@@ -166,15 +166,18 @@ def engineer(row, recompute=False):
     modality = str(row.get("modality", "")).lower()
     f = {}
 
-    if recompute:
-        f["sequence_length_nt"] = seq_length(seq)
-        f["gc_content_pct"] = gc_content_pct(seq)
-        f["cpg_count"] = cpg_count(seq)
-        f["cpg_density"] = cpg_count(seq) / max(seq_length(seq), 1)
-        f["gu_rich_motif_count"] = gu_rich_motif_count(seq)
-    else:
-        for c in STORED:
-            f[c] = num(row.get(c))
+    # Each of these five is computed from the sequence unless the input supplies it. The released dataset
+    # supplies only sequence_length_nt, which it keeps because the six rows whose sequence carries
+    # modification notation cannot be measured by counting characters.
+    derived = {
+        "sequence_length_nt": lambda: seq_length(seq),
+        "gc_content_pct": lambda: gc_content_pct(seq),
+        "cpg_count": lambda: cpg_count(seq),
+        "cpg_density": lambda: cpg_count(seq) / max(seq_length(seq), 1),
+        "gu_rich_motif_count": lambda: gu_rich_motif_count(seq),
+    }
+    for c, compute in derived.items():
+        f[c] = compute() if (recompute or row.get(c, "") == "") else num(row.get(c))
 
     f["u_fraction_rna"] = u_fraction_rna(seq, sugar)
     f["g_in_u_context"] = g_in_u_context(seq)
