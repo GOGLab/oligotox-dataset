@@ -64,6 +64,18 @@ df = m.merge(o, on="oligo_id", how="left", suffixes=("", "_construct"))
 
 Every file is UTF-8 CSV with a header row. Nothing needs a special reader, and no file is compressed.
 
+## Check it yourself
+
+```bash
+python scripts/verify.py
+```
+
+Standard library only, nothing to install. It recomputes the published figures from the files in this
+repository and prints each one beside what the documents claim: the manifest's 29 checksums, the row counts
+per endpoint, the human and animal totals, that every split file re-adds to its parent exactly, the construct
+and sequence counts, the 258 doses marked TBD, and that the immunotoxicity table carries no outcome column. It
+ends by naming the figures it does **not** recompute, and why.
+
 ## How to read a row
 
 Each row carries where it came from and what may be done with it.
