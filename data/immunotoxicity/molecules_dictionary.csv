@@ -22,11 +22,11 @@ leakage_group,grouping,Decision N layer 4. Conservative validation grouping: tra
 identity_unique_in_family,audit,0 where this construct cannot be told apart from another sharing its sequence. Decision N: 'audit accidental identity merges'.
 identity_collides_with,audit,"The compound_id(s) it collides with, if any."
 tu_fold_permitted,audit,0 on every row. Decision N: T/U conversion only where verified as alternative notation for the same construct; never on spelling alone.
-row_class,governance,"EMPIRICAL_OBSERVATION, or REFERENCE_CONTROL_METADATA for the 2 uncited synthetic controls German rules are not empirical observations."
+row_class,governance,"EMPIRICAL_OBSERVATION, or REFERENCE_CONTROL_METADATA for the 2 uncited synthetic controls the team rules are not empirical observations."
 model_training_eligible,governance,0 on every row. Nothing here is training-eligible.
 endotoxin_level,characterization,Measured endotoxin. NOT_REPORTED on every row.
 endotoxin_unit,characterization,Unit for endotoxin_level. NOT_REPORTED.
 endotoxin_method,characterization,Assay used. NOT_REPORTED.
-endotoxin_status,characterization,"NOT_REPORTED_DOCUMENTED_CONFOUNDER. German 12 Nov: missing endotoxin information is a documented confounder, not evidence of absence."
+endotoxin_status,characterization,"NOT_REPORTED_DOCUMENTED_CONFOUNDER. The team 12 Nov: missing endotoxin information is a documented confounder, not evidence of absence."
 source_check,provenance,What is known about the cited paper. NOT_VERIFIED (109 rows): not checked against the paper. CITED_PAPER_IS_A_REVIEW (8): the paper reports no experiment of its own. NO_SOURCE_SYNTHETIC_CONTROL (2): no paper is cited.
 release_form,governance,Constant. This copy holds molecules only; no outcome of any kind is released.
