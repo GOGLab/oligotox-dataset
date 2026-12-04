@@ -1,7 +1,8 @@
 # OligoTox dataset
 
-Open, machine-readable dataset of oligonucleotide (ASO and siRNA) toxicity, curated from the published and
-regulatory record, with the source and rights recorded for every row.
+**Submitted by GOG Digital Lab** (going forward, "the team"). Open, machine-readable dataset of
+oligonucleotide (ASO and siRNA) toxicity, curated from the published and regulatory record, with the source
+and rights recorded for every row.
 
 Nothing here is a new experiment. Every observation was read out of a paper, a regulatory document, a drug
 label, a trial registry or an adverse-event database, and carries a citation to the exact place it came from.
@@ -11,73 +12,78 @@ label, a trial registry or an adverse-event database, and carries a citation to 
 | | |
 |---|---:|
 | Graded or measured observations | **6,565** |
-| — of which the five fully-reported endpoints | 6,485 |
-| — of which chronic CNS lineage B | 80 |
-| Observations carrying an oligonucleotide sequence | 4,290 (65.3%) |
-| Observations carrying a numeric outcome value | 4,544 |
+| — whose subject is human | **4,231** |
+| — of those, from human laboratory systems | **1,034** |
+| — of those, sequence-backed and carrying a numeric outcome | **297** |
+| Observations whose subject is an animal | **2,299** |
+| Observations whose subject is not determined | 35 |
 | Distinct constructs | **854**, carrying **455** distinct nucleotide strings |
 | — sequences with an identity method on record | 81 (17.8%) |
-| Observations from human laboratory systems | 1,034 (15.8%) |
-| — sequence-backed, with a numeric outcome: the modelling core | **297** |
 
-Immunotoxicity ships separately as **119 molecules without outcomes**, and its constructs and sequences are
-included in the 854 and the 455. Why, and what that means, is in [docs/](docs/).
+**297 is the number to judge this dataset by.** It is the count of observations that are human in vitro, carry
+a disclosed sequence and carry a numeric outcome. The 4,231 human rows are not 4,231 experiments on human
+cells: most are clinical records, labels or adverse-event reports, which are real evidence of a different
+kind. The animal rows are offered as the supplement the Challenge permits, in their own files so that no one
+has to discover them inside a larger number.
 
-**297 is the honest headline.** It is the number of observations that are human in vitro, carry a disclosed
-sequence and carry a numeric outcome — 4.5% of 6,565. The rest is real evidence and is released and cited, but
-a dataset presented as 6,565 human in-vitro measurements would be misdescribed.
+Immunotoxicity ships separately as **119 molecules without outcomes**; its constructs and sequences are
+included in the 854 and the 455. [`data/immunotoxicity/DECLARATION.md`](data/immunotoxicity/DECLARATION.md)
+says why.
 
 ## What is inside
 
-| | |
-|---|---|
-| `data/` | one folder per endpoint: constructs, measurements and row-level rights, as UTF-8 CSV |
-| `data/MANIFEST.csv` | every file with its row count, columns, checksum and which rows count in the 6,565 |
-| `data/dictionary/` | the schema, the controlled vocabularies, and how absence is encoded |
-| `docs/` | the narrative, the methodology, the public access and dissemination plan, and the per-endpoint documents |
-| `scripts/` | `verify.py` and the scripts that compute the published figures |
+```
+data/
+  README.md          start here: the counts, the file layout, how absence is written, the rights position
+  MANIFEST.csv       every file with its rows, columns, checksum, origin commit and whether it counts in the 6,565
+  thrombocytopenia/  oligos.csv  measurements.csv  measurements_human.csv  measurements_animal.csv
+                     measurements_undetermined.csv  row_rights.csv
+  coagulopathy/      oligos.csv  measurements.csv + the same three views
+  kidney/            oligos.csv  measurements.csv  measurements_human.csv  measurements_animal.csv  row_rights.csv
+  hydrocephalus/     oligos.csv  measurements.csv  measurements_human.csv  measurements_animal.csv  row_rights.csv
+  hepatic/           constructs.csv  observations_human.csv  observations_animal.csv
+  chronic-cns-lineage-b/  measurements.csv
+  immunotoxicity/    molecules.csv  molecules_dictionary.csv  DECLARATION.md
+contrib/             complementary tools, not part of the submitted dataset
+```
 
-*TODO: fill in once the files are committed.*
+Each endpoint holds one row per construct and one row per observation, joined on `oligo_id`. Where a
+measurement table mixes subjects it ships three ways: the table as frozen, and the same rows split into
+`_human` and `_animal` files, with `_undetermined` where such rows exist. The split is a view — every row
+appears in exactly one part, and the parts re-add to the parent exactly.
 
 ## Quick start
 
 ```python
 import pandas as pd
 
-m = pd.read_csv("data/thrombocytopenia/measurements.csv")
-o = pd.read_csv("data/thrombocytopenia/oligos.csv")
-df = m.merge(o, on="oligo_id", how="left")
+m = pd.read_csv("data/thrombocytopenia/measurements_human.csv")   # 1,453 human rows
+o = pd.read_csv("data/thrombocytopenia/oligos.csv")               # one row per construct
+df = m.merge(o, on="oligo_id", how="left", suffixes=("", "_construct"))
 ```
 
-*TODO: confirm the join key and the file names against the committed files.*
-
-Every figure in the documents can be recomputed from the files in this repository:
-
-```bash
-python scripts/verify.py
-```
-
-*TODO: port the verification gate to read the published CSVs instead of the working repository.*
+Every file is UTF-8 CSV with a header row. Nothing needs a special reader, and no file is compressed.
 
 ## How to read a row
 
 Each row carries where it came from and what may be done with it.
 
-- **Provenance:** the source, the exact locus inside it, the retrieval date and a checksum of the source file.
-- **Rights:** a per-row classification of what the rights holder declares.
-- **Absence:** recorded explicitly. A blank is never a zero, and the vocabularies differ between endpoints,
-  which is stated rather than harmonised away.
+- **Provenance** — `source_id` and `source_ref` name the document, `source_location` the exact place inside
+  it, with a retrieval date and a checksum of the source file.
+- **Identity** — `oligo_id` joins an observation to its construct. Constructs are never merged on sequence or
+  alias alone.
+- **Rights** — recorded per row, in each endpoint's `row_rights.csv` where it has one.
+- **Absence** — always written out: `TBD` where the source states a value nobody could read, `NOT_REPORTED`
+  where the source states none, `NOT_APPLICABLE` where the question does not arise, and an observed zero
+  where zero was measured.
 
-**A rights classification is a record, not a clearance.** It states the licence the rights holder declares,
-read from the source's own licence field. It asserts no fair-use conclusion and clears no row for release.
-Rows whose basis is unresolved ship flagged rather than cleared or withdrawn.
-
-*TODO: name the actual columns.*
+**A rights classification is a record, not a clearance.** It states the licence declared at the source. It
+asserts no fair-use conclusion and clears no row for release.
 
 ## What this dataset will not support
 
 - **No clinical prediction.** Nothing here is validated for prospective human risk assessment.
-- **No inference of human outcomes from animal data.** The two are kept as distinct populations and never pooled.
+- **No inference of human outcomes from animal data.** The two are kept as distinct populations, never pooled.
 - **No concentration–response modelling at present.** Dose series exist in the literature but are published as
   figures; digitised values are released as estimates, not measurements.
 - **No stereochemistry modelling.** The field is constant across the dataset.
@@ -91,9 +97,9 @@ Rows whose basis is unresolved ship flagged rather than cleared or withdrawn.
 
 ## How to cite
 
-*TODO: DOI, once the archival deposit is made.*
+*A DOI follows, once the archival deposit is made.*
 
 ## Origin
 
-Prepared as a Phase 2 submission to the NIH/NCATS OligoTox Open Data Challenge. It is not endorsed by, and does
-not represent the views of, NIH or NCATS.
+Prepared as a Phase 2 submission to the NIH/NCATS OligoTox Open Data Challenge. It is not endorsed by, and
+does not represent the views of, NIH or NCATS.

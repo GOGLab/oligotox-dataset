@@ -1,0 +1,32 @@
+column,group,description
+compound_id,identifier,"Row key. Some keys contain a receptor name or 'neg' from curation. They are labels, not outcomes."
+compound_name,identifier,Name or ISIS number. Activity annotations that curation had added to the name are removed.
+source_paper,provenance,"Author_Year citation key. 'standard' marks the two synthetic controls, which have no source."
+pubmed_id,provenance,"PMID, integer. Blank where no source exists."
+modality,identity,"ASO, siRNA, ssRNA, CpG-ODN, oligo."
+sequence_5to3,identity,"Sequence 5'->3'. May carry per-residue modification notation (m=2'OMe, +=LNA, -=linkage); see sequence_is_strict_acgtu."
+sequence_is_strict_acgtu,quality,1 if sequence_5to3 is plain ACGTU; 0 on the 6 rows carrying modification notation inside the sequence string.
+backbone_chemistry,identity,"PS or PO. 12 rows that held a sugar value were set to PO in V7 by inference -- flagged, verify."
+ps_fraction_pct,identity,Percent of linkages phosphorothioate.
+sugar_modification,identity,"unmodified_DNA, unmodified_RNA, 2OMe, MOE, LNA, 2F, deoxy."
+2ome_fraction_pct,identity,Percent of residues 2'-O-methyl. NOTE: V6 also used this column for 2'F and 2'-deoxy on some rows -- see V7 changelog.
+gapmer_design,identity,"Wing-gap-wing architecture, e.g. 3-14-3. Recorded ONLY where curation read it stated; NOT_REPORTED otherwise. Decision N layer 1."
+base_modifications,identity,"Base-level modification and position, e.g. 5-methylcytidine@6. Extracted ONLY where stated; NOT_REPORTED otherwise. Decision N layer 1."
+nucleic_acid_class,grouping,"Decision N layer 3. DNA, RNA, CHIMERIC_DNA_RNA (RNA body with dT overhang), or *_FROM_SUGAR_FIELD where the alphabet carries no T or U."
+sequence_length_nt,derived,As stored by the source curation. See V7_DERIVED_COLUMN_AUDIT.csv: V6/V7 derived columns follow no single definition and are NOT recomputed here.
+palindrome_flag,derived,As stored. Not recomputed.
+derived_features_stale,quality,"1 on the 5 rows whose sequence was corrected in V7, so position-dependent derived values predate the fix."
+identity_key,grouping,Decision N layer 1. Molecular identity: sequence incl. notation + backbone + sugar + fractions + gapmer_design + base_modifications + modality. 118 distinct over the 119 released rows.
+sequence_family,grouping,"Decision N layer 2. Exact sequence match, T/U NOT folded. 98 distinct over the released rows."
+leakage_group,grouping,Decision N layer 4. Conservative validation grouping: transitive closure over shared exact sequence OR shared source paper OR shared 12-nt 5' scaffold. 17 distinct over the released rows; largest holds 48.
+identity_unique_in_family,audit,0 where this construct cannot be told apart from another sharing its sequence. Decision N: 'audit accidental identity merges'.
+identity_collides_with,audit,"The compound_id(s) it collides with, if any."
+tu_fold_permitted,audit,0 on every row. Decision N: T/U conversion only where verified as alternative notation for the same construct; never on spelling alone.
+row_class,governance,"EMPIRICAL_OBSERVATION, or REFERENCE_CONTROL_METADATA for the 2 uncited synthetic controls German rules are not empirical observations."
+model_training_eligible,governance,0 on every row. Nothing here is training-eligible.
+endotoxin_level,characterization,Measured endotoxin. NOT_REPORTED on every row.
+endotoxin_unit,characterization,Unit for endotoxin_level. NOT_REPORTED.
+endotoxin_method,characterization,Assay used. NOT_REPORTED.
+endotoxin_status,characterization,"NOT_REPORTED_DOCUMENTED_CONFOUNDER. German 12 Nov: missing endotoxin information is a documented confounder, not evidence of absence."
+source_check,provenance,What is known about the cited paper. NOT_VERIFIED (109 rows): not checked against the paper. CITED_PAPER_IS_A_REVIEW (8): the paper reports no experiment of its own. NO_SOURCE_SYNTHETIC_CONTROL (2): no paper is cited.
+release_form,governance,Constant. This copy holds molecules only; no outcome of any kind is released.
