@@ -1,0 +1,93 @@
+# OligoTox dataset — start here
+
+**Submitted by GOG Digital Lab** (going forward, "the team"). This file describes what is in the dataset part,
+how much of it is human, and where a value is missing and why. The narrative, the methodology and the public
+access and dissemination plan ship beside it.
+
+Every observation was read out of a published paper, a regulatory document, a drug label, a trial registry or
+an adverse-event database. No new experiment was performed.
+
+## How much of this is human
+
+The Challenge asks for data from human-based systems, with animal and clinical data as what may supplement it.
+That is four different questions, and the dataset answers each one separately rather than letting the largest
+number stand for all of them.
+
+| | rows | |
+|---|---:|---|
+| Observations in the approved scope | **6,565** | everything below is drawn from these |
+| — whose subject is human | **4,231** | includes clinical records, labels and adverse-event reports |
+| — of those, from human laboratory systems | **1,034** | cells, blood and tissue, rather than patients |
+| — of those, sequence-backed and carrying a numeric outcome | **297** | the modelling core |
+| Observations whose subject is an animal | **2,299** | supplementary, and named as such |
+| Observations whose subject is not determined | 35 | neither stated nor inferred |
+
+**297 is the number to judge the dataset by**, and the narrative leads with it for that reason. The 4,231 is
+not 4,231 experiments on human cells: most of the human rows are clinical or post-marketing records, which are
+real evidence of a different kind.
+
+The 35 undetermined rows are `multi_species` 4 and `unspecified` 5 at thrombocytopenia, and `not_determined`
+26 at coagulopathy. Their sources do not say, so neither do we.
+
+## The files
+
+Each endpoint folder holds its constructs, its measurements and its row-level rights.
+
+Where a measurement table mixes subjects, it ships three ways: the table as frozen, and the same rows split
+into `_human` and `_animal` files, with an `_undetermined` file where there are such rows. **The split is a
+view, not a different dataset.** Every row keeps its parent's header and its own values, each row appears in
+exactly one part, and the parts re-add to the parent exactly. `split_by_species.py` builds them from one
+declared column per endpoint — `subject_class` at thrombocytopenia, kidney and hydrocephalus, and
+`species_class` at coagulopathy, which carries its own `species_class_basis` recording how each row was
+decided.
+
+Hepatic already ships human and animal as separate files, and the chronic CNS lineage-B rows are human
+throughout, so neither is split again.
+
+## Where a dose is missing
+
+**258 rows carry `TBD` where a dose belongs** — thrombocytopenia 211, kidney 39, chronic CNS lineage B 8. The
+study states a dose; we could not reach the document to read it.
+
+These rows are kept deliberately. Everything else about them is sound, and this is a gap that someone else can
+close: with the source in hand the value can be filled, and the row then satisfies the exposure criterion it
+currently fails. **If you hold one of those papers, that contribution is welcome and is the single cheapest
+way to make this dataset more useful.**
+
+`TBD` never means zero, and it never means the source is silent. A source that reports no dose at all is
+recorded as `NOT_REPORTED`, which is a different and much larger class — hydrocephalus 1,322, coagulopathy 189
+and hepatic's animal file 160, most of them adverse-event reports and labels, where no dose exists to be
+found.
+
+## How absence is written
+
+Absence is always recorded, never left blank to be guessed at.
+
+| | |
+|---|---|
+| `TBD` | the source states a value; it could not be read |
+| `NOT_REPORTED` | the source does not state it |
+| `NOT_APPLICABLE` | the question does not arise for this row |
+| an observed zero | a measured zero, which is a result and not an absence |
+
+**The vocabularies are not identical across endpoints**, and that is reported rather than harmonised after the
+fact: three endpoints use `TBD`, three use the multi-state set, and immunotoxicity uses `NOT_REPORTED` alone.
+A union across all of them needs a published crosswalk, which does not exist yet. The methodology says so in
+full.
+
+## Rights
+
+Every row carries where it came from and what the rights holder declares about it. **A rights classification
+is a record, not a clearance.** It states the licence declared at the source, read from the source's own
+licence field; it asserts no fair-use conclusion and clears no row for release. Rows whose basis is unresolved
+ship flagged rather than cleared or withdrawn, and the public access and dissemination plan names each such
+class.
+
+Third-party source files are not redistributed. The dataset ships citations, exact loci and checksums, so any
+value can be checked against its original.
+
+## The manifest
+
+`MANIFEST.csv` lists every file with its row and column counts, its origin, the commit it was taken at, its
+SHA-256 and whether its rows count towards the 6,565. The split files are marked as derived from their parent
+and are not counted again.
