@@ -45,6 +45,7 @@ data/
   chronic-cns-lineage-b/  measurements.csv
   immunotoxicity/    molecules.csv  molecules_dictionary.csv  DECLARATION.md
 docs/                the three submission documents, as Markdown and as the printed PDF
+  endpoints/         the fifteen per-endpoint documents: a narrative, a methodology and a plan for each
 scripts/             verify.py, which rechecks the published figures against the published files
 contrib/             complementary tools, not part of the submitted dataset
 ```

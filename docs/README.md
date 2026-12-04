@@ -16,3 +16,10 @@ Markdown is the same text, rendered by the browser rather than paginated.
 
 **Start with the narrative.** Its section 1.2 states the honest headline before any larger number: 297 of the
 6,565 observations meet the Challenge's own core criterion, and the rest is presented as what it is.
+
+## The per-endpoint documents
+
+Each endpoint also wrote its own narrative, methodology and public-access plan while its data were being
+curated — the detail that could not fit into the page limits above. All fifteen are in
+[`endpoints/`](endpoints/), which begins with [its own README](endpoints/README.md): what they are, where
+they are a working document rather than a finished one, and what is deliberately not published there.
