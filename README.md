@@ -44,8 +44,14 @@ data/
   hepatic/           constructs.csv  observations_human.csv  observations_animal.csv
   chronic-cns-lineage-b/  measurements.csv
   immunotoxicity/    molecules.csv  molecules_dictionary.csv  DECLARATION.md
+docs/                the three submission documents, as Markdown and as the printed PDF
+scripts/             verify.py, which rechecks the published figures against the published files
 contrib/             complementary tools, not part of the submitted dataset
 ```
+
+[`docs/narrative.md`](docs/narrative.md) is the place to start reading: what was built, what it shows, and
+what it cannot support. [`docs/methodology.md`](docs/methodology.md) gives how the data were produced, and
+[`docs/padp.md`](docs/padp.md) the licensing, hosting and continuity position.
 
 Each endpoint holds one row per construct and one row per observation, joined on `oligo_id`. Where a
 measurement table mixes subjects it ships three ways: the table as frozen, and the same rows split into
