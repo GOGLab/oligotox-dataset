@@ -86,6 +86,14 @@ class.
 Third-party source files are not redistributed. The dataset ships citations, exact loci and checksums, so any
 value can be checked against its original.
 
+## Who decided what
+
+Several columns record a decision rather than a measurement: which licence basis was adopted, which rows were
+held, when a ruling was made and when it was ratified. **Those columns name the team, not individuals.** Every
+date is kept as recorded, so a two-step — ruled on one date, ratified on another — is still visible; what a
+published row does not say is which member of the team took which step. The curation history, which does
+record that, is not part of this release.
+
 ## The manifest
 
 `MANIFEST.csv` lists every file with its row and column counts, its origin, the commit it was taken at, its

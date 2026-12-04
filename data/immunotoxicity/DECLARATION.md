@@ -1,8 +1,8 @@
 # Immunotoxicity V8: molecules only, with rights metadata declared absent
 
-**Ratified by Oscar, 21 November 2026:** V8 ships with its rights and source metadata declared absent. Relayed
-by Crank the same day and written here on 25 November, because the decision had been taken and recorded in no
-document. **Amended by Gustavo, 29 November 2026:** the released copy holds the molecules and no outcome. This
+**Ratified by the team, 21 November 2026:** V8 ships with its rights and source metadata declared absent. Relayed
+the same day and written here on 25 November, because the decision had been taken and recorded in no
+document. **Amended by the team, 29 November 2026:** the released copy holds the molecules and no outcome. This
 belongs to the **dataset part**, which carries no page limit.
 
 ---
@@ -19,7 +19,7 @@ withheld: the four yes/no labels (`il6_binary`, `tnf_binary`, `ifn_alpha_binary`
 `assay_system`, `species`, `subject_class`, `confidence`, `notes` and `training_exclude`. The names of 53
 compounds lose the activity annotation that curation had added to them.
 
-**Four composition columns are not released either** (Gustavo, 2 December): `gc_content_pct`, `cpg_count`,
+**Four composition columns are not released either** (the team, 2 December): `gc_content_pct`, `cpg_count`,
 `cpg_density` and `gu_rich_motif_count`. Each is arithmetic on the sequence that ships in the same row, so a
 user computes them exactly and in a definition of their own choosing. Checked against the 113 released
 sequences written in plain letters, the stored `gc_content_pct` disagreed with its own sequence on 9 and
@@ -27,14 +27,14 @@ sequences written in plain letters, the stored `gc_content_pct` disagreed with i
 is kept: it agrees on all 113, and it is the only one of the five that cannot be recomputed for the 6 rows
 whose sequence carries modification notation.
 
-**Three rows of the curated 122 are not released** (Gustavo, 29 November): `CpG-B-002`, `nonCpG-001` and
+**Three rows of the curated 122 are not released** (the team, 29 November): `CpG-B-002`, `nonCpG-001` and
 `polyA-001`, all cited to Krieg 1995. The curated table records them as human PBMC. The paper, read on 29
 November, used mouse B cells, and none of the three sequences is printed in it.
 
 ## Why no outcome is released
 
 1. **The labels were derived, not reported.** A rule of May 2026 set them: more than twice the negative control,
-   or above a fixed cutoff. German ruled on 12 November that the rule does not validate the labels.
+   or above a fixed cutoff. The team ruled on 12 November that the rule does not validate the labels.
 2. **A 0 does not say whether the cytokine was tested.** The three cytokine columns hold 276 zeros: 53 are on a
    cytokine the row's own readout names, 134 are on one it does not name, and for 89 the readout says only
    `multi`.
@@ -62,11 +62,11 @@ from, the retrieval address and the checksum.
 ## Why it is a position rather than a gap
 
 1. **No outcome is released,** so the dataset does not invite a redistribution decision about measurements.
-2. **No existing endpoint can supply the fields.** German's three-way separation (internal processing permission,
+2. **No existing endpoint can supply the fields.** The team's three-way separation (internal processing permission,
    scientific model eligibility, public redistribution authorization) cannot be populated for V8 by another
    endpoint, because only an endpoint can speak for its own rows.
 3. **The alternative was offered and declined on cost, not on principle.** The fields could have been built from
-   V8's source papers, which would also have served the outstanding source verification. Oscar chose the
+   V8's source papers, which would also have served the outstanding source verification. The team chose the
    declaration instead. That choice is recorded here so it reads as a decision rather than as an oversight.
 
 ## What the absence does NOT license
@@ -105,7 +105,7 @@ V8 and any reporting-state claim, and it is stated rather than worked around.
 - ~~120 rows are human in vitro.~~ That is what the curated table records. At least 13 of the 120 are not
   supported: the three Krieg rows, the eight Lenert rows and the two synthetic controls.
 
-**Provenance.** Oscar's decision of 21 November 2026, relayed in Crank's note *"For ARIA2: trim the three
-documents to their page limits"* of the same date; Gustavo's decision of 29 November 2026. Every count above
+**Provenance.** The team's decision of 21 November 2026, relayed the same day in a team note asking for the three
+documents to be trimmed to their page limits; the team's decision of 29 November 2026. Every count above
 was measured from `05_DATASET_V8.csv` and from the released copy, not read from a report. The released copy is
 built by `build_v8_release.py` from an explicit list of columns.
