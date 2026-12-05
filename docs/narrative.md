@@ -8,27 +8,27 @@ not restate them.
 ## 0. Scope and rulings this document implements
 
 **Every item this document previously carried as open has been ruled or assigned by the team.**
-A ruling of 14 November sets that the narrative leads with human-derived experimental evidence.
-The rulings of 20 November govern source rights — **ClinicalTrials.gov gets no blanket public-domain
+The team determined that the narrative leads with human-derived experimental evidence.
+The team's rulings govern source rights — **ClinicalTrials.gov gets no blanket public-domain
 classification** and sponsor-submitted provenance is preserved, **EMA** material is reusable **with
 attribution**, and **FDA approval does not** transfer manufacturer authorship or create public
 domain, so the 91 protected label records are preserved — on `confidence` as **inadmissible**
 extraction evidence, and on sequence representation, where **449 replaces the earlier 2,028** with
 its source population stated and **the sequences must not be described as identity-verified** until
-criteria pass. Unresolved licensing was referred on 20–21 November for **focused legal review**,
-which does **not** gate submission; those rows ship flagged. The ruling of 21 November excludes
-chronic CNS lineage A and brings 80 lineage-B rows into scope; **those 80 were released on
-29 November**, and they stay not model-eligible. The missingness and rights crosswalks are owned by
-the schema holder, per the ruling of 20 November. The full record is in the decision log.
+criteria pass. Unresolved licensing was referred for **focused legal review**,
+which does **not** gate submission; those rows ship flagged. The team's scope ruling excludes
+chronic CNS lineage A and brings 80 lineage-B rows into scope; **those 80 were released for
+publication**, and they stay not model-eligible. The missingness and rights crosswalks are owned by
+the schema holder. The full record is in the decision log.
 
 **The approved submission scope.** Acute neurotoxicity is excluded, per Priority 4: it holds
-**2,081** observations. Chronic neurotoxicity lineage A is excluded by the 21 November ruling: it
+**2,081** observations. Chronic neurotoxicity lineage A is excluded by the team's scope ruling: it
 holds **2,335** observations over 13 oligonucleotides, 99% of them ClinicalTrials.gov adverse-event
 counts, with **zero in-vitro-human rows** and 2,318 rows of the ClinicalTrials.gov rights exposure.
 In its place the submission carries **80 lineage-B rows** whose chronic domain is explicit and
-whose chronicity was validated on 21 November.
+whose chronicity was validated.
 
-Complement activation is excluded by decision of 29 November: it holds **12** ingested observations,
+Complement activation is excluded by decision of the team: it holds **12** ingested observations,
 6 of them human, all from one paper that prints its results only as a figure. None carries a numeric
 value, and none of the **433** audited for complement is model-eligible. All three exclusions are
 named with their numbers rather than silently omitted; the project total of **10,901** is the five
@@ -159,7 +159,7 @@ published exposure-validation requirements, resolved to sub-elements, in three s
 | thrombocytopenia | **569** requirement-8 verified of 575 | verified by a **positive** test. The 6 held unverified are rows whose "0" encodes a *verbal* absence — one footnote reads "No patients had a major bleeding event", so the source reports no number at all |
 | hepatic | **0** of 253 · 229 descriptive · 24 quarantined | requirement 8b unmet on **every** row |
 | kidney | 0 of 156 | one named missing field |
-| hydrocephalus | **15** of 33 · 15 descriptive · 3 quarantined | **was 0 on the same named missing field, closed 25 Nov**: the nominal dose |
+| hydrocephalus | **15** of 33 · 15 descriptive · 3 quarantined | **was 0 on the same named missing field, since closed**: the nominal dose |
 
 **The useful number is not the zero — it is which field is missing.** In hepatic and kidney the
 blocker is identical: **no field affirmatively states that a value was directly
@@ -181,7 +181,7 @@ reader should want them to run.
 
 The binding gaps across the project remain **dose, exposure duration, control baseline, and an
 affirmative measurement-provenance value** — absent as *fields*, not absent from the literature.
-**ruled 20 November: `confidence` is inadmissible as an extraction-method record**
+**ruled by the team: `confidence` is inadmissible as an extraction-method record**
 
 ### 2.5 The compounds whose chemistry is public are mostly not the compounds whose toxicity was studied
 
@@ -384,13 +384,12 @@ Most families are singletons: **342 sequences appear on one construct only**, 70
 sequences, and they are released but not model-eligible, so they are counted in
 the scope totals of §1 and excluded from a predictor distribution. Their own chemistry is
 recorded: `backbone_chemistry`, `sugar_modifications` and `conjugate` are populated from the
-source workbook. **Their source QC was run on 28 November**: 13 of 17 sequences verify
+source workbook. **Their source QC was run**: 13 of 17 sequences verify
 character for character against a named document, and 12 carry documentary
 `source_oligo_identity_confirmation`. One is withheld because its paper leaves the chemistry
 ambiguous; 4, all from one paper whose cited tables hold no sequence, stay open.
 
-- **Identity is on record for 81 of the 455 sequences — 17.8%** (report 3, re-measured 29
-  Nov). 77 constructs carry documentary identity evidence and 22 carry analytical; **all 22 analytical are in
+- **Identity is on record for 81 of the 455 sequences — 17.8%** (report 3). 77 constructs carry documentary identity evidence and 22 carry analytical; **all 22 analytical are in
   coagulopathy**, so a batch-level claim is supportable there and nowhere else.
 - Human-laboratory observations concentrate heavily: **thrombocytopenia holds 392 of the 585
   sequence-backed human in-vitro rows**, and 184 of the 297 that also carry a numeric value.
@@ -442,7 +441,7 @@ that the dose was never recorded.
 chemistry representation learning, similarity analysis and pretrained embeddings, with no toxicity
 label attached and therefore no risk of learning an unvalidated one.
 
-**Tier 3 is sized by what is recorded, not what is verified.** Per the ruling of 20 November these sequences are not described as identity-verified or model-ready: **81 of 455 carry an identity method**, with a ceiling under 40% even if every pending check passes. This is the tier with content, and its content is representation.
+**Tier 3 is sized by what is recorded, not what is verified.** Per the team's ruling these sequences are not described as identity-verified or model-ready: **81 of 455 carry an identity method**, with a ceiling under 40% even if every pending check passes. This is the tier with content, and its content is representation.
 
 ### 6.2 Masked multitask learning, with a derived validity mask
 
