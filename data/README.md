@@ -89,10 +89,14 @@ value can be checked against its original.
 ## Who decided what
 
 Several columns record a decision rather than a measurement: which licence basis was adopted, which rows were
-held, when a ruling was made and when it was ratified. **Those columns name the team, not individuals.** Every
-date is kept as recorded, so a two-step — ruled on one date, ratified on another — is still visible; what a
-published row does not say is which member of the team took which step. The curation history, which does
-record that, is not part of this release.
+held, what was ruled and what was ratified. **Those columns record the decision and name the team**, not the
+individual who took the step and not the day it was taken — the same convention the written documents use,
+because a reader can act on the decision but not on its internal chronology.
+
+**Dates that are evidence are kept**, and they are the ones a reader can check: when a source was published,
+when a patent was granted, a study's data cut-off, and the date a licence page or registry entry was read.
+A licence can change, so the date it was read is what makes the rights record falsifiable. The curation
+history, which does record who decided what and when, is not part of this release.
 
 ## The manifest
 
