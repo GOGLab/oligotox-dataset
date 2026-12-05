@@ -5,21 +5,18 @@ narratives ship inside the **dataset** part, which carries no page limit, so thi
 not restate them.
 
 
-## 0. Scope and rulings this document implements
+## 0. Scope and the positions this narrative takes
 
-**Every item this document previously carried as open has been ruled or assigned by the team.**
-The team determined that the narrative leads with human-derived experimental evidence.
-The team's rulings govern source rights — **ClinicalTrials.gov gets no blanket public-domain
-classification** and sponsor-submitted provenance is preserved, **EMA** material is reusable **with
-attribution**, and **FDA approval does not** transfer manufacturer authorship or create public
-domain, so the 91 protected label records are preserved — on `confidence` as **inadmissible**
-extraction evidence, and on sequence representation, where **449 replaces the earlier 2,028** with
-its source population stated and **the sequences must not be described as identity-verified** until
-criteria pass. Unresolved licensing was referred for **focused legal review**,
-which does **not** gate submission; those rows ship flagged. The team's scope ruling excludes
-chronic CNS lineage A and brings 80 lineage-B rows into scope; **those 80 were released for
-publication**, and they stay not model-eligible. The missingness and rights crosswalks are owned by
-the schema holder. The full record is in the decision log.
+**This narrative leads with human-derived experimental evidence.** Source rights are recorded, never
+assumed: **ClinicalTrials.gov gets no blanket public-domain classification** and sponsor-submitted
+provenance is preserved, **EMA** material is reusable **with attribution**, and **FDA approval does
+not** transfer manufacturer authorship or create public domain, so the 91 protected label records
+are preserved. `confidence` is **inadmissible** extraction evidence. On sequence representation,
+**449 replaces the earlier 2,028** with its source population stated, and **the sequences must not
+be described as identity-verified** until criteria pass. Unresolved licensing is referred for
+**focused legal review**, which does **not** gate submission; those rows ship flagged. Chronic CNS
+lineage A is out of scope and 80 lineage-B rows are in; **those 80 were released for publication**,
+and they stay not model-eligible.
 
 **The approved submission scope.** Acute neurotoxicity is excluded, per Priority 4: it holds
 **2,081** observations. Chronic neurotoxicity lineage A is excluded by the team's scope ruling: it
