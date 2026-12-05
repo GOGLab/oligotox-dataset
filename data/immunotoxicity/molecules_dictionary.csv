@@ -27,6 +27,6 @@ model_training_eligible,governance,0 on every row. Nothing here is training-elig
 endotoxin_level,characterization,Measured endotoxin. NOT_REPORTED on every row.
 endotoxin_unit,characterization,Unit for endotoxin_level. NOT_REPORTED.
 endotoxin_method,characterization,Assay used. NOT_REPORTED.
-endotoxin_status,characterization,"NOT_REPORTED_DOCUMENTED_CONFOUNDER. The team 12 Nov: missing endotoxin information is a documented confounder, not evidence of absence."
+endotoxin_status,characterization,"NOT_REPORTED_DOCUMENTED_CONFOUNDER. The team: missing endotoxin information is a documented confounder, not evidence of absence."
 source_check,provenance,What is known about the cited paper. NOT_VERIFIED (109 rows): not checked against the paper. CITED_PAPER_IS_A_REVIEW (8): the paper reports no experiment of its own. NO_SOURCE_SYNTHETIC_CONTROL (2): no paper is cited.
 release_form,governance,Constant. This copy holds molecules only; no outcome of any kind is released.
