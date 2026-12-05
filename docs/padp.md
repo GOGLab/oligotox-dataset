@@ -82,13 +82,13 @@ and clears no row for release.
 > **Divergence 2 — the registry rights basis: a project-wide conflict, now ruled.**
 >
 > Thrombocytopenia **withdrew** the claim that ClinicalTrials.gov posted results are U.S. federal
-> agency work on **5 November 2026** — results are submitted by the trial *sponsor* under FDAAA
+> agency work — results are submitted by the trial *sponsor* under FDAAA
 > 801, so 17 U.S.C. §105 does not reach them and NLM's own terms govern. Its own package audit then
 > found **32 false claims** traceable to that one reclassification, including in its own PADP.
 > Hepatic reached the same position independently. Two other endpoints still asserted the retired
 > basis, and at that point the exposure was **35%** of the submission.
 >
-> **The team ruled centrally on 20 November and ratified on 21 November**: ClinicalTrials.gov
+> **The team ruled centrally, and ratified that ruling**: ClinicalTrials.gov
 > receives no blanket public-domain classification and sponsor-submitted provenance is preserved.
 > EMA material is reusable **with attribution, which is a licence and not public domain**, and FDA
 > approval does not transfer manufacturer authorship. Thrombocytopenia has since propagated the
@@ -96,13 +96,13 @@ and clears no row for release.
 > determination on every build rather than restating it by hand; hepatic has applied it to its own
 > staged rows.
 >
-> **The residual exposure is now zero.** The scope ruling of 21 November took it from 3,085 to 767
+> **The residual exposure is now zero.** The scope ruling took it from 3,085 to 767
 > rows, as chronic neurotoxicity's **2,318** left with lineage A. Hydrocephalus held those **767**
-> and applied the ruling on 28 November: no ClinicalTrials.gov row in the approved scope now claims
+> and applied the ruling: no ClinicalTrials.gov row in the approved scope now claims
 > public domain, and all are flagged in place.
 >
 > **What the project will not do is ship two contradictory rights bases for the same kind of
-> document.** **Both families that were genuinely unruled were ruled on 28 November.** Values
+> document.** **Both families that were genuinely unruled have since been ruled.** Values
 > extracted from US patents are cleared as cited facts and stay in the legal review, the "US
 > government publication" ground being refused as inconsistent with the label ruling. WHO INN
 > names are cleared on WHO's statement that an INN is public property, and the chemistry decoded
@@ -118,16 +118,16 @@ and clears no row for release.
 
 ### 2.4 One question still with the legal review
 
-**Who owns a drug label?** Ruled on 20 November: FDA approval does not transfer the manufacturer's
+**Who owns a drug label?** The team ruled that FDA approval does not transfer the manufacturer's
 authorship, so label rows do not take the public-domain tier and are held at D. That reading is
 provisional pending confirmation, and whether roughly **800** no-derivatives rows belong in the
 review is open. Only a ruling can close either.
 
 ## 3. Public access — hosting and persistence
 
-- **Primary distribution:** a public release of `naviero1/Oligos`, exported without its history and,
-  beyond the exception named in §2.2, without third-party source files; readable without
-  registration, login, dependency or licence.
+- **Primary distribution:** the public repository **`github.com/GOGLab/oligotox-dataset`**, published
+  without the curation history and, beyond the exception named in §2.2, without third-party source
+  files; readable without registration, login, dependency or licence.
 - **Independent archival persistence and a citable identifier:** a versioned snapshot of each
   release is deposited in a public long-term archive — **Zenodo or an NIH-designated repository** —
   and assigned a **DOI**, so the dataset remains findable and retrievable **independently of the
@@ -156,11 +156,11 @@ crosswalks named above as the remaining work. *Reusable* — CC BY 4.0 plus per-
 
 ### 2.5 Submission proceeds with the legal review open
 
-**Ruled 21 November.** The focused legal review of §2.4 is **not a precondition for submission.**
+**Ruled by the team.** The focused legal review of §2.4 is **not a precondition for submission.**
 Redistribution authorization may remain **pending per row**, the review runs in parallel, and rows
 whose source basis is unresolved **ship flagged rather than cleared or withdrawn** — hydrocephalus's
 **767** ClinicalTrials.gov rows, the **91** protected drug-label records, hepatic's **12** CC BY-NC-ND
-rows, the **80** chronic-CNS rows released on 29 November (**75** with an unreviewed rights
+rows, the **80** chronic-CNS rows released for publication (**75** with an unreviewed rights
 classification, **5** from labels), and roughly **800** on the no-derivatives question.
 Immunotoxicity's **119** rows ship as molecules only, with their rights metadata **declared absent**.
 
