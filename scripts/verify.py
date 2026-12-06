@@ -193,6 +193,33 @@ def main():
     check("outcome columns present", len(set(mol[0]) & OUTCOME_COLUMNS), EXPECT["immuno_outcome_columns"])
     check("withdrawn rows present", len({r["compound_id"] for r in mol} & WITHDRAWN_MOLECULES), 0)
 
+    # 8. every source key a row cites resolves in that endpoint's register
+    print("\nSource registers")
+    for ep, col in (("coagulopathy", "source_id"), ("kidney", "source_ref"),
+                    ("hydrocephalus", "source_ref")):
+        reg = os.path.join(DATA, ep, "sources.csv")
+        if not os.path.exists(reg):
+            check(f"{ep}: register present", 0, 1)
+            continue
+        ids = {(r.get("source_id") or "").strip() for r in rows(f"{ep}/sources.csv")}
+        used, unresolved = 0, 0
+        for r in rows(MEASUREMENTS[ep]):
+            v = (r.get(col) or "").strip()
+            if not v:
+                continue
+            used += 1
+            # a ref may join several keys with a semicolon; a ref that already carries its own
+            # identifier needs no register entry
+            parts = [q.strip() for q in v.split(";") if q.strip()]
+            if all(q in ids for q in parts):
+                continue
+            if re.search(r"PMID|PMC[0-9]|10\.\d{4}|NCT[0-9]|US ?[0-9]{7}|EPAR|EMEA|openFDA"
+                         r"|NDA [0-9]|DailyMed|setid", v, re.I):
+                continue
+            unresolved += 1
+        check(f"{ep}: rows whose source resolves", used - unresolved, used,
+              f"{len(ids)} sources in the register")
+
     ok = sum(results)
     print(f"\n{'PASSED' if ok == len(results) else 'FAILED'}: {ok} of {len(results)} checks.\n")
     print("""Not checked here, and why. These figures depend on rules that live in the curation repository

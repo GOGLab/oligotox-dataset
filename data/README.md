@@ -86,6 +86,12 @@ class.
 Third-party source files are not redistributed. The dataset ships citations, exact loci and checksums, so any
 value can be checked against its original.
 
+**Every row resolves to a document.** Where a measurement cites a short source key rather than a full
+citation, the endpoint's `sources.csv` defines it: coagulopathy 100 sources, hydrocephalus 195, kidney 76,
+each with the citation, the identifier, how the document was retrieved and the licence declared at source.
+Thrombocytopenia and hepatic need no register, since their rows carry the citation inline. `verify.py` checks
+that every key a row cites resolves, so a register that falls behind its data fails the run.
+
 ## Who decided what
 
 Several columns record a decision rather than a measurement: which licence basis was adopted, which rows were
