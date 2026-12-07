@@ -1,0 +1,77 @@
+source_id,source_type,licence_class,rights_tier,database,identifier,url,link_status,n_rows_citing,n_rows_governed
+AJKD2022_S0272-6386_22_00929-5,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,not resolvable to a database,AJKD2022_S0272-6386_22_00929-5,,NO_LINK_CONSTRUCTIBLE,1,1
+APPROACH_NCT02658175,trial registry record or trial name,registry_sponsor_authored_basis_unresolved,D_basis_unresolved,ClinicalTrials.gov,NCT02658175,https://clinicaltrials.gov/study/NCT02658175,200,1,1
+Alicaforsen_review_ScienceDirect,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,not resolvable to a database,Alicaforsen_review_ScienceDirect,,NO_LINK_CONSTRUCTIBLE,1,1
+Amondys45_label,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,Amondys45_label,,NO_LINK_CONSTRUCTIBLE,2,0
+Amvuttra_PI,company document (copyright),company_copyright_no_licence,D_no_licence_declared,not resolvable to a database,Amvuttra_PI,,NO_LINK_CONSTRUCTIBLE,1,0
+ArchToxicol2021_10.1007_s00204-021-03062-8,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,DOI (publisher),10.1007/s00204-021-03062-8,https://doi.org/10.1007/s00204-021-03062-8,200,5,5
+B-Clear_NEJM,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,not resolvable to a database,B-Clear_NEJM,,NO_LINK_CONSTRUCTIBLE,1,1
+CJASN2024_PMC11020434,publication (CC BY-ND),cc_nd_derivatives_restricted,C_restricted_licence,Europe PMC / PMC,PMC11020434,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11020434/,200,1,1
+Circulation2021_CIRCULATIONAHA.120.053029,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,DOI (publisher),10.1161/CIRCULATIONAHA.120.053029,https://doi.org/10.1161/CIRCULATIONAHA.120.053029,403,1,1
+Crooke2018_PMC5790433,publication (CC BY-NC),cc_nc_noncommercial,C_restricted_licence,Europe PMC / PMC,PMC5790433,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5790433/,200,1,1
+DailyMed_SPL_1ffff9a8-6d6a-4dcb-8493-1b6cc3a5d123,DailyMed SPL label,spl_manufacturer_authored_basis_unresolved,D_basis_unresolved,DailyMed,SPL 1ffff9a8…,https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1ffff9a8-6d6a-4dcb-8493-1b6cc3a5d123,200,2,2
+DailyMed_SPL_35c227d1-5b24-44b0-b5d3-f0f6b1c46bd5,DailyMed SPL label,spl_manufacturer_authored_basis_unresolved,D_basis_unresolved,DailyMed,SPL 35c227d1…,https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35c227d1-5b24-44b0-b5d3-f0f6b1c46bd5,200,2,2
+DailyMed_SPL_e9e5fd44-eeda-4580-bba1-a734828bbcc3,DailyMed SPL label,spl_manufacturer_authored_basis_unresolved,D_basis_unresolved,DailyMed,SPL e9e5fd44…,https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9e5fd44-eeda-4580-bba1-a734828bbcc3,200,2,2
+Dawnzera_label,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,Dawnzera_label,,NO_LINK_CONSTRUCTIBLE,1,1
+EMA_EPAR,EMA document,ema_reuse_with_attribution,B_reuse_with_attribution,EMA,EMA_EPAR,,NO_LINK_CONSTRUCTIBLE,1,0
+EMA_EPAR_Kynamro,EMA document,ema_reuse_with_attribution,B_reuse_with_attribution,EMA,EMA_EPAR_Kynamro,,NO_LINK_CONSTRUCTIBLE,2,0
+EMA_SmPC_Waylivra,EMA document,ema_reuse_with_attribution,B_reuse_with_attribution,EMA,EMA_SmPC_Waylivra,,NO_LINK_CONSTRUCTIBLE,2,1
+Engelhardt2016_nat.2015.0598,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,not resolvable to a database,Engelhardt2016_nat.2015.0598,,NO_LINK_CONSTRUCTIBLE,1,1
+FDA_217388,US federal document (FDA review),public_domain_us_federal,A_public_domain,Drugs@FDA,NDA 217388,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217388,200,1,0
+FDA_NCR_211970,US federal document (FDA review),public_domain_us_federal,A_public_domain,Drugs@FDA,NDA 211970,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211970,200,1,0
+FDA_NCR_211970_golodirsen,US federal document (FDA review),public_domain_us_federal,A_public_domain,Drugs@FDA,NDA 211970,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211970,200,1,1
+FDA_NCR_211970_golodirsen_comparison,US federal document (FDA review),public_domain_us_federal,A_public_domain,Drugs@FDA,NDA 211970,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211970,200,1,1
+FDA_NCR_213026,US federal document (FDA review),public_domain_us_federal,A_public_domain,Drugs@FDA,NDA 213026,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213026,200,1,0
+FDA_NCR_213026_casimersen,US federal document (FDA review),public_domain_us_federal,A_public_domain,Drugs@FDA,NDA 213026,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213026,200,2,2
+FDA_PharmR_211172,US federal document (FDA review),public_domain_us_federal,A_public_domain,Drugs@FDA,NDA 211172,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211172,200,1,1
+FDA_label_203568,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,Drugs@FDA,NDA 203568,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=203568,200,2,2
+FDA_label_211172,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,Drugs@FDA,NDA 211172,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211172,200,3,3
+FDA_label_Exondys51,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,FDA_label_Exondys51,,NO_LINK_CONSTRUCTIBLE,1,1
+FDA_label_Givlaari,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,FDA_label_Givlaari,,NO_LINK_CONSTRUCTIBLE,1,1
+FDA_label_Leqvio,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,FDA_label_Leqvio,,NO_LINK_CONSTRUCTIBLE,1,1
+FDA_label_Spinraza,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,FDA_label_Spinraza,,NO_LINK_CONSTRUCTIBLE,1,1
+FDA_label_Viltepso,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,FDA_label_Viltepso,,NO_LINK_CONSTRUCTIBLE,1,1
+FDA_review_Viltepso,US federal document (FDA review),public_domain_us_federal,A_public_domain,not resolvable to a database,FDA_review_Viltepso,,NO_LINK_CONSTRUCTIBLE,1,1
+FDA_review_Viltepso_212154,US federal document (FDA review),public_domain_us_federal,A_public_domain,Drugs@FDA,NDA 212154,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212154,200,1,1
+HELIOS-A,trial registry record or trial name,registry_sponsor_authored_basis_unresolved,D_basis_unresolved,not resolvable to a database,HELIOS-A,,NO_LINK_CONSTRUCTIBLE,1,1
+ILLUMINATE-B,trial registry record or trial name,registry_sponsor_authored_basis_unresolved,D_basis_unresolved,not resolvable to a database,ILLUMINATE-B,,NO_LINK_CONSTRUCTIBLE,1,0
+JTS_3D-RPTEC_jstage_jts51_75,"publication (free to read, licence not established)",free_to_read_licence_not_established,D_basis_unresolved,not resolvable to a database,JTS_3D-RPTEC_jstage_jts51_75,,NO_LINK_CONSTRUCTIBLE,1,1
+Janas2018_ToxPathol,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,not resolvable to a database,Janas2018_ToxPathol,,NO_LINK_CONSTRUCTIBLE,1,1
+Janas2018_ToxPathol_PMC6249674,publication (CC BY-NC),cc_nc_noncommercial,C_restricted_licence,Europe PMC / PMC,PMC6249674,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6249674/,200,3,3
+Janas2019_NAR_PMC6468299,publication (CC BY-NC),cc_nc_noncommercial,C_restricted_licence,Europe PMC / PMC,PMC6468299,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6468299/,200,1,0
+Janssen2019_PMC6796739,publication (CC BY),cc_permissive,B_open_licensed,Europe PMC / PMC,PMC6796739,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6796739/,200,10,10
+KARDIA_trials,not a citation,not_a_citation,D_basis_unresolved,not resolvable to a database,KARDIA_trials,,NO_LINK_CONSTRUCTIBLE,1,1
+LiverInt2022_10.1111_liv.15090,publication (CC BY),cc_permissive,B_open_licensed,DOI (publisher),10.1111/liv.15090,https://doi.org/10.1111/liv.15090,403,1,1
+Macugen_FDA_label_021756,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,Drugs@FDA,NDA 021756,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021756,200,1,1
+Moisan2017_PMC5363415,publication (CC BY-ND),cc_nd_derivatives_restricted,C_restricted_licence,Europe PMC / PMC,PMC5363415,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5363415/,200,11,11
+NAT2019_PMC6987735,publication (CC BY),cc_permissive,B_open_licensed,Europe PMC / PMC,PMC6987735,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6987735/,200,1,1
+NBK549761,NCBI Bookshelf title,bookshelf_basis_unresolved,D_basis_unresolved,NCBI Bookshelf,NBK549761,https://www.ncbi.nlm.nih.gov/books/NBK549761/,200,1,1
+NBK588653,NCBI Bookshelf title,bookshelf_basis_unresolved,D_basis_unresolved,NCBI Bookshelf,NBK588653,https://www.ncbi.nlm.nih.gov/books/NBK588653/,200,1,0
+NEJM2015_NEJMoa1407250,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,DOI (publisher),10.1056/NEJMoa1407250,https://doi.org/10.1056/NEJMoa1407250,403,1,1
+NEJM2018_NEJMoa1716793,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,DOI (publisher),10.1056/NEJMoa1716793,https://doi.org/10.1056/NEJMoa1716793,403,1,0
+NEJM2019_NEJMoa1913147,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,DOI (publisher),10.1056/NEJMoa1913147,https://doi.org/10.1056/NEJMoa1913147,403,1,0
+NEJM2024_NEJMoa2402478,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,DOI (publisher),10.1056/NEJMoa2402478,https://doi.org/10.1056/NEJMoa2402478,403,1,0
+Novartis_SmPC,company document (copyright),company_copyright_no_licence,D_no_licence_declared,not resolvable to a database,Novartis_SmPC,,NO_LINK_CONSTRUCTIBLE,1,0
+OCEANa-DOSE_NEJM2023_NEJMoa2211023,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,DOI (publisher),10.1056/NEJMoa2211023,https://doi.org/10.1056/NEJMoa2211023,403,1,1
+Onpattro_PI,company document (copyright),company_copyright_no_licence,D_no_licence_declared,not resolvable to a database,Onpattro_PI,,NO_LINK_CONSTRUCTIBLE,1,0
+Oxlumo_label,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,Oxlumo_label,,NO_LINK_CONSTRUCTIBLE,1,1
+PMC11068990_PHYOX3,publication (CC BY),cc_permissive,B_open_licensed,Europe PMC / PMC,PMC11068990,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11068990/,200,1,0
+PMC11944999,publication (CC BY),cc_permissive,B_open_licensed,Europe PMC / PMC,PMC11944999,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11944999/,200,1,0
+PMC7577764_ClinKidneyJ,publication (CC BY-NC),cc_nc_noncommercial,C_restricted_licence,Europe PMC / PMC,PMC7577764,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7577764/,200,1,1
+PMID29846725,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,PubMed,PMID 29846725,https://pubmed.ncbi.nlm.nih.gov/29846725/,429,1,0
+PROMOVI_PMC8673535,publication (CC BY-NC),cc_nc_noncommercial,C_restricted_licence,Europe PMC / PMC,PMC8673535,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8673535/,200,1,0
+Qalsody_FDA_label,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,Qalsody_FDA_label,,NO_LINK_CONSTRUCTIBLE,1,1
+Qfitlia_FDA_label_219019,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,Drugs@FDA,NDA 219019,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219019,200,1,1
+Rivfloza_label,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,Rivfloza_label,,NO_LINK_CONSTRUCTIBLE,1,1
+SEQUOIA_PMC12369710,publication (CC BY-ND),cc_nd_derivatives_restricted,C_restricted_licence,Europe PMC / PMC,PMC12369710,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12369710/,200,1,1
+Sandelius2020_PMID33084520,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,PubMed,PMID 33084520,https://pubmed.ncbi.nlm.nih.gov/33084520/,203,9,9
+TRANSLATE-TIMI70_Circulation2022,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,not resolvable to a database,TRANSLATE-TIMI70_Circulation2022,,NO_LINK_CONSTRUCTIBLE,1,1
+US11105794,US patent,public_domain_uspto_patent,A_public_domain,USPTO,US11105794,https://patents.google.com/patent/US11105794,200,69,69
+US11479818,US patent,public_domain_uspto_patent,A_public_domain,USPTO,US11479818,https://patents.google.com/patent/US11479818,200,81,81
+Viltepso_label,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,Viltepso_label,,NO_LINK_CONSTRUCTIBLE,2,0
+Vyondys53_label,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,Vyondys53_label,,NO_LINK_CONSTRUCTIBLE,2,0
+Wainua_label,FDA-approved labeling,label_sponsor_drafted_basis_unresolved,D_basis_unresolved,not resolvable to a database,Wainua_label,,NO_LINK_CONSTRUCTIBLE,1,1
+Wu2022_PMC10174585,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,Europe PMC / PMC,PMC10174585,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10174585/,200,4,3
+Yu2012_Toxicology_ISIS113715_monkey,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,not resolvable to a database,Yu2012_Toxicology_ISIS113715_monkey,,NO_LINK_CONSTRUCTIBLE,1,1
+bepirovirsen_PMC9804925,publication (CC BY),cc_permissive,B_open_licensed,Europe PMC / PMC,PMC9804925,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9804925/,200,1,0
+vanPoelgeest2013_10.1111_bcp.12738,publication (publisher copyright),closed_no_open_licence,D_no_licence_declared,DOI (publisher),10.1111/bcp.12738,https://doi.org/10.1111/bcp.12738,403,3,3

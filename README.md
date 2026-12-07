@@ -44,6 +44,8 @@ data/
   hepatic/           constructs.csv  observations_human.csv  observations_animal.csv
   chronic-cns-lineage-b/  measurements.csv
   immunotoxicity/    molecules.csv  molecules_dictionary.csv  DECLARATION.md
+  sources.csv        in coagulopathy/, kidney/ and hydrocephalus/: the register that resolves every
+                     short source key a row cites, with citation, identifier, retrieval route and licence
 docs/                the three submission documents, as Markdown and as the printed PDF
   endpoints/         the fifteen per-endpoint documents: a narrative, a methodology and a plan for each
 scripts/             verify.py, which rechecks the published figures against the published files
