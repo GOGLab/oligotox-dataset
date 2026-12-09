@@ -1,0 +1,72 @@
+column,group,description,file,type,filled,filled_pct,distinct,range_or_length,absence_tokens,controlled_vocabulary,example
+measurement_id,,,measurements.csv,text,246,100.0,246,5 to 6 characters,,,MSR91
+oligo_id,,,measurements.csv,text,246,100.0,65,6 to 6 characters,,,OLG001
+study_type,,,measurements.csv,text,246,100.0,3,8 to 13 characters,,in_vitro (148); animal_invivo (56); clinical (42),
+species,,,measurements.csv,text,246,100.0,5,3 to 13 characters,,rat (110); human (109); multi_species (11); mouse (9); monkey (7),
+subject_class,,,measurements.csv,text,246,100.0,4,13 to 14 characters,,animal_invitro (81); human_invitro (67); animal_invivo (56); human_clinical (42),
+system_model,,,measurements.csv,text,246,100.0,40,6 to 28 characters,,,ciPTEC
+tissue,,,measurements.csv,text,246,100.0,2,6 to 15 characters,,proximal_tubule (167); kidney (79),
+delivery_method,,,measurements.csv,text,246,100.0,5,4 to 20 characters,,gymnotic_free_uptake (148); systemic_dose (93); intrathecal (3); intravitreal (1); oral (1),
+dose_or_conc_value,,,measurements.csv,number,246,100.0,27,0.3 to 640,TBD (39),,284
+dose_or_conc_unit,,,measurements.csv,text,246,100.0,5,2 to 9 characters,,uM (145); mg/kg (65); mg (30); fold_Cmax (3); NA (3),
+exposure_duration,,,measurements.csv,text,246,100.0,40,5 to 21 characters,TBD (20),,4-24h
+readout_category,,,measurements.csv,text,246,100.0,6,9 to 22 characters,,injury_biomarker (145); functional (35); clinical_renal_outcome (30); histopathology (27); viability (7); accumulation (2),
+readout_name,,,measurements.csv,text,246,100.0,67,4 to 43 characters,,,eGFR
+readout_value,,,measurements.csv,text (some numeric),246,100.0,145,1 to 21 characters,TBD (5),,2.5
+readout_unit,,,measurements.csv,text,246,100.0,13,2 to 39 characters,,pct_compound_1-1_reference (81); NA (49); pct_saline_control (48); class (21); pct_incidence (13); pct_control (10); qualitative (10); fold_change (6); mg/L (3); pct_reduction (2); patients (1); pct_change (1); mL/min/1.73m2_change_from_baseline_wk32 (1),
+effect_direction,,,measurements.csv,text,246,100.0,3,8 to 9 characters,,increase (151); no_change (55); decrease (40),
+effect_vs_control,,,measurements.csv,text,246,100.0,192,5 to 61 characters,TBD (6),,0.88x
+renal_endpoints_measured,,,measurements.csv,text,246,100.0,4,12 to 22 characters,,measured_and_reported (233); cannot_determine (8); not_measured (3); not_reported_in_source (2),
+nephrotox_grade,,,measurements.csv,integer,246,100.0,4,0 to 3,,0 (97); 2 (60); 1 (58); 3 (31),
+nephrotox_grade_modeling,,,measurements.csv,integer,226,91.9,4,0 to 3,,0 (77); 2 (60); 1 (58); 3 (31),
+negative_eligibility,,,measurements.csv,text,246,100.0,5,16 to 28 characters,,positive_finding (149); confirmed_negative (77); not_eligible_negative (13); asserted_negative_regulatory (6); efficacy_derived_negative (1),
+is_kidney_specific,,,measurements.csv,boolean,246,100.0,1,4 to 4 characters,,TRUE (246),
+source_id,,,measurements.csv,text,246,100.0,20,2 to 3 characters,,N4 (81); N3 (69); WS (36); M1 (11); N2 (10); K1 (9); A4 (5); REV (4); A1 (3); A3 (3); A8 (2); A9 (2); A11 (2); A12 (2); A13 (2); A2 (1); A5 (1); A6 (1); A7 (1); A10 (1),
+source_ref,,,measurements.csv,text,246,100.0,57,10 to 65 characters,,,US11105794
+source_table,,,measurements.csv,text,246,100.0,51,4 to 54 characters,,,SmPC
+redistribution,,,measurements.csv,text,246,100.0,4,5 to 13 characters,,public_domain (157); summary_stat (64); verify (20); cc_by (5),
+notes,,,measurements.csv,text,246,100.0,205,151 to 586 characters,,,grade_provisional;renal_endpoints_measured_and_reported:assay_readout_is_the_measurement;negative_eligibility_positive_f
+oligo_id,,,oligos.csv,text,65,100.0,65,6 to 6 characters,,,OLG001
+oligo_name,,,oligos.csv,text,65,100.0,65,4 to 27 characters,,,AON1
+aliases,,,oligos.csv,text,65,100.0,65,7 to 42 characters,,,ALN-CC5
+oligo_class,,,oligos.csv,text,65,100.0,7,3 to 20 characters,,ASO_gapmer (40); GalNAc_siRNA (12); splice_switching_ASO (4); PMO (4); siRNA (2); other (2); aptamer (1),
+target_gene,,,oligos.csv,text,65,100.0,35,3 to 27 characters,TBD (4),,TTR
+indication,,,oligos.csv,text,65,100.0,37,12 to 51 characters,,,hypertension
+developer,,,oligos.csv,text,65,100.0,25,5 to 17 characters,,Roche (25); Alnylam (8); Ionis (5); Sarepta (3); Ionis/Akcea (2); BioMarin (2); AstraZeneca (2); Santaris (1); Ionis/Biogen (1); Genzyme/Isis (1); Alnylam/Novartis (1); BioMarin/Prosensa (1); Nippon_Shinyaku (1); Biogen/Ionis (1); Ionis/AstraZeneca (1); Novo_Dicerna (1); Eyetech/Pfizer (1); Alnylam/Sanofi (1); Celgene/Nogra (1); Ionis/Novartis (1); Amgen (1); GSK/Ionis (1); Quark (1); Arrowhead/Takeda (1); Ionis/Pfizer (1),
+max_phase,,,oligos.csv,text,65,100.0,8,7 to 20 characters,,research_panel (30); approved (18); phase_3 (6); phase_2 (5); phase_3_discontinued (3); phase_1 (1); approved_EMA (1); class_review (1),
+length_nt,,,oligos.csv,integer,65,100.0,15,12 to 30,TBD (14),TBD (14); 20 (13); 16 (13); 14 (6); 21 (4); 25 (3); 23 (3); 15 (2); 18 (1); 24 (1); 22 (1); 30 (1); 28 (1); 19 (1); 12 (1),
+backbone_chemistry,,,oligos.csv,text,65,100.0,4,5 to 11 characters,,full_PS (45); PS_PO_mix (15); PMO_neutral (4); mixed (1),
+sugar_modifications,,,oligos.csv,text,65,100.0,10,10 to 17 characters,,LNA;DNA_gap (25); 2'-OMe;2'-F (14); 2'-MOE;DNA_gap (13); morpholino (4); 2'-OMe_uniform (3); cEt;DNA_gap (2); 2'-MOE_uniform (1); 2'-F;2'-OMe;PEG (1); DNA_no_2prime_mod (1); DNA_1st_gen (1),
+gapmer_design,,,oligos.csv,text,65,100.0,7,2 to 20 characters,,NA (25); LNA_gapmer (22); 5-10-5_MOE (12); 3-8-3_LNA (2); cEt_gapmer_motif_TBD (2); 3-11-2_LNA (1); 2-8-2_MOE (1),
+conjugate,,,oligos.csv,text,65,100.0,3,6 to 10 characters,,none (48); GalNAc (16); PEG_5prime (1),
+ps_count,,,oligos.csv,integer,65,100.0,10,0 to 24,TBD (27),TBD (27); 15 (13); 19 (9); 13 (6); 0 (4); 14 (2); 17 (1); 24 (1); 23 (1); 11 (1),
+sequence_5to3,,,oligos.csv,text,65,100.0,54,12 to 30 characters,TBD (10),,ggcatgagcttc
+purity_pct,,,oligos.csv,absence tokens only,65,100.0,1,,TBD (65),TBD (65),
+purity_method,,,oligos.csv,absence tokens only,65,100.0,1,,TBD (65),TBD (65),
+identity_confirmation,,,oligos.csv,text,65,100.0,5,15 to 29 characters,,patent_sequence_listing (25); who_inn_chemical_nomenclature (20); not_established (10); regulatory_label (7); peer_reviewed_publication (3),
+design_source,,,oligos.csv,text,65,100.0,42,21 to 114 characters,,,Crooke2018_PMC5790433
+notes,,,oligos.csv,text,65,100.0,53,129 to 335 characters,,,2-MOE_gapmer;seq_verify_vs_patent;identity_sequence_from_regulatory_label;purity_not_published_by_any_source_verified_no
+measurement_id,,,row_rights.csv,text,246,100.0,246,5 to 6 characters,,,MSR91
+oligo_id,,,row_rights.csv,text,246,100.0,65,6 to 6 characters,,,OLG001
+oligo_name,,,row_rights.csv,text,246,100.0,65,4 to 27 characters,,,AON1
+study_type,,,row_rights.csv,text,246,100.0,3,8 to 13 characters,,in_vitro (148); animal_invivo (56); clinical (42),
+species,,,row_rights.csv,text,246,100.0,5,3 to 13 characters,,rat (110); human (109); multi_species (11); mouse (9); monkey (7),
+subject_class,,,row_rights.csv,text,246,100.0,4,13 to 14 characters,,animal_invitro (81); human_invitro (67); animal_invivo (56); human_clinical (42),
+source_ref,,,row_rights.csv,text,246,100.0,57,10 to 65 characters,,,US11105794
+legacy_redistribution,,,row_rights.csv,text,246,100.0,4,5 to 13 characters,,public_domain (157); summary_stat (64); verify (20); cc_by (5),
+governing_token,,,row_rights.csv,text,246,100.0,54,8 to 49 characters,,,HELIOS-A
+licence_class,,,row_rights.csv,text,246,100.0,13,13 to 42 characters,,public_domain_uspto_patent (150); closed_no_open_licence (30); label_sponsor_drafted_basis_unresolved (17); cc_nd_derivatives_restricted (13); cc_permissive (12); public_domain_us_federal (7); spl_manufacturer_authored_basis_unresolved (6); cc_nc_noncommercial (5); registry_sponsor_authored_basis_unresolved (2); ema_reuse_with_attribution (1); bookshelf_basis_unresolved (1); not_a_citation (1); free_to_read_licence_not_established (1),
+rights_tier,,,row_rights.csv,text,246,100.0,6,15 to 24 characters,,A_public_domain (157); D_no_licence_declared (30); D_basis_unresolved (28); C_restricted_licence (18); B_open_licensed (12); B_reuse_with_attribution (1),
+frozen_by_ruling,,,row_rights.csv,boolean,246,100.0,2,4 to 5 characters,,FALSE (235); TRUE (11),
+freeze_applied_from,,,row_rights.csv,text,11,4.5,1,31 to 31 characters,,curation/rights/FROZEN_ROWS.csv (11),
+supervised_label_eligibility,,,row_rights.csv,text,246,100.0,2,20 to 53 characters,,NOT_SET_BY_THIS_FILE (235); NOT_ELIGIBLE_UNCHANGED_PENDING_INDEPENDENT_VALIDATION (11),
+recompute_would_have_said_class,,,row_rights.csv,text,11,4.5,2,38 to 42 characters,,spl_manufacturer_authored_basis_unresolved (6); label_sponsor_drafted_basis_unresolved (5),
+recompute_would_have_said_tier,,,row_rights.csv,text,11,4.5,1,18 to 18 characters,,D_basis_unresolved (11),
+recompute_agrees_with_freeze,,,row_rights.csv,boolean,11,4.5,1,4 to 4 characters,,TRUE (11),
+licence_basis,,,row_rights.csv,text,246,100.0,13,45 to 1429 characters,,; +13 more,
+basis_evidence,,,row_rights.csv,text,246,100.0,14,18 to 78 characters,,"USPTO patent number; granted US patent text (150); Europe PMC REST core record: no license field, isOpenAccess=N (20); brand labeling token (17); Europe PMC REST core record: license=""cc by-nc-nd"", isOpenAccess=Y (13); Europe PMC REST core record: license=""cc by"", isOpenAccess=Y (12); publisher-held article; no open licence located (10); FDA review document token (7); DailyMed SPL set id (6); Europe PMC REST core record: license=""cc by-nc"", isOpenAccess=Y (5); registry/trial-name token; no primary report retrieved (2); EMA document token (1); NCBI Bookshelf accession (1); +2 more",
+n_source_tokens,,,row_rights.csv,integer,246,100.0,3,1 to 3,,1 (219); 2 (26); 3 (1),
+all_token_classes,,,row_rights.csv,text,246,100.0,57,28 to 148 characters,,,KARDIA_trials=not_a_citation
+extraction_granularity,,,row_rights.csv,text,246,100.0,2,11 to 17 characters,,as_reported (182); summary_statistic (64),
+proposed_hold,,,row_rights.csv,boolean,246,100.0,2,2 to 3 characters,,no (175); yes (71),
+determination_status,,,row_rights.csv,text,246,100.0,1,34 to 34 characters,,PROPOSED_OBSERVATION_NOT_CLEARANCE (246),

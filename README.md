@@ -46,6 +46,8 @@ data/
   immunotoxicity/    molecules.csv  molecules_dictionary.csv  DECLARATION.md
   sources.csv        in coagulopathy/, kidney/ and hydrocephalus/: the register that resolves every
                      short source key a row cites, with citation, identifier, retrieval route and licence
+  dictionary.csv     in every endpoint: one row per column per file — type, fill rate, range, absence
+                     tokens, and the full controlled vocabulary where the value set is small
 docs/                the three submission documents, as Markdown and as the printed PDF
   endpoints/         the fifteen per-endpoint documents: a narrative, a methodology and a plan for each
 scripts/             verify.py, which rechecks the published figures against the published files
@@ -80,10 +82,11 @@ python scripts/verify.py
 ```
 
 Standard library only, nothing to install. It recomputes the published figures from the files in this
-repository and prints each one beside what the documents claim: the manifest's 29 checksums, the row counts
+repository and prints each one beside what the documents claim: the manifest's 39 checksums, the row counts
 per endpoint, the human and animal totals, that every split file re-adds to its parent exactly, the construct
-and sequence counts, the 258 doses marked TBD, and that the immunotoxicity table carries no outcome column. It
-ends by naming the figures it does **not** recompute, and why.
+and sequence counts, the 258 doses marked TBD, that the immunotoxicity table carries no outcome column, that
+every short source key a row cites resolves in its endpoint's register, and that every column of every data
+file is described in its dictionary. It ends by naming the figures it does **not** recompute, and why.
 
 ## How to read a row
 

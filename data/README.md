@@ -92,6 +92,32 @@ each with the citation, the identifier, how the document was retrieved and the l
 Thrombocytopenia and hepatic need no register, since their rows carry the citation inline. `verify.py` checks
 that every key a row cites resolves, so a register that falls behind its data fails the run.
 
+## The data dictionary and the controlled vocabularies
+
+Each endpoint ships `dictionary.csv`: **one row per column per file**, carrying its type, how often it is
+filled, its range, the absence tokens it uses, a real example value, and — where the value set is small —
+the full list of permitted values with their row counts. 712 column-and-file combinations are described
+across the seven endpoints — 392 distinct column names — and 549 of them carry a complete
+controlled vocabulary.
+
+**The dictionary is measured from the shipped data, not written from memory.** There are 392 distinct columns in
+this release, and a description invented for a column would be worse than no
+description: it would read as authority. So each row states what the column *actually holds* in the files
+you have, which is what you need in order to read them, and cannot drift from the data because it is
+derived from it. Where curator intent is recorded, it is in the methodology and the per-endpoint documents.
+
+Counts never span files. `subject_class` appears in both `measurements.csv` and `row_rights.csv` at
+thrombocytopenia, and each is described separately, so a count always refers to one named file. The
+split-by-subject views are not described again: they carry their parent's header exactly, which
+`verify.py` checks.
+
+Immunotoxicity additionally keeps the hand-written descriptions it already had, in `group` and
+`description`. Those columns are empty elsewhere rather than filled by guesswork — a column named
+`source_paper` at coagulopathy is not known to mean what the same name means at immunotoxicity.
+
+`verify.py` checks that every column of every data file is described and that no dictionary row describes
+a column that no longer exists.
+
 ## Who decided what
 
 Several columns record a decision rather than a measurement: which licence basis was adopted, which rows were

@@ -220,6 +220,30 @@ def main():
         check(f"{ep}: rows whose source resolves", used - unresolved, used,
               f"{len(ids)} sources in the register")
 
+    # 9. every column of every data file is described in its endpoint's dictionary, and the
+    # dictionary describes nothing the files do not have
+    print("\nData dictionaries")
+    listed = {r["file"] for r in man}
+    for ep in sorted({f.split("/")[0] for f in listed if "/" in f}):
+        if f"{ep}/dictionary.csv" not in listed:
+            continue
+        want = set()
+        for rel in sorted(listed):
+            if not rel.startswith(ep + "/") or not rel.endswith(".csv"):
+                continue
+            if rel.endswith(("dictionary.csv", "sources.csv")) or "molecules_dictionary" in rel:
+                continue
+            m = re.search(r"_(human|animal|undetermined)\.csv$", rel)
+            if m and re.sub(r"_(human|animal|undetermined)\.csv$", ".csv", rel) in listed:
+                continue          # a view, with its parent's header; verified in section 4
+            with io.open(os.path.join(DATA, rel), encoding="utf-8-sig", newline="") as fh:
+                head = next(csv.reader(fh))
+            want |= {(os.path.basename(rel), c) for c in head}
+        got = {(r["file"], r["column"])
+               for r in rows(f"{ep}/dictionary.csv")}
+        check(f"{ep}: columns described", len(want & got), len(want | got),
+              "" if want == got else f"{len(want - got)} undescribed, {len(got - want)} stale")
+
     ok = sum(results)
     print(f"\n{'PASSED' if ok == len(results) else 'FAILED'}: {ok} of {len(results)} checks.\n")
     print("""Not checked here, and why. These figures depend on rules that live in the curation repository
