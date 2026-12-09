@@ -1,0 +1,71 @@
+column,group,description,file,type,filled,filled_pct,distinct,range_or_length,absence_tokens,controlled_vocabulary,example
+measurement_id,,,measurements.csv,text,1959,100.0,1959,7 to 8 characters,,,TMSR001
+oligo_id,,,measurements.csv,text,1959,100.0,229,7 to 7 characters,,,TOLG001
+study_type,,,measurements.csv,text,1959,100.0,4,7 to 13 characters,,"clinical (1,002); in_vitro (485); animal_invivo (434); ex_vivo (38)",
+species,,,measurements.csv,text,1959,100.0,8,2 to 13 characters,,"human (1,453); monkey (184); mouse (175); rat (85); minipig (52); NA (5); multi_species (4); dog (1)",
+system_model,,,measurements.csv,text,1959,100.0,117,9 to 129 characters,,,human_PRP
+tissue,,,measurements.csv,text,1959,100.0,6,2 to 11 characters,,"blood (1,426); platelet (270); plasma (125); NA (106); bone_marrow (29); spleen (3)",
+delivery_method,,,measurements.csv,text,1959,100.0,6,11 to 20 characters,TBD (9),"systemic_dose (1,434); direct_addition (499); TBD (9); gymnotic_free_uptake (9); intrathecal (6); intravitreal (2)",
+dose_or_conc_value,,,measurements.csv,text (some numeric),1959,100.0,115,1 to 62 characters,TBD (211),,0.1
+dose_or_conc_unit,,,measurements.csv,text,1959,100.0,7,2 to 5 characters,TBD (4),mg (900); mg/kg (495); uM (435); NA (71); ug/mL (44); nM (10); TBD (4),
+exposure_duration,,,measurements.csv,text,1959,100.0,290,2 to 180 characters,TBD (120),,93d
+readout_category,,,measurements.csv,text,1959,100.0,10,9 to 20 characters,,"platelet_count (1,083); clinical_outcome (226); platelet_activation (196); platelet_aggregation (119); platelet_binding (117); immunogenicity (105); coagulation (62); megakaryocyte (26); histopathology (14); viability (11)",
+readout_name,,,measurements.csv,text,1959,100.0,439,4 to 87 characters,,,APTT
+readout_value,,,measurements.csv,text (some numeric),1959,100.0,835,1 to 69 characters,TBD (370),,1.1
+readout_unit,,,measurements.csv,text,1959,100.0,103,1 to 57 characters,TBD (4),,MFI
+effect_direction,,,measurements.csv,text,1959,100.0,4,8 to 9 characters,TBD (3),increase (706); no_change (647); decrease (603); TBD (3),
+effect_vs_control,,,measurements.csv,text,1959,100.0,1208,2 to 214 characters,TBD (402),,+2%
+thrombocytopenia_grade,,,measurements.csv,integer,1959,100.0,4,0 to 3,,0 (852); 1 (499); 2 (388); 3 (220),
+is_platelet_specific,,,measurements.csv,boolean,1959,100.0,2,4 to 5 characters,,"TRUE (1,734); FALSE (225)",
+subject_class,,,measurements.csv,text,1959,100.0,8,11 to 15 characters,,"human_clinical (1,002); animal_in_vivo (429); human_in_vitro (426); animal_in_vitro (55); human_ex_vivo (25); animal_ex_vivo (13); unspecified (5); multi_species (4)",
+source_id,,,measurements.csv,text,1959,100.0,55,5 to 53 characters,,,P-PKK
+source_ref,,,measurements.csv,text,1959,100.0,70,16 to 195 characters,,,"US 11,535,849 B2"
+source_table,,,measurements.csv,text,1959,100.0,1243,5 to 307 characters,,,Fig 2
+redistribution,,,measurements.csv,text,1959,100.0,4,5 to 13 characters,,summary_stat (758); public_domain (512); cc_by (445); verify (244),
+notes,,,measurements.csv,text,1959,100.0,1753,5 to 2245 characters,,,9/49.
+oligo_id,,,oligos.csv,text,259,100.0,259,7 to 7 characters,,,TOLG001
+oligo_name,,,oligos.csv,text,259,100.0,259,4 to 62 characters,,,M23D
+aliases,,,oligos.csv,text (some numeric),259,100.0,162,6 to 188 characters,TBD (97),,487660
+oligo_class,,,oligos.csv,text,259,100.0,7,3 to 20 characters,,ASO_gapmer (190); other (45); aptamer (7); PMO (6); splice_switching_ASO (5); GalNAc_siRNA (4); siRNA (2),
+target_gene,,,oligos.csv,text,259,100.0,69,2 to 184 characters,TBD (5),,CRP
+indication,,,oligos.csv,text,259,100.0,77,8 to 207 characters,TBD (26),,multiple
+developer,,,oligos.csv,text,259,100.0,54,5 to 241 characters,TBD (5),,Ionis
+max_phase,,,oligos.csv,text,259,100.0,10,7 to 20 characters,TBD (1),research_panel (135); preclinical (53); phase_1 (24); approved (17); phase_2 (13); class_review (8); phase_3 (4); phase_3_discontinued (3); TBD (1); approved_EMA (1),
+length_nt,,,oligos.csv,text (some numeric),259,100.0,24,1 to 5 characters,TBD (29),20 (124); 16 (47); TBD (29); 18 (11); 21 (8); 22 (7); 14 (6); 45 (5); 15 (3); 25 (3); 10 (2); 17 (2); 12 (1); 17-20 (1); 44 (1); 57 (1); 77 (1); 39 (1); 1 (1); 30 (1); 13 (1); 24 (1); 31 (1); 23 (1),
+backbone_chemistry,,,oligos.csv,text,259,100.0,7,2 to 11 characters,TBD (39),full_PS (193); TBD (39); PS_PO_mix (11); full_PO (6); PMO_neutral (6); mixed (3); NA (1),
+sugar_modifications,,,oligos.csv,text,259,100.0,35,3 to 151 characters,TBD (22),,DNA
+gapmer_design,,,oligos.csv,text,259,100.0,39,2 to 71 characters,TBD (26),,3-9-8_MOE
+conjugate,,,oligos.csv,text,259,100.0,6,3 to 6 characters,TBD (7),none (228); GalNAc (15); TBD (7); lipid (5); PEG (3); other (1),
+ps_count,,,oligos.csv,text (some numeric),259,100.0,16,1 to 54 characters,TBD (56),19 (117); TBD (56); 15 (42); 0 (14); 17 (10); 13 (6); 21 (2); 16 (2); 14 (2); 6 (2); 9 (1); 11 (1); 16-19 (1); 20 (1); 0 (mononucleotide - no internucleotide linkages exist) (1); 23 (1),
+sequence_5to3,,,oligos.csv,text,259,100.0,155,2 to 40 characters,TBD (58),,ACACACACAC
+modification_map,,,oligos.csv,text,259,100.0,45,29 to 119 characters,TBD (214),,dA*dC*dA*dC*dA*dC*dA*dC*dA*dC
+purity_pct,,,oligos.csv,absence tokens only,259,100.0,1,,NOT_REPORTED (259),NOT_REPORTED (259),
+purity_method,,,oligos.csv,text,259,100.0,12,277 to 300 characters,NOT_REPORTED (248),"NOT_REPORTED (248); IP-LC-UV-MS for assay, purity and oligonucleotide impurities. Identity: mass confirmation by IP-LC-UV-MS; sequence confirmation by Tm and IP-LC-MS; sodium counterion by ICP-OES. Residual solvents GC; water KF; bacterial endotoxins and microbiological quality Ph. Eur. Characterisation additionally by (1); +10 more",
+design_source,,,oligos.csv,text,259,100.0,110,34 to 1412 characters,,,PMC12846741 Supplementary Table S1
+notes,,,oligos.csv,text,259,100.0,148,34 to 6790 characters,,,Non-hybridising AC-repeat tool ON.
+scientist_record_id,,,oligos.csv,text,35,13.5,35,11 to 11 characters,,,OLG-TMB-037
+scientist_disposition,,,oligos.csv,text,259,100.0,17,15 to 60 characters,,NOT_ADJUDICATED (224); HOLD_PER_SEQUENCE_OUTCOME (9); PROVISIONALLY_APPROVED_MECHANISTIC_TOOL (7); PROVISIONALLY_APPROVED_MECHANISTIC_MITIGATION (3); PROVISIONALLY_APPROVED_MATCHED_SEQUENCE_CONTEXT_COMPARATOR (2); PROVISIONALLY_APPROVED_MECHANISTIC_POSITIVE_CONTROL (2); PROVISIONALLY_APPROVED_CLINICAL_POSITIVE (2); SUPPORT_ONLY_HUMAN_CLINICAL_INTENDED_PHARMACOLOGY (1); EXCLUDE_FROM_PLATELET_COUNT_TRAINING (1); PROVISIONALLY_APPROVED_CLINICAL_SEVERE_IMMUNE_POSITIVE (1); PROVISIONALLY_APPROVED_CLINICAL_MODERATE_AND_MECHANISTIC (1); HOLD_PRIMARY_CLINICAL_SOURCE (1); +5 more,
+clinical_model_eligibility,,,oligos.csv,text,259,100.0,5,2 to 27 characters,,NO (252); PROVISIONAL ONLY (3); TREATMENT-AWARE ONLY (2); PROVISIONAL - POSITIVE ONLY (1); PROVISIONAL COMPARATOR (1),
+mechanistic_model_eligibility,,,oligos.csv,boolean,259,100.0,2,2 to 3 characters,,NO (243); YES (16),
+exact_sequence_group,,,oligos.csv,text,259,100.0,209,16 to 22 characters,,,EXACT-AF285C7125
+scaffold_family,,,oligos.csv,text,35,13.5,8,21 to 36 characters,,SCAF-CROOKE-2MOE-CLINICAL-PANEL (13); SCAF-ALTERNATING-AC-LENGTH-CHEMISTRY (10); SCAF-SLINGSBY-HUMAN-PLATELET-PANEL (4); SCAF-TTR-MATCHED-SEQUENCE (2); SCAF-ODN2395-BACKBONE (2); SCAF-APOC3-MATCHED-SEQUENCE (2); SCAF-ARC1779-MIXED-APTAMER (1); SCAF-GIVOSIRAN-GALNAC-SIRNA (1),
+publication_group,,,oligos.csv,text,35,13.5,7,15 to 23 characters,,PUB-CROOKE-2017 (13); PUB-SEWING-2017 (11); PUB-SLINGSBY-2022 (5); PUB-TTR-MULTISOURCE (2); PUB-APOC3-MULTISOURCE (2); PUB-ARC1779-MULTISOURCE (1); PUB-KUTER-ET-AL-2023 (1),
+matched_pair_id,,,oligos.csv,text,4,1.5,2,11 to 11 characters,,MSC-TMB-002 (2); MSC-TMB-001 (2),
+modification_map_notation,,,oligos.csv,text,45,17.4,2,10 to 15 characters,,curated_v1 (43); source_verbatim (2),
+characterization_source,,,oligos.csv,text,43,16.6,43,47 to 530 characters,,,scientist_v0.9 Position_Chemistry (OLG-TMB-037)
+measurement_id,,,row_rights.csv,text,1959,100.0,1959,7 to 8 characters,,,TMSR001
+oligo_id,,,row_rights.csv,text,1959,100.0,229,7 to 7 characters,,,TOLG001
+subject_class,,,row_rights.csv,text,1959,100.0,8,11 to 15 characters,,"human_clinical (1,002); animal_in_vivo (429); human_in_vitro (426); animal_in_vitro (55); human_ex_vivo (25); animal_ex_vivo (13); unspecified (5); multi_species (4)",
+source_ref,,,row_rights.csv,text,1959,100.0,70,16 to 195 characters,,,"US 11,535,849 B2"
+legacy_redistribution,,,row_rights.csv,text,1959,100.0,3,5 to 13 characters,,summary_stat (984); public_domain (748); cc_by (227),
+rights_tier,,,row_rights.csv,text,1959,100.0,6,15 to 24 characters,,C_restricted_licence (758); A_public_domain (512); B_open_licensed (229); D_no_licence_declared (224); B_reuse_with_attribution (216); D_basis_unresolved (20),
+proposed_tier,,,row_rights.csv,text,1959,100.0,4,1 to 1 characters,,C (758); A (512); B (445); D (244),
+source_level_tier,,,row_rights.csv,text,1959,100.0,3,13 to 15 characters,,B_cc_licensed (987); A_public_domain (748); C_closed_access (224),
+declared_licence,,,row_rights.csv,text,987,50.4,4,5 to 11 characters,,cc by-nc (607); cc by (229); cc by-nc-sa (140); cc by-nc-nd (11),
+licence_class,,,row_rights.csv,text,1959,100.0,9,13 to 42 characters,,cc_nc_noncommercial (747); public_domain_us_federal (271); public_domain_uspto_patent (241); cc_permissive (229); closed_no_open_licence (224); ema_reuse_with_attribution (216); spl_sponsor_authored_basis_unresolved (14); cc_nd_derivatives_restricted (11); registry_sponsor_authored_basis_unresolved (6),
+regulator,,,row_rights.csv,text,748,38.2,4,3 to 8 characters,,FDA_US (285); USPTO (241); EMA (216); CTGOV_US (6),
+licence_basis,,,row_rights.csv,text,748,38.2,4,45 to 1414 characters,,US federal agency work; no copyright attaches (285); +3 more,
+journal,,,row_rights.csv,text,1217,62.1,31,5 to 113 characters,,,Blood
+extracted_data_release,,,row_rights.csv,text,1959,100.0,2,9 to 17 characters,,"permitted (1,715); DECISION_REQUIRED (244)",
+proposed_hold,,,row_rights.csv,text,1959,100.0,2,2 to 13 characters,,"no (1,715); PROPOSED_HOLD (244)",
+hold_reason,,,row_rights.csv,text,244,12.5,3,186 to 791 characters,,"no open licence declared by the publisher; extracted values are facts rather than expression, but the release of facts from a closed-access source is the team's call, not this pipeline's (224); +2 more",
