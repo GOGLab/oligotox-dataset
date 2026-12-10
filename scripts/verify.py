@@ -278,7 +278,7 @@ def main():
     print(f"\n{'PASSED' if ok == len(results) else 'FAILED'}: {ok} of {len(results)} checks.\n")
     print("""Not checked here, and why. These figures depend on rules that live in the curation repository
 rather than in any single published column, so recomputing them here would mean writing a second rule that
-could agree with the published number by luck: the 4,290 observations carrying a sequence, the 1,034 from
+could agree with the published number by luck: the 4,290 observations carrying a sequence, the 1,065 from
 human laboratory systems, the 297 of the modelling core, and the 81 of 455 sequences with an identity
 method. The methodology states how each is derived, and the manifest lets you confirm that the files those
 figures were measured from are the files you have.""")

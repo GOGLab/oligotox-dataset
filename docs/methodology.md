@@ -1,214 +1,202 @@
-# OligoTox Phase 2 — Integrated Methodology
+# OligoTox Phase 2 — Methods for Source-Linked Toxicity Evidence
 
-**Submitted by GOG Digital Lab** (going forward, “the team”). **NIH/NCATS Oligonucleotide Toxicity (OligoTox) Open Data Challenge, Phase 2.** Submission
-part 2 of 4: *methodology, ≤ 5 pages.* The per-endpoint methodology documents ship in full
-in the dataset part, which carries no page limit.
+**GOG Digital Lab** (going forward, "the team") | Methodology. Endpoint-specific protocols and source
+registers are distributed with the data.
 
-> Where the endpoints agree, the common method is stated once. **Where they diverge, this says
-> so rather than describing the majority practice as the project's.** Four divergences are
-> material and each is boxed.
+This is a secondary-data curation study. It uses a common evidence framework while preserving
+endpoint-specific assay definitions, grading rules and source limitations. The methods used by the
+underlying experimental investigators are reported separately from the methods used to extract and
+organise their published observations.
 
+## 1. Study design and the unit of observation
 
-## 1. Design — this is a curation study, and we say so plainly
+No new wet-laboratory experiments and no patient recruitment were conducted. Observations were drawn
+from existing research literature, supplementary data, clinical trial registries, regulatory reviews,
+approved labelling and post-marketing reporting systems.
 
-**No new wet-lab experiment was performed.** Every observation is extracted from a published
-paper, a regulatory document, a drug label, a trial registry or an adverse-event database. The
-design is a **systematic extraction against a pre-registered schema**, and its validity rests on
-provenance and reproducibility rather than on experimental control.
+The observational unit is a source-defined combination of compound, biological system, exposure and
+endpoint. A report, a patient count or a treatment arm is not interpreted as a new independent
+experiment merely because it appears in more than one document. Overlap is evaluated on trial
+identifier, compound, arm, endpoint, time window and experimental-series provenance, and candidates are
+flagged rather than removed on textual similarity.
 
-All endpoints keep two kinds of method strictly apart: **the experimental methods of the source
-studies**, recorded as each source states them, and **the curation methods used here.** Conflating
-them would let curation choices masquerade as experimental fact.
+The relational design maintains a construct table, a measurement table, source provenance and
+endpoint-specific rights information. Compound identifiers, chemical features and treatment context are
+never inferred from unrelated studies. Human clinical, human laboratory, animal and undetermined
+subject classes remain explicitly distinguishable, and where a measurement table mixes subjects the
+release carries the table as frozen plus the same rows split into human, animal and undetermined files.
+The parts re-add to the parent exactly; the split is a view, not a second opinion.
 
-## 2. Acquisition
+## 2. Literature acquisition and evidence provenance
 
-**Source classes.** Primary literature and supplementary files (PMC / Europe PMC full text); FDA
-prescribing information via DailyMed structured product labels; FDA review documents; EMA SmPCs
-and EPAR assessment reports; US granted patents; ClinicalTrials.gov posted results; WHO INN
-chemical nomenclature; and, for hydrocephalus, openFDA FAERS plus a matched-cohort
+**Source classes.** Primary literature and supplementary files via PMC and Europe PMC; FDA prescribing
+information via DailyMed structured product labels; FDA review documents; EMA summaries of product
+characteristics and assessment reports; granted US patents; ClinicalTrials.gov posted results; WHO INN
+chemical nomenclature; and, for hydrocephalus, openFDA adverse-event data together with a matched-cohort
 epidemiological study supplying the untreated-population baseline.
 
-**Discovery was deliberately redundant** — ten parallel lanes for thrombocytopenia, nine for
-chronic neurotoxicity, eight for coagulopathy, five source modalities for hydrocephalus — chosen
-to have *different* blind spots rather than to be exhaustive: a literature search finds published
-positives, a registry finds protocol-collected events **including explicit zeros**, a
-spontaneous-reporting system finds post-marketing signals, a label finds regulator-adjudicated
-risk, and a cohort study finds the disease baseline. Every axis had to **retrieve and open** a
-candidate before proposing it, so no citation is unverifiable — for coagulopathy, 96 raw
-candidates reduced to 73 distinct sources on that rule alone.
+**Discovery was deliberately redundant** — ten parallel lanes for thrombocytopenia, nine for chronic
+neurotoxicity, eight for coagulopathy, five source modalities for hydrocephalus — chosen to have
+different blind spots rather than to be exhaustive. A literature search finds published positives; a
+registry finds protocol-collected events including explicit zeros; a spontaneous-reporting system finds
+post-marketing signals; a label finds regulator-adjudicated risk; and a cohort study finds the disease
+baseline. Every axis had to retrieve and open a candidate before proposing it, so no citation is
+unverifiable: in coagulopathy, 96 raw candidates reduced to 73 distinct sources on that rule alone.
 
-**Sources were ranked by extractable per-measurement content, not topicality**: a table of values
-per compound per dose outranks a review stating a toxicity "has been reported". Reviews were used
-to *find* primary sources and to cross-check, never as the cited source for a value.
+Primary tables and quantitative supplements were preferred over reviews or qualitative statements. For
+each eligible candidate, curators recorded an exact source location and documented whether a numerical
+result was tabulated, stated in text, or present only as a graph. Unavailable primary documents and
+inaccessible supplementary materials were recorded as unavailable; values were never recreated from an
+abstract or from memory. An access restriction does not establish that a value was absent from the
+original research.
 
-**Acquisition constraints were honoured and are documented.** No paywall circumvention, no
-User-Agent spoofing; where a host served an automated client differently from a browser the
-document was recorded as unheld rather than obtained by impersonation. **Six FDA nonclinical
-reviews cited by 49 observations remain unheld on that basis and are declared.**
+**Acquisition was not uniform across endpoints, and the dataset says so.** In kidney, restricted network
+access increased reliance on previously supplied primary documents and on search-derived candidates:
+**36 of its 246 rows remain search-derived**. Retrieved primary evidence and source-search leads are
+therefore distinguished, and their biological outcomes are not presented as equally verified. Both
+classes may coexist in the evidence store under different eligibility constraints.
 
-> **Divergence 1 — network egress was not uniform, and one endpoint's data quality reflects it.**
-> Kidney was built under a session policy that blocked all outbound fetch, forcing reliance on
-> supplied PDFs and search summaries. **36 of its 246 rows remain search-derived**, and that
-> endpoint found the resulting confound itself: provenance predicted outcome almost perfectly, with
-> **0 of 20 search-derived rows reaching grade ≥ 2 against 11 of 22 anchor-sourced rows**
-> (one-sided Fisher *p* = 4.5 × 10⁻⁵). The other four endpoints retrieved every document directly
-> and carry no equivalent class. **13 grade-0 clinical kidney rows are marked as not supported as
-> measured negatives**, excludable with one predicate. The confound is reduced, not eliminated.
+**Reproducibility has three levels and they are not interchangeable.** Deterministic table assembly is
+supported by versioned scripts and manifests. Verification of a numeric value against its cited source
+depends on access to that source. Independent re-extraction from the original underlying materials
+depends on access rights and the availability of third-party documents. Only the first is claimed to be
+universally reproducible from a public checkout.
 
-> **Divergence 2 — the endpoints make different reproducibility claims, deliberately.** Every
-> derived artefact is regenerated by a committed script and no derived value is hand-entered; what
-> differs is what a third party can re-execute. Kidney holds its cited source PDFs in-tree and
-> rebuilds offline. Hydrocephalus and coagulopathy hold their payloads in an authorised evidence
-> archive outside the public checkout, because the licence does not relicense third-party
-> documents — **so the public checkout does not rebuild offline, and both say so rather than
-> implying it does**; a public reader verifies through each row's original-source link and exact
-> locus. Hepatic records what it cannot re-run at all: one CC BY-NC source was never committed.
-> **We state three claims because the project has three.** One unrestricted-reproducibility claim
-> would be false for hydrocephalus, coagulopathy and hepatic.
+## 3. Data schema, normalisation and missingness
 
-## 3. Data model and computational processing
+The canonical structure links a tested construct to observations characterised by biological system,
+subject class, administered dose or nominal concentration, route, duration or sampling time, assay,
+endpoint value, unit, comparator and source. Position-resolved chemistry records backbone linkages,
+sugar and base modifications, conjugation and strand state where available.
 
-**The grain is two normalised tables joined on `oligo_id`**: one row per unique
-oligonucleotide carrying identity and design predictors, one row per **oligo × system or subject
-× delivery × concentration or dose × readout** — so one oligo at one dose read on two biomarkers
-is two rows. Chronic neurotoxicity reuses the kidney oligo table's **identical 17-column layout**
-so the two compare without re-mapping; coagulopathy and hydrocephalus add a **third table of
-per-position modification records** and hepatic stores chemistry position-resolved across four
-columns, because the challenge asks for the *location* of every modification and a molecule-level
-flag cannot carry it. Denormalised analysis views are script-generated and never hand-edited, the
-normalised tables remain the source of truth, and **every derived field is computed at build time
-and never hand-set**, so a value cannot be promoted by editing — tiering and eligibility are
-queries rather than stored columns.
+**Molecular identity and leakage grouping are separate keys**, so chemically distinct compounds sharing
+a base sequence are never merged automatically. Inotersen and eplontersen share a nucleobase sequence
+and a gapmer architecture while differing in conjugation and backbone linkage; the difference was
+verified first-hand from the WHO INN molecular formulas rather than taken on trust. Thymidine and
+uridine are not automatically interchangeable, which prevents a DNA poly-thymidine control from being
+conflated with an immunostimulatory RNA poly-uridine control.
 
-Four rules govern what may enter a cell, and each was written after something went wrong.
-**No value was recalled from memory**, as a written no-fabrication policy: one endpoint logged a
-marketing-authorisation number drafted from memory, wrong in its last three digits, caught only by
-reading it back out of the fetched SmPC — **a number that looks right is the failure mode that
-matters, because nothing downstream flags it.** **Identity fails closed**, so compounds are never
-merged on sequence or alias alone; an early revision unioned on any token containing a digit and
-fused one paper's locally-labelled `ASO3` with an unrelated compound, attaching one molecule's
-toxicity to another's sequence, and **over-merging is indistinguishable from fabricated data once
-it is in the table, while under-merging leaves a visible, harmless duplicate** — so merging is a
-whitelist on globally-identifying tokens and under-merging is the accepted failure mode.
-**Sequence-level grouping and molecular identity are different keys that must not share one
-string**: inotersen and eplontersen have the same nucleobase sequence and sugar pattern, differing
-in conjugation and six linkages, verified from the WHO INN molecular formulas
-`C230H318N69O121P19S19` against `C296H437N77O156P20S13` — grouping them is correct for leakage
-control, merging them is a record defect. And **missingness is explicit, never imputed as zero**,
-with a reported zero kept distinct from every kind of absence.
+All values remain source-supported and all transformations are logged. Missing values are never
+inferred. An observed numeric zero is preserved as a result, distinct from `NOT_REPORTED`,
+`NOT_ASSESSED`, `UNKNOWN`, `NOT_APPLICABLE`, and the source-recovery state `TBD` where an endpoint uses
+it. **258 doses are marked `TBD`** — the source states a value that lives only inside a figure — and
+those rows are retained so a future contributor can supply the number.
 
-**Figure-derived values are flagged as estimates and the flag is overwrite-forbidden.** When a
-figure is digitised the natural edit changes a row from "figure only" to "extracted numeric", and
-because both are legitimate vocabulary no dictionary check would fire — destroying the provenance
-distinction permanently and undetectably. The field is write-once by construction rather than by
-convention.
+**The vocabularies are not identical across the endpoints**, and the dataset exposes that rather than
+pretending every endpoint used one original schema. Two endpoints use `TBD` alone, three use the
+multi-state set, one uses both, and immunotoxicity uses `NOT_REPORTED` alone. A union across all seven
+requires a published crosswalk, which does not yet exist and is named as remaining work.
 
-> **Divergence 3 — the missingness vocabulary is not shared.** Thrombocytopenia, kidney and
-> chronic neurotoxicity encode absence as the literal string `TBD`. Coagulopathy, hydrocephalus and
-> hepatic use a multi-state vocabulary distinguishing `NOT_REPORTED`, `NOT_APPLICABLE` and an
-> observed zero, and immunotoxicity uses `NOT_REPORTED` alone. None of them guesses, but **they are
-> different vocabularies: a union across the endpoints requires a published crosswalk, which
-> does not yet exist.** It is named here as work, not presented as done.
+Source-reported measurements are distinguished from plot-digitised estimates. Where a figure-derived
+value is used, the originating figure, scale, extraction method and uncertainty must be traceable. A
+coder-defined default or a curator confidence score does not establish that a value was measured, and
+`confidence` is inadmissible as an extraction-method record. Absence from an adverse-event list is not a
+clean negative: a clinical negative requires the exact construct, documented human exposure, adequate
+dose and observation period, explicit endpoint monitoring, an explicit outcome of zero, and a traceable
+denominator.
 
-> **Divergence 4 — the project is not of one mind about reading values off figures.** Coagulopathy,
-> hydrocephalus and hepatic **refuse digitisation outright** and absorb the cost: one coagulopathy
-> source's entire PT/aPTT time course exists only as a plot, and twelve hepatic rows carry
-> `NOT_EXTRACTED_requires_digitisation` with the locus recorded instead of a number. Chronic
-> neurotoxicity digitises a group mean **where a bar is unambiguous** and says so on the row.
-> Thrombocytopenia reads no values from figures but uses high-resolution renders to *verify* values
-> obtained elsewhere. We report the split rather than harmonise it retrospectively, because
-> retrospective harmonisation would mean either discarding sound rows or creating numbers that were
-> never read.
+## 4. Endpoint interpretation and model eligibility
 
-## 4. Grading, and why the grades must not be pooled
+Every endpoint that grades at all uses an ordinal 0–3 scale, and each wrote its own rubric, in its own
+organ's terms, deliberately.
 
-Every endpoint that grades at all uses an ordinal 0–3 scale, **and each wrote its own rubric, in
-its own organ's terms, on purpose.**
-
-| endpoint | grade column | basis |
+| Endpoint | Grade column | Basis |
 |---|---|---|
-| thrombocytopenia | `thrombocytopenia_grade` | CTCAE-aligned for clinical rows, with explicit in-vitro and ex-vivo analogues |
-| kidney | `nephrotox_grade` | thresholds **anchored** so each source's own innocuous reference compound grades 0 on every cell |
-| chronic neurotoxicity | `neurotox_grade` | rubric plus four enforced disciplines (below). **Lineage A is excluded from the approved submission scope**; the 80 approved lineage-B rows carry no grade |
-| hydrocephalus | `hydroceph_grade` | a new column with its own written rubric, explicitly **not** a reuse of the renal or CNS scale |
-| coagulopathy | mechanical, **CTCAE v5.0** | applied only to readouts CTCAE defines; ungraded rows state why in `grade_basis` |
-| hepatic | **none** | `NOT_ASSIGNED` on all 253 rows — no hepatic rubric exists in the project |
-| immunotoxicity | **none by design** | molecules only: no outcome is released and no artificial grade is manufactured |
+| Thrombocytopenia | `thrombocytopenia_grade` | CTCAE-aligned for clinical rows, with explicit in-vitro and ex-vivo analogues |
+| Kidney | `nephrotox_grade` | Thresholds anchored so each source's own innocuous reference compound grades 0 on every cell |
+| Chronic neurotoxicity | `neurotox_grade` | Rubric plus four enforced disciplines. Lineage A is outside the submitted scope; the 80 approved lineage-B rows carry no grade |
+| Hydrocephalus | `hydroceph_grade` | Its own written rubric, explicitly not a reuse of the renal or CNS scale |
+| Coagulopathy | mechanical | CTCAE v5.0 applied only to readouts CTCAE defines; ungraded rows state why in `grade_basis` |
+| Hepatic | none | `NOT_ASSIGNED` on all 253 rows — no hepatic rubric exists in the project |
+| Immunotoxicity | none, by design | Molecules only: no outcome is released and no artificial grade is manufactured |
 
-**A grade is therefore interpretable only against its own rubric, and a single pooled "toxicity
-grade" across endpoints would be a fabricated variable.** The dataset ships the per-endpoint
-grade, its rubric, and `grade_basis` on every graded row — the exact rule that produced it,
-visible on the row rather than implicit. **All grades are provisional pending subject-matter
-sign-off.** Three conventions are named because each is an easy place to introduce systematic
-error:
+A grade is therefore interpretable only against its own rubric, and **a single pooled "toxicity grade"
+across endpoints would be a fabricated variable**. The dataset ships the per-endpoint grade, its rubric,
+and `grade_basis` on every graded row — the exact rule that produced it, visible on the row rather than
+implicit. All grades are provisional pending subject-matter sign-off.
 
-1. **Incidence rows are graded by the severity of the event, not by the incidence.** "3 % of
-   patients had platelet counts below 25 × 10⁹/L" is a severe event at low incidence.
-2. **The comparator carries the grade,** and **direction is a grading input.** An adverse-event
-   rate at or below the control arm is grade 0 however alarming the term: in one tominersen study
-   CSF neurofilament light rose in *every* arm including placebo — the disease's own natural
-   history — so lower-dose arms rising less than placebo are correctly grade 0. A *fall* in that
-   marker after a target-lowering ASO is intended pharmacology; a treatment-emergent *rise* is
-   injury. By the same discipline **futility is not toxicity**, and a **marker-only readout cannot
-   reach grade 3.**
-3. **The scale is censored by study type, and that must be carried into any model.** A
-   spontaneous-report row cannot express a clinical course; a CSF-composition row cannot reach a
-   grade defined by whole-organism intervention. `study_type` is consequently a strong shortcut
-   predictor of grade and must be a covariate or stratification variable, never ignored. For the
-   same reason, two patent panels within kidney that normalise to different references are recorded
-   in different units and **never pooled.**
+Three conventions are named because each is an easy place to introduce systematic error.
 
-## 5. Verification, at three levels that are not interchangeable
+1. **Incidence rows are graded by the severity of the event, not by the incidence.** "3% of patients had
+   platelet counts below 25 × 10⁹/L" is a severe event at low incidence.
+2. **The comparator carries the grade, and direction is a grading input.** An adverse-event rate at or
+   below the control arm is grade 0 however alarming the term: in one study a CSF neurofilament marker
+   rose in every arm including placebo — the disease's own natural history — so lower-dose arms rising
+   less than placebo are correctly grade 0. A fall in that marker after a target-lowering antisense
+   oligonucleotide is intended pharmacology; a treatment-emergent rise is injury. By the same discipline
+   futility is not toxicity, and a marker-only readout cannot reach grade 3.
+3. **The scale is censored by study type, and that must be carried into any model.** A spontaneous-report
+   row cannot express a clinical course; a CSF-composition row cannot reach a grade defined by
+   whole-organism intervention. `study_type` is consequently a strong shortcut predictor of grade and
+   must be a covariate or a stratification variable, never ignored. For the same reason, two patent
+   panels within kidney that normalise to different references are recorded in different units and are
+   never pooled.
 
-1. **Structural QC** — schema conformance against declared enums, referential integrity, no
-   duplicate keys, range checks, and column-set integrity *in order*, so an added, dropped or
-   reordered column fails rather than passing quietly. Every suite exits non-zero and gates the
-   commit.
-2. **Source verification** — the number actually appears in the document the row cites.
-   Coagulopathy re-reads every committed source on every build: **1,876 of 1,876 readouts
-   located.**
-3. **Adversarial verification** — an independent party instructed to *refute* the row: fetch the
-   source, confirm the value at the claimed locus, confirm the row is about the endpoint it claims.
-   Thrombocytopenia **659 of 1,336 rows (49 %)**, 0 rejected, with all 115 values in one in-vitro
-   block recomputed from the raw per-replicate workbook. Coagulopathy **174 rows** — 117 confirmed,
-   50 corrected, 2 refuted, 5 unverifiable, **no fabrication found.**
+Model eligibility is derived for a given record, endpoint and task. It is never stored as an inherent
+property of a row: the same evidence object can be usable for descriptive research and unsuitable for
+concentration-response regression.
 
-**Structural validity and correctness are different properties.** Thrombocytopenia found two
-defects *after* rows passed schema QC, both producing structurally valid data that pointed the
-wrong way scientifically: a compound-name collision attached 39 rows describing an active
-phosphorothioate reagent to a record asserting zero phosphorothioate content, and a
-thiophosphoramidate backbone — correctly recorded as zero phosphorothioate linkages — pushed the
-zero-PS bucket's mean grade above every PS bucket. **Neither would have been caught by schema
-validation, referential integrity or range checks.** Both were caught by asking whether the
-assembled data still reproduced a relationship the field already knows.
+## 5. Quality assurance and scientific verification
 
+1. **Structural QC.** Schema conformance against declared enumerations, referential integrity, no
+   duplicate keys, range checks, and column-set integrity in order, so an added, dropped or reordered
+   column fails rather than passing quietly. Every suite exits non-zero and gates the commit.
+2. **Source verification** — the number actually appears in the document the row cites. Coagulopathy
+   re-reads every committed source on every build: **1,876 of 1,876 readouts located**.
+3. **Adversarial verification** — an independent party instructed to refute the row: fetch the source,
+   confirm the value at the claimed locus, confirm the row is about the endpoint it claims.
+   Thrombocytopenia **659 rows adversarially verified, 0 rejected**, with all 115 values in one in-vitro
+   block recomputed from the raw per-replicate workbook. Coagulopathy **174 rows** — 117 confirmed, 50
+   corrected, 2 refuted, 5 unverifiable, **no fabrication found**.
 
-## 6. What we corrected, and why we are telling you
+**Structural validity and correctness are different properties.** Thrombocytopenia found two defects
+after rows had passed schema QC, both producing structurally valid data that pointed the wrong way
+scientifically. A compound-name collision attached 39 rows describing an active phosphorothioate reagent
+to a record asserting zero phosphorothioate content. A thiophosphoramidate backbone — correctly recorded
+as zero phosphorothioate linkages — pushed the zero-PS bucket's mean grade above every PS bucket.
+Neither would have been caught by schema validation, referential integrity or a range check. Both were
+caught by asking whether the assembled data still reproduced a relationship the field already knows.
 
-The dataset was built with a correction log rather than a clean history, and the log ships with
-it. Representative corrections, each found by one curator checking another's work:
+Three further mechanisms operate over the written record rather than the rows. A gate registers every
+figure in the documents as measured, relayed, derived or withdrawn, and fails if one drifts, vanishes,
+or if a withdrawn figure reappears: currently **73 of 73**. Nine deliberate corruptions are injected
+into copies of the corpus and the gate must fail on each: **9 of 9**. A verifier shipped with the data
+recomputes the published figures from the released files alone, standard library only: **22 of 22**. It
+names the five figures it deliberately does not recompute, because their rules live in the curation
+history rather than in a single published column and a second implementation could agree by luck.
 
-- Twenty-one rows recording a rat study as a mouse study, with a published dose left absent — all
-  four binding statements in the source patent verified before the correction was applied.
+## 6. Correction log and the limits of interpretation
+
+The dataset was built with a correction log rather than a clean history, and the log ships with it.
+Representative corrections, each found by one curator checking another's work:
+
+- Twenty-one rows recording a rat study as a mouse study, with a published dose left absent. All four
+  binding statements in the source patent were verified before the correction was applied.
 - Twenty-four observations naming an analyte their source never measured, thirteen of them with a
   surrogate bioassay as the endpoint rather than the cytokine recorded.
-- Two source PDFs that corrupt the micro sign in their text layer, making any automated unit
-  scrape wrong by a factor of 1,000.
-- An assembler idiom (`str(s or "")`) that silently rewrote every zero-grade, zero-dose and
+- Two source PDFs that corrupt the micro sign in their text layer, making any automated unit scrape
+  wrong by a factor of 1,000.
+- An assembler idiom, `str(s or "")`, that silently rewrote every zero-grade, zero-dose and
   zero-incidence row as missing, because zero is falsy in Python — erasing precisely the negative
-  controls the dataset exists to preserve, and invisible in every summary statistic except the
-  grade histogram.
+  controls the dataset exists to preserve, and invisible in every summary statistic except the grade
+  histogram.
 
-**Source defects are recorded, never repaired.** Where a published sequence appears wrong — a
-missing leading residue, a cell holding a compound label instead of a sequence — the construct is
-held rather than corrected, because correcting a published sequence is a scientist's decision and
-not a curator's.
+One endpoint's labels did not survive this process and were withdrawn rather than repaired.
+Immunotoxicity's curated labels rested on a derived rule combining cytokine readings at or above a fixed
+cut-off, which was found not to validate the labels it produced. Separately, 134 of 276 zero values sat
+on cytokines the row's own declared readout does not name, and 24 rows attributed a value to a cytokine
+the cited paper never measured. Removing the outcome columns was insufficient because activity
+annotations had been written into 53 compound names, so the names were rebuilt. The endpoint ships as
+**119 molecules with no outcome column and no label**.
 
-**We include this section because a dataset that reports no corrections is either very small or
-not yet audited.**
+**Source defects are recorded, never repaired.** Where a published sequence appears wrong — a missing
+leading residue, a cell holding a compound label instead of a sequence — the construct is held rather
+than corrected, because correcting a published sequence is a scientist's decision and not a curator's.
 
+We include this section because a dataset that reports no corrections is either very small or not yet
+audited.
 
-*Counts are measured from the committed data, not transcribed, and the figures this document
-shares with the integrated narrative are verified against it on every build by
-`verify_narrative.py`, which fails rather than warns on a disagreement. Where an earlier figure of
-ours was withdrawn, the previous value is shown in the repository notes rather than edited away.*
+Counts are measured from the committed data, not transcribed, and the figures this document shares with
+the integrated narrative are verified against it on every build by a gate that fails rather than warns
+on a disagreement. Where an earlier figure of ours was withdrawn, the previous value is shown in the
+repository notes rather than edited away.

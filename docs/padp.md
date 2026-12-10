@@ -1,222 +1,218 @@
-# OligoTox Phase 2 — Integrated Public Access & Dissemination Plan
+# OligoTox Phase 2 — Public Access and Dissemination Plan
 
-**Submitted by GOG Digital Lab** (going forward, “the team”). **NIH/NCATS Oligonucleotide Toxicity (OligoTox) Open Data Challenge, Phase 2.** Submission
-part 3 of 4: *PADP, ≤ 5 pages.* The per-endpoint plans ship in full in the dataset part, which
-carries no page limit.
+**GOG Digital Lab** (going forward, "the team") | Public-access plan for the submission data,
+documentation and reproducible processing scripts.
 
-> **The structure of this plan, stated first, because it is the point.** The continuity guarantee
-> the Challenge actually requires — *that the U.S. Government can allow interested parties to use
-> the dataset even if the submitting team does not* — **is satisfied now and depends on none of the
-> open items below.** What remains open is **which rows ship under which terms**, not whether the
-> Government can authorise others to use what ships. Those two questions are kept apart throughout,
-> because conflating them is how a dataset acquires a rights claim it cannot support.
+The objective is durable, practical public reuse of the team-created dataset and documentation, without
+claiming ownership of third-party material the team may not be entitled to license. Three decisions are
+kept separate throughout: whether a scientific observation belongs in the dataset, whether its source
+permits a particular form of redistribution, and whether the record is eligible for modelling. **A
+rights flag is not a substitute for legal clearance.**
 
+The continuity guarantee the Challenge requires — that the U.S. Government can allow interested parties
+to use the dataset even if the team does not — is satisfied by §6 and depends on none of the open items
+below. What remains open is which rows ship under which terms, not whether the Government can authorise
+others to use what ships. Conflating those two questions is how a dataset acquires a rights claim it
+cannot support.
 
-## 1. Scope — the solution covered by this plan
+## 1. Scope of the public resource
 
-The submitted solution is a curated, per-measurement dataset of oligonucleotide toxicity across
-seven toxicities of interest, one of them (immunotoxicity) as molecules only, with **6,565
-observations over 854 constructs** in the approved scope, plus the documents
-that make it usable: a data dictionary and controlled vocabularies per endpoint, the methodology,
-the per-endpoint narratives, the source registries, the per-row rights records, and the committed
-scripts that regenerate every derived artefact.
+The release comprises **6,565 observation records** in the approved evidence scope, with construct
+tables, source registers, provenance fields, rights assessments, schemas, dictionaries and
+reproducibility files. These span the five principal measured endpoints and **80 chronic-CNS
+observations** retained as non-model-eligible descriptive evidence. The immunotoxicity companion
+resource contains **119 molecular descriptions with outcomes withheld**. Complement activation and
+acute neurotoxicity are excluded from the released observation scope.
 
-**The curation record is included, not just the tables.** A consumer can audit how any value
-entered the dataset rather than merely re-check it against a citation.
+Supporting documentation identifies which rows derive from human laboratory systems, human clinical
+evidence, animal models or undetermined subjects: **4,231 observations have a human subject**, 2,299 an
+animal subject and 35 are undetermined. Split-by-subject files are filtered views of the canonical
+records and are not counted again. Every observation can be traced to its source, with missing
+information and uncertainty preserved rather than filled.
 
-**No human-subjects data, no personally identifiable information, no protected health
-information.** The dataset holds aggregate toxicology values and design descriptors from published
-literature, regulatory documents, patents, trial registries and a spontaneous-reporting system.
-**There are therefore no privacy, consent or data-use-agreement constraints on redistribution** —
-a position holding uniformly across all endpoints, and the reason every remaining rights question
-below is about *copyright in sources*, never about subjects.
+The release consists of published aggregate or experimental observations and molecular descriptions,
+not identifiable individual patient files. The absence of obvious personal identifiers does not by
+itself prove that all underlying patient-level data are free of privacy restrictions; the release
+therefore excludes identified or restricted individual-level source material and retains only
+information judged appropriate for distribution under the documented source conditions.
 
-## 2. Licensing
+## 2. Licensing and lawful redistribution
 
-### 2.1 Team-produced work — settled
+### 2.1 Team-authored content
 
-- **Curated data tables, documentation, curation record: Creative Commons Attribution 4.0
-  International (CC BY 4.0)** — permissive and **irrevocable**, letting anyone including the U.S.
-  Government access, reuse, redistribute, modify and build upon the work in perpetuity, subject
-  only to attribution. *A more permissive dedication such as CC0 1.0 can be substituted at NCATS's
-  preference.*
-- **Code: the MIT licence.** Coagulopathy's plan is right to separate this and the integrated plan
-  adopts its position: CC BY is a documents-and-data licence and applying it to scripts is a known
-  anti-pattern. The other endpoints fold code into CC BY 4.0; **that is harmonised here, upward.**
-- **No patents, trade secrets or restrictive IP** are or will be claimed. There is no proprietary
-  component whose withdrawal could remove public access.
+- Documentation and team-authored curated materials are licensed **Creative Commons Attribution 4.0
+  (CC BY 4.0)**, limited to rights the team owns or can license. This is not a blanket sublicense of
+  third-party source texts, supplementary files or restricted database content. Licence notices
+  describe excluded rights explicitly and accompany every deposited release.
+- Analysis and build scripts are released under the **MIT licence**, with copyright notices preserved.
+  Dependency and third-party software licences are included where required. Code licensing is distinct
+  from licensing source research materials or extracted content.
+- **No proprietary access gate** applies to the team-authored distribution files. That commitment does
+  not extinguish external rights, patent claims or conditions attached to original source documents,
+  which remain governed by their respective rights holders.
 
-### 2.2 Third-party sources — two questions, never one
+### 2.2 Third-party material: source files and extracted observations
 
-1. **Source-file republication** — may the article PDF or supplementary archive itself be
-   redistributed? **For almost every retrieved file, no, and none is**: only its checksum,
-   retrieval URL and inner inventory are published. **Declared exceptions are named rather than
-   buried** — thrombocytopenia commits one supplementary workbook in full on its article's own
-   `cc by` licence field, because it is the direct input to a scientist-approved lane.
-2. **Extracted-fact reuse** — may the numeric values, with citation, ship inside the dataset?
-   That is what the per-row classification addresses, and all it addresses.
+1. **Source-file republication and reuse of extracted facts require distinct assessments.** Third-party
+   PDFs, datasets and supplementary archives are not republished merely because they were consulted.
+   The release provides source citations, persistent locators where available, retrieval metadata and
+   per-file checksums rather than copies of restricted files. One declared exception is named rather
+   than buried: one endpoint commits a single supplementary workbook in full, on its article's own
+   CC BY licence field, because it is the direct input to a scientist-approved lane.
+2. **Extracted observations retain a per-row source classification**, with an explicit review status
+   for records whose legal basis is unresolved. No automatic public-domain label is inferred from
+   publication by a government-hosted service, presence in a trial registry, or approval of a product
+   label.
 
-**Every classification is a project classification, not legal clearance.** It records the licence
-each rights holder declares, resolved source by source, read from the source's **own licence
-field** and never from the fact that a document is free to read. It asserts no fair-use conclusion
-and clears no row for release.
+The rights ledger is an auditable inventory, not a legal opinion and not a clearance decision.
 
-### 2.3 What can and cannot yet be asserted over the data
+### 2.3 Source classes and unresolved exceptions
 
-> **Divergence 1 — two endpoints assert a data licence and two explicitly decline to, and the ones
-> declining are right.** Hepatic states that **no single licence can be asserted** over its
-> extracted data while 12 of its rows derive from a CC BY-NC-ND (NoDerivatives) source, and
-> recommends release under CC BY 4.0 **with the held rows flagged in place** so a user sees the
-> position rather than inheriting a claim. Coagulopathy writes of an *intended* licence, requires
-> that the final release carry approved licence texts, and states that any grant — including to the
-> U.S. Government — **covers only rights the team owns or may lawfully license**. Thrombocytopenia
-> holds two whole classes on **proposed hold pending the project lead's ruling**: sources with no
-> open licence declared, and ClinicalTrials.gov posted results, with **zero withdrawn and zero
-> cleared**. Kidney and hydrocephalus assert CC BY 4.0 more plainly.
->
-> **This plan adopts the cautious position, project-wide.** The dataset releases under CC BY 4.0
-> over team-produced work, with **per-row rights recorded and held rows flagged in place**, and it
-> makes no blanket licence assertion over extracted facts whose source basis is unresolved. An
-> evidenced partial position is stronger than an unevidenced complete one.
+Some source classes carry article-specific no-derivatives or other restrictive terms. The cited science
+remains part of the evidence map, but the form of a public derivative depends on the rights attached to
+each source. The public manifest distinguishes cleared, attribution-restricted, review-pending and
+metadata-only records rather than assigning them one implied permission.
 
-> **Divergence 2 — the registry rights basis: a project-wide conflict, now ruled.**
->
-> Thrombocytopenia **withdrew** the claim that ClinicalTrials.gov posted results are U.S. federal
-> agency work — results are submitted by the trial *sponsor* under FDAAA
-> 801, so 17 U.S.C. §105 does not reach them and NLM's own terms govern. Its own package audit then
-> found **32 false claims** traceable to that one reclassification, including in its own PADP.
-> Hepatic reached the same position independently. Two other endpoints still asserted the retired
-> basis, and at that point the exposure was **35%** of the submission.
->
-> **The team ruled centrally, and ratified that ruling**: ClinicalTrials.gov
-> receives no blanket public-domain classification and sponsor-submitted provenance is preserved.
-> EMA material is reusable **with attribution, which is a licence and not public domain**, and FDA
-> approval does not transfer manufacturer authorship. Thrombocytopenia has since propagated the
-> ruling through **462 rows** and now derives the published rights value from its live
-> determination on every build rather than restating it by hand; hepatic has applied it to its own
-> staged rows.
->
-> **The residual exposure is now zero.** The scope ruling took it from 3,085 to 767
-> rows, as chronic neurotoxicity's **2,318** left with lineage A. Hydrocephalus held those **767**
-> and applied the ruling: no ClinicalTrials.gov row in the approved scope now claims
-> public domain, and all are flagged in place.
->
-> **What the project will not do is ship two contradictory rights bases for the same kind of
-> document.** **Both families that were genuinely unruled have since been ruled.** Values
-> extracted from US patents are cleared as cited facts and stay in the legal review, the "US
-> government publication" ground being refused as inconsistent with the label ruling. WHO INN
-> names are cleared on WHO's statement that an INN is public property, and the chemistry decoded
-> from them as our own derivation of fact. The lists stay out of the release.
+Where a value or passage lacks a sufficiently established redistribution basis, the substitute is a
+permitted locator, citation and metadata record until clearance or a narrower lawful publication path
+is established. **Rows whose basis is unresolved ship flagged rather than cleared or withdrawn.**
 
-> **Divergence 3 — four rights vocabularies for one question.** Thrombocytopenia uses eight named
-> classes; hepatic uses tiers A/B/C with the licence read per article from the Europe PMC `core`
-> record; kidney and hydrocephalus carry row-level rights files; coagulopathy records per-row
-> status alongside preserved historical classes. All four are defensible and none maps onto
-> another. **A crosswalk is required before a single rights table can ship** — the third such
-> crosswalk this submission needs, after missingness and backbone chemistry, and like those it
-> belongs in the canonical schema.
+### 2.4 Trial registries, regulatory assessments and drug labels
 
-### 2.4 One question still with the legal review
+ClinicalTrials.gov is a public access platform, but sponsor-submitted results are not described as
+United States government-authored public-domain works. The source ledger retains sponsor provenance and
+the applicable platform terms, without treating registry accessibility as an unrestricted licence.
 
-**Who owns a drug label?** The team ruled that FDA approval does not transfer the manufacturer's
-authorship, so label rows do not take the public-domain tier and are held at D. That reading is
-provisional pending confirmation, and whether roughly **800** no-derivatives rows belong in the
-review is open. Only a ruling can close either.
+EMA-origin material may permit reuse with attribution under the agency's reuse terms, subject to
+third-party content and document-specific restrictions — attribution is a licence, not public domain.
+FDA approval of manufacturer-authored prescribing information does not by itself establish government
+ownership of that text; the **91 protected label records** retain their own source and rights
+classification. Identifiers and chemistry obtained from patents, drug-naming sources and regulatory
+documents are preserved with provenance, and reuse of source text, patent figures and compiled lists is
+assessed separately. Scientific citation is not a blanket permission to republish copyrighted
+expression.
 
-## 3. Public access — hosting and persistence
+**No source family is exempted from rights review merely because its observations are valuable.**
 
-- **Primary distribution:** the public repository **`github.com/GOGLab/oligotox-dataset`**, published
-  without the curation history and, beyond the exception named in §2.2, without third-party source
-  files; readable without registration, login, dependency or licence.
-- **Independent archival persistence and a citable identifier:** a versioned snapshot of each
-  release is deposited in a public long-term archive — **Zenodo or an NIH-designated repository** —
-  and assigned a **DOI**, so the dataset remains findable and retrievable **independently of the
-  team or any single hosting account.**
-- **Non-proprietary formats throughout:** UTF-8 CSV for data, Markdown for documentation, JSON for
-  the curation record — all openable with free, ubiquitous tooling.
+### 2.5 Four rights vocabularies, and the crosswalk they need
 
-## 4. Dissemination
+The endpoints do not share one rights vocabulary. One uses eight named classes; one uses tiers with the
+licence read per article from the publisher's own record; two carry row-level rights files; one records
+per-row status alongside preserved historical classes. All four are defensible and none maps cleanly
+onto another. A crosswalk mapping local terminology to a consistent release vocabulary, while retaining
+each original field, is **a release-quality requirement and not a reason to fabricate missing legal
+certainty**. Unknown, conflicting and review-pending classes stay visible. Nothing in this plan is
+summed across endpoints, because adding one endpoint's "basis unresolved" to another's "unresolved"
+would invent an equivalence the sources never agreed to.
 
-Documentation for reuse ships with the data: per-endpoint README, schema, methodology and source
+### 2.6 Submission proceeds with the legal review open
+
+The focused legal review is **not a precondition for submission**. Redistribution authorisation may
+remain pending per row, the review runs in parallel, and affected rows ship flagged: the registry rows
+held in place, the 91 protected label records, 12 rows from a no-derivatives source, the 80 chronic-CNS
+rows released for publication — 75 with an unreviewed rights classification and 5 from labels — and the
+no-derivatives question covering roughly 800 further rows. Immunotoxicity's 119 molecules ship with
+their rights metadata **declared absent** rather than assumed.
+
+One question remains with the review: whether regulatory approval transfers a manufacturer's authorship
+in a drug label. The team ruled that it does not, so label rows are held rather than taking the
+public-domain tier. That reading is provisional pending confirmation.
+
+**This is a disclosure, not a gap.** A dataset that knows which of its rows it may redistribute is
+making the stronger claim.
+
+## 3. Public repositories and long-term preservation
+
+- **Primary distribution** is the public repository **`github.com/GOGLab/oligotox-dataset`**, containing
+  the team-created tables, schema, data dictionaries, permitted derived views, documentation, source
+  references and code. Access requires no account and no proprietary software. Public release is
+  verified at the destination rather than described as complete because a repository path is planned.
+- **A versioned independent archive** — Zenodo or an NIH-designated repository — holds a citable
+  snapshot and a persistent identifier. DOI registration and the deposit are confirmed against the
+  published files before any submission claim describes them as complete.
+- **Non-proprietary formats throughout:** UTF-8 CSV for data, Markdown for documentation, JSON for the
+  curation record, all openable with free and ubiquitous tooling.
+
+## 4. Documentation, discovery and reusable science
+
+Documentation for reuse ships with the data: a per-endpoint README, schema, methodology and source
 registry, plus this plan and the integrated narrative. Every derived artefact regenerates from the
 committed canonical tables by committed scripts.
 
-**What is reproducible, stated precisely.** Assembly from the committed record regenerates the
-row set and the stable key assignment exactly, but **not byte-identically** where named enrichment
-passes add columns afterwards. **Re-extraction from the original sources is a third thing and is
-not reproducible from this repository at all** — source payloads are deliberately kept out of the
-release (those in the working tree are not exported), so it needs lawful access to the originals, for which the record supplies the citation, exact
-locus, retrieval URL and a per-file checksum. The methodology part gives the per-endpoint detail.
+**What is reproducible, stated precisely.** Assembly from the committed record regenerates the row set
+and the stable key assignment exactly, but **not byte-identically** where named enrichment passes add
+columns afterwards. **Re-extraction from the original sources is a third thing and is not reproducible
+from this repository at all** — source payloads are deliberately kept out of the release — so it needs
+lawful access to the originals, for which the record supplies the citation, exact locus, retrieval
+locator and a per-file checksum.
 
 **FAIR alignment.** *Findable* — stable primary keys per endpoint, an archival DOI, descriptive
-metadata. *Accessible* — open repository and archive, open formats, no gatekeeping. *Interoperable*
-— controlled vocabularies and a normalised two-table schema shared across endpoints, with the three
-crosswalks named above as the remaining work. *Reusable* — CC BY 4.0 plus per-row provenance
-(`source_id`, `source_ref`, `source_table`) so any value is re-verifiable against its exact locus.
+metadata. *Accessible* — open repository and archive, open formats, no gatekeeping. *Interoperable* —
+controlled vocabularies and a normalised two-table schema shared across endpoints, with the crosswalks
+named above as remaining work. *Reusable* — CC BY 4.0 plus per-row provenance, so any value is
+re-verifiable against its exact locus.
 
-### 2.5 Submission proceeds with the legal review open
+## 5. Rights review and conditional public scope
 
-**Ruled by the team.** The focused legal review of §2.4 is **not a precondition for submission.**
-Redistribution authorization may remain **pending per row**, the review runs in parallel, and rows
-whose source basis is unresolved **ship flagged rather than cleared or withdrawn** — hydrocephalus's
-**767** ClinicalTrials.gov rows, the **91** protected drug-label records, hepatic's **12** CC BY-NC-ND
-rows, the **80** chronic-CNS rows released for publication (**75** with an unreviewed rights
-classification, **5** from labels), and roughly **800** on the no-derivatives question.
-Immunotoxicity's **119** rows ship as molecules only, with their rights metadata **declared absent**.
+Records with unresolved source classifications remain scientifically documented but are not
+automatically licensed for unrestricted redistribution. This affects trial registry results, selected
+prescribing-information records, material under restrictive article licences, and some chronic-CNS
+observations. The final release manifest identifies the public disposition of each class, including
+records supplied as permitted metadata-only references.
 
-**This is a disclosure, not a gap.** Two endpoints independently declined to assert a blanket
-licence over extracted facts, and that is the position carried forward: an evidenced partial
-position rather than an unevidenced complete one. A dataset that knows which of its rows it may
-redistribute is making the stronger claim.
+**The priority is an accurate partial release over an unsupported universal assertion** that all
+third-party material is cleared. Every restriction and exception is intelligible to a user, with a
+source locator for independently obtaining the original under its applicable access terms.
 
-## 5. Continuity and U.S. Government use contingency *(required)*
+## 6. Continuity and U.S. Government use
 
-- **Scenario A — normal operation.** The team maintains the repository and the archival deposit.
-  Third parties use the dataset under CC BY 4.0 and the code under MIT.
-- **Scenario B — the team ceases activity or fails to disseminate.** **No action by the team is
-  needed for continued public use.** The work has already been released under an **irrevocable**
-  CC BY 4.0 licence and a copy is deposited in an **independent public archive with a DOI**. The
-  U.S. Government and any interested party may continue to access, copy, host and build upon it
-  **without further permission**. The permissive licence and the independent archival copy are the
-  mechanisms that accomplish this plan.
-- **Scenario C — explicit government grant.** The team additionally grants the U.S. Government a
-  **non-exclusive, irrevocable, royalty-free, worldwide right** to use, reproduce, distribute,
-  publicly display, host copies of, and **authorise others to use** the dataset and its
-  documentation. This right survives any cessation of the team's activity. **As coagulopathy's plan
-  correctly qualifies, a grant conveys only rights the team owns or may lawfully license** — which
-  is why §2.3 matters and why it is stated rather than papered over.
+- **Normal operation.** The team maintains the public repository and the archived snapshots. Third
+  parties use the dataset under CC BY 4.0 and the code under MIT, subject to the exclusions in the
+  release manifest.
+- **If the team ceases activity.** **No action by the team is required for continued public use.** The
+  work is released under an irrevocable CC BY 4.0 licence over rights the team owns, and a copy is
+  deposited in an independent public archive with a DOI. This mechanism becomes operative once the
+  snapshot and identifiers are deposited and verified; the plan does not claim that a future deposit
+  has already occurred.
+- **Explicit government grant.** The team grants the U.S. Government a non-exclusive, irrevocable,
+  royalty-free, worldwide right to use, reproduce, distribute, publicly display, host copies of and
+  **authorise others to use** the dataset and its documentation. The right survives any cessation of
+  the team's activity. A grant conveys only rights the team owns or may lawfully license; third-party
+  rights cannot be granted without authority from their holders.
 
 **In no scenario does third-party or Government use depend on the team's ongoing involvement, on a
 proprietary service, or on any revocable permission.**
 
-## 6. Maintenance and versioning
+## 7. Version control, corrections and stewardship
 
-Versioned releases with a changelog, each archived under its own DOI so prior versions remain
-citable. **A release must not be described as fully verified while any block is outstanding** —
-rows verified against their primary source carry a marker. Provisional grades are flagged in-row.
-Corrections are tracked in the public changelog: where an earlier figure of ours was withdrawn,
-**the previous value is shown rather than edited away**, and this plan follows that rule about its
-own predecessors.
+Versioned releases with a changelog, each archived under its own DOI so prior versions remain citable.
+**A release is not described as fully verified while any block is outstanding** — rows verified against
+their primary source carry a marker, and provisional grades are flagged in-row. Corrections are tracked
+in the public changelog: where an earlier figure of ours was withdrawn, the previous value is shown
+rather than edited away, and this plan follows that rule about its own predecessors.
 
-## 7. Stewardship
+**Maintainer:** the team, via the public repository. **Fallback steward:** the independent public
+archive, preserving the deposited snapshot and DOI irrespective of team status. **Challenge contact:**
+as listed in the Phase 2 submission record.
 
-**Maintainer:** the team, via the public repository. **Fallback steward:** the
-independent public archive, preserving the deposited snapshot and DOI irrespective of team status.
-**Challenge contact:** as listed in the Phase 2 submission record.
-
-## 8. Compliance summary
+## 8. Compliance and verification checklist
 
 - Consistent with **NIH Scientific Data Sharing / Public Access policy** and **FAIR**.
-- **Open, irrevocable licence** over team-produced work ensures perpetual public usability, and the
-  **required Government contingency is satisfied independently of every open item in §2.**
+- **Open, irrevocable licensing and independent preservation** support long-term reuse of team-authored
+  material. Their effectiveness depends on completing the actual publication, including valid licence
+  files, and shipping a manifest that distinguishes material the team can sublicense from content
+  governed by third parties.
 - **No PII, no PHI, no human-subjects data** → no privacy or consent barriers.
-- **Provenance and rights recorded per row** (immunotoxicity's rights are declared absent), auditable record by record, with unresolved bases
-  **flagged in place rather than cleared or withdrawn**.
-- **Two items must close before release:** the rights-vocabulary crosswalk (§2.3) and the
-  drug-label reading (§2.4). Neither affects §5.
+- **Provenance and rights recorded per row**, auditable record by record, with unresolved bases flagged
+  in place. The immunotoxicity molecular table expressly lacks a populated row-level rights field, and
+  that absence is disclosed rather than treated as a grant of unrestricted reuse.
+- **Before any final public-distribution claim:** verify the endpoint-rights crosswalk, resolve or
+  appropriately constrain the publication form of review-pending material, and confirm the persistent
+  archival deposit and the government-use rights statement. Neither open item affects §6.
 
+---
 
 *Prepared for the OligoTox Phase 2 submission. Counts are measured from the committed data, not
-transcribed, and the figures this plan shares with the integrated narrative are verified against it
-on every build. This plan states the cautious position wherever two endpoints differ, and names the
+transcribed, and the figures this plan shares with the integrated narrative are verified against it on
+every build. This plan states the cautious position wherever two endpoints differ, and names the
 endpoint on each side rather than averaging them.*
