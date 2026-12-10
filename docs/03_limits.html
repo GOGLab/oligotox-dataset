@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OligoTox · What It Supports</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #07090f; --bg2: #0d1117; --bg3: #131a24; --border: #1e2d40;
+    --text: #cdd9e5; --muted: #546e7a;
+    --accent1: #00e5ff; --accent2: #69ff47; --accent3: #ff6b6b;
+    --accent4: #ffd166; --accent5: #c084fc; --accent6: #fb923c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; min-height: 100vh; overflow-x: hidden; }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events: none; z-index: 0;
+  }
+  .page { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  .site-nav { display: flex; gap: 4px; margin-bottom: 30px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .site-nav a { padding: 9px 18px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); text-decoration: none;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .2s; }
+  .site-nav a:hover { color: var(--text); }
+  .site-nav a.here { color: var(--accent2); border-bottom-color: var(--accent2); }
+
+  header { margin-bottom: 36px; }
+  .logo { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 4px; color: var(--muted); text-transform: uppercase; margin-bottom: 12px; }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(26px, 3.6vw, 46px); font-weight: 800; line-height: 1.07; }
+  h1 span { color: var(--accent2); }
+  .subtitle { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.7; max-width: 760px; }
+  .byline { margin-top: 14px; font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+  .byline strong { color: var(--text); }
+
+  .section { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .section-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .lede { font-size: 12.5px; color: var(--muted); line-height: 1.8; margin-bottom: 18px; max-width: 870px; }
+  .lede strong { color: var(--text); }
+
+  /* CORE COMPOSITION */
+  .core-bar { display: flex; height: 44px; border-radius: 8px; overflow: hidden; margin-bottom: 10px; border: 1px solid var(--border); }
+  .core-seg { display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 13px; color: #07090f; }
+  .core-key { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+  .core-key i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; font-style: normal; }
+  .zero-note { border-left: 3px solid var(--accent3); background: rgba(255,107,107,0.05); border-radius: 0 8px 8px 0;
+    padding: 12px 16px; font-size: 11.5px; color: var(--muted); line-height: 1.75; }
+  .zero-note strong { color: var(--accent3); }
+
+  /* FINDING CARDS */
+  .find-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+  .find { border: 1px solid var(--border); border-left: 3px solid var(--fc); border-radius: 8px; padding: 15px 16px; background: var(--bg3); }
+  .find-n { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 21px; color: var(--fc); line-height: 1.1; }
+  .find-t { font-size: 11.5px; font-weight: 700; margin: 5px 0 5px; }
+  .find-d { font-size: 11px; color: var(--muted); line-height: 1.7; }
+
+  /* LEAKAGE */
+  .leak-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .leak { border: 1px solid var(--border); border-radius: 8px; padding: 15px; background: var(--bg3); text-align: center; }
+  .leak-v { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 26px; }
+  .leak-l { font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+  /* NUMBERS TABLE */
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .nt { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 11.5px; }
+  .nt th { background: var(--bg3); padding: 9px 12px; text-align: left; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--border); }
+  .nt th.r, .nt td.r { text-align: right; }
+  .nt td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  .nt tr:last-child td { border-bottom: none; }
+  .nt tr:hover td { background: var(--bg3); }
+  .nt .big { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; }
+
+  /* QUESTIONS */
+  .q { border: 1px solid var(--border); border-radius: 10px; background: var(--bg3); padding: 16px 18px; margin-bottom: 12px; }
+  .q-h { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; margin-bottom: 7px; display: flex; gap: 10px; align-items: baseline; }
+  .q-tag { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
+  .q-d { font-size: 11.5px; color: var(--muted); line-height: 1.8; }
+  .q-d b { color: var(--text); font-weight: 600; }
+  .q-ask { margin-top: 9px; font-size: 11.5px; color: var(--accent1); line-height: 1.7; }
+
+  /* WOULD-TAKE */
+  .take-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .take { border: 1px dashed var(--border); border-radius: 8px; padding: 15px; background: rgba(105,255,71,0.025); }
+  .take-t { font-size: 11.5px; font-weight: 700; color: var(--accent2); margin-bottom: 5px; }
+  .take-d { font-size: 11px; color: var(--muted); line-height: 1.7; }
+
+  .callout { border: 1px solid rgba(255,107,107,0.3); background: rgba(255,107,107,0.05); border-radius: 8px; padding: 16px 18px; font-size: 12.5px; line-height: 1.85; }
+  .callout strong { color: var(--accent3); }
+
+  footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); line-height: 1.9; }
+  footer strong { color: var(--text); }
+  code { background: var(--bg3); padding: 1px 5px; border-radius: 3px; font-size: 0.92em; color: var(--accent1); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="01_dataset.html">① The Dataset</a>
+    <a href="02_provenance.html">② Provenance &amp; Rights</a>
+    <a href="03_limits.html" class="here">③ What It Supports</a>
+  </nav>
+
+  <header>
+    <div class="logo">OligoTox · What It Supports · v1.0</div>
+    <h1>What <span>1,610</span> rows<br>are, and are not, enough for</h1>
+    <p class="subtitle">The most useful thing a dataset can publish is the shape of its own limits. This page
+    is where the modelling core comes from, why one endpoint ships without any outcome at all, why there is no
+    model and no AUC anywhere in this release, and what would have to change for that to be different.</p>
+    <p class="byline">Submitted by <strong>GOG Digital Lab</strong> &nbsp;·&nbsp; Phase 2, NIH/NCATS OligoTox Open Data Challenge</p>
+  </header>
+
+  <!-- THE CORE -->
+  <div class="section">
+    <div class="section-title">Where the usable rows come from</div>
+    <p class="lede"><strong>All 4,231 human rows are core evidence</strong>, and 1,610 of them carry both a
+    disclosed sequence and a numeric outcome — the co-occurrence a model actually needs. The table below shows
+    the narrower tier inside that: the 1,065 rows from human laboratory systems, which alone carry controlled
+    exposure, and the 297 of those that are sequence-backed and numeric. <strong>Two endpoints contribute
+    nothing to the narrow tier</strong>, and the dataset prints those zeros rather than omitting the rows.</p>
+    <div class="core-bar">
+      <div class="core-seg" style="width:61.9%;background:#00e5ff">184</div>
+      <div class="core-seg" style="width:18.5%;background:#69ff47">55</div>
+      <div class="core-seg" style="width:14.1%;background:#a6f08a">42</div>
+      <div class="core-seg" style="width:5.4%;background:#0097a8;color:#cdd9e5;font-size:11px">16</div>
+    </div>
+    <div class="core-key">
+      <span><i style="background:#00e5ff"></i>thrombocytopenia 184</span>
+      <span><i style="background:#69ff47"></i>kidney 55</span>
+      <span><i style="background:#a6f08a"></i>hepatic 42</span>
+      <span><i style="background:#0097a8"></i>coagulopathy 16</span>
+      <span><i style="background:#546e7a"></i>hydrocephalus 0 · chronic CNS 0 · immunotoxicity 0</span>
+    </div>
+
+    <div class="tbl-wrap"><table class="nt">
+      <thead><tr><th>endpoint</th><th class="r">rows</th><th class="r">human in vitro</th><th class="r">+ sequence</th><th class="r">+ numeric value</th></tr></thead>
+      <tbody>
+        <tr><td>thrombocytopenia</td><td class="r">1,959</td><td class="r">451</td><td class="r">392</td><td class="r big" style="color:var(--accent2)">184</td></tr>
+        <tr><td>kidney</td><td class="r">246</td><td class="r">67</td><td class="r">61</td><td class="r big" style="color:var(--accent2)">55</td></tr>
+        <tr><td>hepatic</td><td class="r">253</td><td class="r">66</td><td class="r">42</td><td class="r big" style="color:var(--accent2)">42</td></tr>
+        <tr><td>coagulopathy</td><td class="r">2,685</td><td class="r">431</td><td class="r">90</td><td class="r big" style="color:var(--accent2)">16</td></tr>
+        <tr><td>hydrocephalus</td><td class="r">1,342</td><td class="r">0</td><td class="r">0</td><td class="r big" style="color:var(--accent3)">0</td></tr>
+        <tr><td>chronic CNS, lineage B</td><td class="r">80</td><td class="r">50</td><td class="r">—</td><td class="r big" style="color:var(--accent3)">0</td></tr>
+        <tr><td>immunotoxicity</td><td class="r">119 mol</td><td class="r">—</td><td class="r">—</td><td class="r big" style="color:var(--accent3)">0</td></tr>
+        <tr><td><strong>total</strong></td><td class="r"><strong>6,565</strong></td><td class="r"><strong>1,065</strong></td><td class="r"><strong>585</strong></td><td class="r big" style="color:var(--accent2)">297</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="zero-note" style="margin-top:16px">
+      <strong>Coagulopathy is the instructive one.</strong> It is the largest endpoint by row count — 2,685 — and
+      contributes 16. Most of its rows are clinical records or drug labels, and 1,767 are deliberately left
+      ungraded because CTCAE defines no cut-off for the readout. A dataset that reported only its row count
+      would be describing something that does not exist.
+    </div>
+  </div>
+
+  <!-- NO LABELS -->
+  <div class="section">
+    <div class="section-title">Why immunotoxicity ships without a single outcome</div>
+    <p class="lede">This endpoint had labels. They were examined before release and withdrawn. Four findings,
+    each independently sufficient; together they meant that dropping the outcome columns was not even enough,
+    because activity had been written into the molecule names themselves.</p>
+    <div class="find-grid">
+      <div class="find" style="--fc:var(--accent3)">
+        <div class="find-n">Ruled</div>
+        <div class="find-t">The labelling rule does not validate</div>
+        <div class="find-d">The labels came from a derived rule — a composite of cytokine readings at or above a fixed cut-off. The team ruled that it does not validate the labels it produces. Anything trained on them inherits that.</div>
+      </div>
+      <div class="find" style="--fc:var(--accent3)">
+        <div class="find-n">134 / 276</div>
+        <div class="find-t">Zeros on cytokines never measured</div>
+        <div class="find-d">Almost half the zero values sat on cytokines that the row's own declared readout does not name. A zero there is not a negative result; it is an absence wearing a result's clothing.</div>
+      </div>
+      <div class="find" style="--fc:var(--accent3)">
+        <div class="find-n">24</div>
+        <div class="find-t">Rows citing unmeasured cytokines</div>
+        <div class="find-d">Twenty-four rows attribute a value to a cytokine the cited paper never measured at all.</div>
+      </div>
+      <div class="find" style="--fc:var(--accent4)">
+        <div class="find-n">53</div>
+        <div class="find-t">Compound names carrying the answer</div>
+        <div class="find-d">Curation had written activity annotations into 53 compound names. Any model reading names would have scored its own labels back. The names were rebuilt before release.</div>
+      </div>
+    </div>
+    <p class="lede" style="margin:16px 0 0">Three further rows were dropped entirely: a 1995 source was read
+    first-hand and could not support the species or the sequences attributed to them.
+    <strong>119 molecules ship, with no outcome column and no label</strong>, and
+    <code>DECLARATION.md</code> carries the full account.</p>
+  </div>
+
+  <!-- LEAKAGE -->
+  <div class="section">
+    <div class="section-title">The leakage structure, which is the real constraint</div>
+    <p class="lede">Even with labels, this set could not be split honestly. The 119 molecules are not 119
+    independent observations: they come from a handful of papers, and compounds within a paper share design
+    lineage.</p>
+    <div class="leak-grid">
+      <div class="leak"><div class="leak-v" style="color:var(--accent1)">119</div><div class="leak-l">molecules</div></div>
+      <div class="leak"><div class="leak-v" style="color:var(--accent1)">118</div><div class="leak-l">distinct identity keys</div></div>
+      <div class="leak"><div class="leak-v" style="color:var(--accent4)">98</div><div class="leak-l">sequence families</div></div>
+      <div class="leak"><div class="leak-v" style="color:var(--accent3)">17</div><div class="leak-l">leakage groups</div></div>
+      <div class="leak"><div class="leak-v" style="color:var(--accent3)">40%</div><div class="leak-l">in the largest group</div></div>
+    </div>
+    <div class="callout">
+      <strong>Seventeen groups, and one of them holds 48 of the 119 molecules.</strong> A random split puts
+      relatives of the test set into training. A grouped split leaves too few groups to hold any out. An
+      eighteen-compound test set drawn from this structure cannot be clean of it, whatever the score says — and
+      a score computed on labels the dataset does not stand behind would be the most quotable and least
+      defensible number in the whole release.
+    </div>
+  </div>
+
+  <!-- WHAT IS RELEASED INSTEAD -->
+  <div class="section">
+    <div class="section-title">What is released instead of a model</div>
+    <p class="lede">The feature engineering survives the labels, because it describes molecules rather than
+    judging them. It ships as a companion tool, kept apart from the dataset.</p>
+    <div class="take-grid">
+      <div class="take">
+        <div class="take-t">Thirty-two features</div>
+        <div class="take-d">Composition, motifs, chemistry and position — the set the published literature associates with immune activation, which would otherwise take a day to assemble from twenty years of papers.</div>
+      </div>
+      <div class="take">
+        <div class="take-t">Standard library only</div>
+        <div class="take-d">Python 3.9, nothing to install. Give it a sequence and its declared chemistry; it returns numbers.</div>
+      </div>
+      <div class="take">
+        <div class="take-t">No outcome, no model</div>
+        <div class="take-d">It assigns no label, fits nothing and predicts nothing. That is the whole design, not a limitation of the implementation.</div>
+      </div>
+      <div class="take">
+        <div class="take-t">Checkable</div>
+        <div class="take-d">A <code>--check</code> mode reproduces the original feature matrix exactly, so the port can be trusted against the work it came from.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPEN QUESTIONS -->
+  <div class="section">
+    <div class="section-title">Open questions, stated rather than resolved</div>
+    <p class="lede">Four things this release knows it has not settled. Publishing them is cheaper than having a
+    reader find them.</p>
+
+    <div class="q">
+      <div class="q-h"><span class="q-tag" style="background:rgba(105,255,71,0.15);color:var(--accent2)">answered</span>
+      Coagulopathy's “human in vitro 400” — resolved to 431 on 9 December 2026</div>
+      <div class="q-d">The documents printed <b>400</b>, which could not be reconstructed from any published
+      column. The shipped <code>human_system_subtype</code> settles it: 380 <code>primary_blood_or_plasma</code>
+      + 40 <code>purified_or_recombinant_protein</code> + 11 <code>cells_or_tissue</code> = <b>431</b>. The three
+      further rows marked <code>unresolved</code> are where the competing <b>434</b> came from, and they are not
+      counted. The human-laboratory total moved 1,034 → <b>1,065</b> with it.</div>
+      <div class="q-ask">→ A reviewer who tries the obvious reconstruction now reproduces the figure.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-h"><span class="q-tag" style="background:rgba(192,132,252,0.15);color:var(--accent5)">chemistry</span>
+      2′F: the data and the literature disagree on which way it pushes</div>
+      <div class="q-d">Only two 2′F examples exist in the curated set and they disagree — one positive with TLR8
+      still firing, one negative. The sources distinguish <b>2′F-adenosine</b>, reported as the most effective
+      per-position modification for immune suppression, from 2′F generally, which does not replicate the
+      position-3 effect that 2′OMe-G produces.</div>
+      <div class="q-ask">→ Is “2′F” one feature or several? A molecule-level flag may be the wrong variable.</div>
+    </div>
+
+    <div class="q">
+      <div class="q-h"><span class="q-tag" style="background:rgba(0,229,255,0.15);color:var(--accent1)">labels</span>
+      poly-U is the canonical agonist in one paper and the baseline in another</div>
+      <div class="q-d">A 2004 discovery paper introduces poly-U as <i>the</i> primary TLR7 ligand. A 2009
+      screen in human PBMCs uses a poly-U 21-mer as its <b>baseline</b>, with a single G at position 2 or 13
+      driving activation. The same entity, opposite roles.</div>
+      <div class="q-ask">→ A real conflict, or two constructs our records have flattened into one description?</div>
+    </div>
+
+    <div class="q">
+      <div class="q-h"><span class="q-tag" style="background:rgba(255,209,102,0.15);color:var(--accent4)">structure</span>
+      Inhibitory oligonucleotides look like agonists</div>
+      <div class="q-d">A 2010 source contributes seven <i>antagonists</i> — TLR9 inhibitors with a defined
+      pharmacophore, a TLR7 antagonist and a telomeric ODN. Held out, the earlier exploratory model recovered
+      two of seven. Not a tuning failure: an antagonist and an agonist can share every feature recorded here.</div>
+      <div class="q-ask">→ Should inhibitory oligonucleotides be a separate population rather than negatives?</div>
+    </div>
+  </div>
+
+  <!-- WHAT WOULD CHANGE IT -->
+  <div class="section">
+    <div class="section-title">What would have to change</div>
+    <p class="lede">Not a roadmap, and nothing here is promised. These are the specific scarcities that make
+    modelling premature today — stated so that a contributor can see exactly where effort would pay.</p>
+    <div class="take-grid">
+      <div class="take">
+        <div class="take-t">More human in vitro rows that carry both</div>
+        <div class="take-d">1,065 human laboratory observations yield 297 with a sequence and a value, and across all 4,231 human rows the figure is 1,610. The binding constraint is co-occurrence, not volume.</div>
+      </div>
+      <div class="take">
+        <div class="take-t">Identity methods on record</div>
+        <div class="take-d">Only 81 of 455 sequences — 17.8% — carry an analytical identity method. A populated sequence field is not validated identity.</div>
+      </div>
+      <div class="take">
+        <div class="take-t">A published absence crosswalk</div>
+        <div class="take-d">Seven endpoints, four vocabularies. Pooling them safely needs a crosswalk that does not exist yet.</div>
+      </div>
+      <div class="take">
+        <div class="take-t">Dose series as measurements</div>
+        <div class="take-d">258 doses are marked TBD because the value lives only inside a figure. Digitised values ship as estimates, which is not a basis for concentration–response modelling.</div>
+      </div>
+      <div class="take">
+        <div class="take-t">Labels somebody stands behind</div>
+        <div class="take-d">The immunotoxicity labels were withdrawn for cause. Replacing them means re-reading the sources, not re-deriving the rule.</div>
+      </div>
+      <div class="take">
+        <div class="take-t">More leakage groups</div>
+        <div class="take-d">Seventeen groups with one holding 40% cannot support an honest held-out evaluation, however the split is drawn.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>GOG Digital Lab</strong> · Prepared as a Phase 2 submission to the NIH/NCATS OligoTox Open Data
+    Challenge. Not endorsed by, and does not represent the views of, NIH or NCATS.<br>
+    Nothing in this release is validated for prospective human risk assessment. Animal and human observations
+    are kept as distinct populations and are never pooled.
+  </footer>
+
+</div>
+</body>
+</html>

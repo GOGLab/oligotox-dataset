@@ -1,6 +1,6 @@
 # OligoTox Phase 2 — Annex: the sources the released data cites
 
-**GOG Digital Lab** (going forward, "the team"). Companion to the narrative, methodology and public access plan. It is supplied as an annex so the narrative's twelve pages carry argument rather than citation.
+**GOG Digital Lab** (going forward, "the team"). Companion to the narrative, methodology and public access plan. It is supplied as an annex so that the narrative carries argument rather than citation.
 
 **This list is generated from the released files, not compiled by hand.** Every entry is a source that rows in the published dataset actually cite, printed with the identifier that resolves it and the number of rows that depend on it. Where a row records only an identifier, only the identifier is printed: no title, author or year has been supplied from memory.
 

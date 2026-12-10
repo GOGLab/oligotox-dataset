@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OligoTox · The Dataset</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #07090f;
+    --bg2: #0d1117;
+    --bg3: #131a24;
+    --border: #1e2d40;
+    --text: #cdd9e5;
+    --muted: #546e7a;
+    --accent1: #00e5ff; /* cyan   – haematological */
+    --accent2: #69ff47; /* green  – organ */
+    --accent3: #ff6b6b; /* red    – withheld / limits */
+    --accent4: #ffd166; /* yellow – immune */
+    --accent5: #c084fc; /* purple – neurological */
+    --accent6: #fb923c; /* orange – provenance */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* HEADER */
+  header { margin-bottom: 36px; }
+  .logo { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 4px; color: var(--muted); text-transform: uppercase; margin-bottom: 12px; }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 52px); font-weight: 800; line-height: 1.05; }
+  h1 span { color: var(--accent1); }
+  .subtitle { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.7; max-width: 720px; }
+  .byline { margin-top: 14px; font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+  .byline strong { color: var(--text); }
+
+  /* THE LADDER */
+  .ladder-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 26px; margin-bottom: 28px; }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px;
+    margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .ladder { display: flex; flex-direction: column; gap: 7px; }
+  .rung {
+    display: flex; align-items: center; gap: 16px;
+    border-radius: 8px; padding: 13px 18px;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-left: 4px solid var(--rc);
+    position: relative; overflow: hidden;
+  }
+  .rung::after {
+    content: ''; position: absolute; inset: 0 auto 0 0;
+    width: var(--w); background: var(--rc); opacity: 0.07; pointer-events: none;
+  }
+  .rung-n { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(18px,2.4vw,26px); color: var(--rc); min-width: 92px; }
+  .rung-label { font-size: 12.5px; font-weight: 600; }
+  .rung-note { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.6; }
+  .ladder-foot { margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.8; border-top: 1px solid var(--border); padding-top: 14px; }
+  .ladder-foot strong { color: var(--accent4); }
+
+  /* PILLS */
+  .layers { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 20px; }
+  .layer-pill {
+    padding: 5px 14px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase; border: 1px solid;
+    cursor: pointer; transition: all 0.2s; background: none; font-family: inherit;
+  }
+  .layer-pill:hover, .layer-pill.active { filter: brightness(1.3); }
+  .layer-pill.dim { opacity: 0.3; }
+
+  /* CARDS */
+  .arch-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+  @media (max-width: 980px) { .arch-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .arch-grid { grid-template-columns: 1fr; } }
+
+  .source-card {
+    border: 1px solid var(--border); border-radius: 12px; background: var(--bg2);
+    overflow: hidden; transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s; cursor: pointer;
+    animation: fadeUp 0.4s ease both;
+  }
+  .source-card:hover { transform: translateY(-3px); }
+  .source-card.selected { border-color: var(--sel-color); box-shadow: 0 0 0 1px var(--sel-color), 0 8px 32px -8px var(--sel-color); }
+  .source-card:nth-child(1){animation-delay:.04s} .source-card:nth-child(2){animation-delay:.08s}
+  .source-card:nth-child(3){animation-delay:.12s} .source-card:nth-child(4){animation-delay:.16s}
+  .source-card:nth-child(5){animation-delay:.20s} .source-card:nth-child(6){animation-delay:.24s}
+  .source-card:nth-child(7){animation-delay:.28s}
+
+  .card-header { padding: 16px 18px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+  .card-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; }
+  .card-tag { margin-left: auto; font-size: 10px; letter-spacing: 1px; padding: 2px 8px; border-radius: 4px; opacity: 0.8; }
+  .card-body { padding: 14px 18px 16px; }
+
+  .stat-row { display: flex; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .stat { }
+  .stat-v { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 19px; }
+  .stat-l { font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 1px; }
+
+  .table-block { margin-bottom: 12px; }
+  .table-name { font-size: 11px; font-weight: 700; letter-spacing: .5px; margin-bottom: 5px; display: flex; align-items: baseline; gap: 6px; }
+  .table-name .ttype { font-weight: 400; color: var(--muted); font-size: 10px; }
+  .field-list { list-style: none; }
+  .field-list li { font-size: 11px; color: var(--muted); padding: 2px 0; display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
+  .field-list li .fname { color: var(--text); }
+  .field-list li .ftype { color: var(--muted); font-size: 10px; text-align: right; }
+  .field-list li.pk .fname::before { content: '\1F511  '; font-size: 9px; }
+  .field-list li.fk .fname::before { content: '\1F517  '; font-size: 9px; }
+
+  .split-bar { display: flex; height: 7px; border-radius: 4px; overflow: hidden; margin: 10px 0 5px; background: var(--bg3); }
+  .split-seg { height: 100%; }
+  .split-key { display: flex; gap: 12px; font-size: 10px; color: var(--muted); flex-wrap: wrap; }
+  .split-key i { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 4px; font-style: normal; }
+
+  /* PIPELINE */
+  .pipeline { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .pipeline-flow { display: flex; gap: 0; align-items: stretch; flex-wrap: wrap; }
+  .pipe-stage { flex: 1; min-width: 150px; background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .pipe-arrow { display: flex; align-items: center; padding: 0 8px; color: var(--muted); font-size: 18px; }
+  .pipe-stage-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .pipe-stage-items { font-size: 11px; color: var(--muted); line-height: 1.85; }
+
+  /* GRID SECTIONS */
+  .ml-section { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
+  .feature-group { border: 1px solid var(--border); border-radius: 8px; padding: 15px; background: var(--bg3); }
+  .fg-title { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .fg-items { font-size: 11px; color: var(--muted); line-height: 1.85; }
+  .fg-items b { color: var(--text); font-weight: 600; }
+
+  /* LIMITS */
+  .limit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .limit {
+    border: 1px solid rgba(255,107,107,0.28); background: rgba(255,107,107,0.04);
+    border-radius: 8px; padding: 15px;
+  }
+  .limit-t { font-size: 11.5px; font-weight: 700; color: var(--accent3); margin-bottom: 5px; }
+  .limit-d { font-size: 11px; color: var(--muted); line-height: 1.75; }
+
+  /* DETAIL PANEL */
+  .detail-panel {
+    position: fixed; right: 0; top: 0; bottom: 0; width: 390px; max-width: 100vw;
+    background: var(--bg2); border-left: 1px solid var(--border);
+    padding: 28px 24px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); z-index: 100;
+  }
+  .detail-panel.open { transform: translateX(0); }
+  .panel-close {
+    position: absolute; top: 20px; right: 20px; background: var(--border); border: none;
+    color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer;
+    font-size: 14px; display: flex; align-items: center; justify-content: center; font-family: inherit;
+  }
+  .panel-close:hover { background: var(--bg3); }
+  .panel-source { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .panel-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; margin-bottom: 6px; }
+  .panel-desc { font-size: 12px; color: var(--muted); line-height: 1.75; margin-bottom: 18px; }
+  .pt-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 10px; background: var(--bg3); }
+  .pt-name { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+  .pt-field { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+  .pt-field:last-child { border-bottom: none; }
+  .pt-field .pf-name { color: var(--text); }
+  .pt-field .pf-type { color: var(--muted); font-size: 10px; text-align: right; }
+
+  /* CHECK SECTION */
+  .stack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
+  .stack-item { border: 1px solid var(--border); border-radius: 8px; padding: 15px; background: var(--bg3); }
+  .si-role { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .si-tool { font-size: 14px; font-weight: 700; font-family: 'Syne', sans-serif; margin-bottom: 4px; }
+  .si-why { font-size: 11px; color: var(--muted); line-height: 1.65; }
+
+  code { background: var(--bg3); padding: 1px 5px; border-radius: 3px; font-size: 0.92em; color: var(--accent1); }
+
+  footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); line-height: 1.9; }
+  footer a { color: var(--accent1); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @keyframes fadeUp { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: none; } }
+
+  .site-nav { display: flex; gap: 4px; margin-bottom: 30px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .site-nav a { padding: 9px 18px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); text-decoration: none;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .2s; }
+  .site-nav a:hover { color: var(--text); }
+  .site-nav a.here { color: var(--accent1); border-bottom-color: var(--accent1); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="01_dataset.html" class="here">① The Dataset</a>
+    <a href="02_provenance.html">② Provenance &amp; Rights</a>
+    <a href="03_limits.html">③ What It Supports</a>
+  </nav>
+
+  <header>
+    <div class="logo">OligoTox · The Dataset · v1.0</div>
+    <h1>6,565 observations,<br>and the <span>297</span> that matter</h1>
+    <p class="subtitle">An open, machine-readable dataset of oligonucleotide (ASO and siRNA) toxicity, curated
+    from the published and regulatory record. Nothing here is a new experiment: every observation was read out
+    of a paper, a regulatory document, a drug label, a trial registry or an adverse-event database, and carries
+    a citation to the exact place it came from. Click any endpoint to see its tables.</p>
+    <p class="byline">Submitted by <strong>GOG Digital Lab</strong> &nbsp;·&nbsp; Phase 2, NIH/NCATS OligoTox Open Data Challenge</p>
+  </header>
+
+  <!-- THE LADDER -->
+  <div class="ladder-wrap">
+    <div class="section-title">The honest ladder, before any larger number</div>
+    <div class="ladder">
+      <div class="rung" style="--rc:var(--accent1); --w:100%">
+        <div class="rung-n">6,565</div>
+        <div>
+          <div class="rung-label">Graded or measured observations</div>
+          <div class="rung-note">Across seven of the Challenge's eight toxicities of interest — six with outcomes, immunotoxicity as molecules only.</div>
+        </div>
+      </div>
+      <div class="rung" style="--rc:var(--accent6); --w:64%">
+        <div class="rung-n">4,231</div>
+        <div>
+          <div class="rung-label">whose subject is human</div>
+          <div class="rung-note">2,299 are animal, 35 undetermined. The animal rows ship in their own files, so nobody discovers them inside a larger number.</div>
+        </div>
+      </div>
+      <div class="rung" style="--rc:var(--accent4); --w:16%">
+        <div class="rung-n">1,065</div>
+        <div>
+          <div class="rung-label">from human laboratory systems</div>
+          <div class="rung-note">16.2%. The other 3,166 human rows are clinical records, labels and adverse-event reports — real evidence of a different kind, and not a lesser one.</div>
+        </div>
+      </div>
+      <div class="rung" style="--rc:var(--accent2); --w:4.5%">
+        <div class="rung-n">297</div>
+        <div>
+          <div class="rung-label">the modelling core</div>
+          <div class="rung-note">Human laboratory, with a disclosed sequence and a numeric outcome. The narrowest tier the dataset reports, and a team choice rather than a rule imposed on us.</div>
+        </div>
+      </div>
+    </div>
+    <p class="ladder-foot"><strong>All 4,231 human rows are core evidence, and 1,610 carry both a sequence and a value.</strong> 4,231 human rows are not
+    4,231 experiments on human cells, and saying so once, at the top, is worth more than a larger headline. Every
+    figure on this page is recomputed from the published files by
+    <code>scripts/verify.py</code> — 39 checks, standard library only.</p>
+  </div>
+
+  <!-- FILTER PILLS -->
+  <div class="layers">
+    <button class="layer-pill active" style="color:#00e5ff;border-color:#00e5ff" data-layer="haem" onclick="filterLayer(this)">◇ Haematological</button>
+    <button class="layer-pill active" style="color:#69ff47;border-color:#69ff47" data-layer="organ" onclick="filterLayer(this)">◆ Organ</button>
+    <button class="layer-pill active" style="color:#c084fc;border-color:#c084fc" data-layer="neuro" onclick="filterLayer(this)">◎ Neurological</button>
+    <button class="layer-pill active" style="color:#ffd166;border-color:#ffd166" data-layer="immune" onclick="filterLayer(this)">◈ Immune</button>
+  </div>
+
+  <!-- ENDPOINT CARDS -->
+  <div class="arch-grid" id="cardGrid">
+
+    <div class="source-card" data-layer="haem" style="--sel-color:#00e5ff" onclick="openPanel('thrombo', this)">
+      <div class="card-header">
+        <div class="card-dot" style="background:#00e5ff"></div>
+        <div class="card-title">Thrombocytopenia</div>
+        <div class="card-tag" style="background:rgba(0,229,255,0.1);color:#00e5ff">1,959</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row">
+          <div class="stat"><div class="stat-v" style="color:#00e5ff">259</div><div class="stat-l">constructs</div></div>
+          <div class="stat"><div class="stat-v" style="color:#00e5ff">1,418</div><div class="stat-l">with sequence</div></div>
+          <div class="stat"><div class="stat-v" style="color:#69ff47">184</div><div class="stat-l">in the core</div></div>
+        </div>
+        <div class="split-bar">
+          <div class="split-seg" style="width:74.2%;background:#fb923c"></div>
+          <div class="split-seg" style="width:25.4%;background:#546e7a"></div>
+          <div class="split-seg" style="width:0.4%;background:#ff6b6b"></div>
+        </div>
+        <div class="split-key"><span><i style="background:#fb923c"></i>human 1,453</span><span><i style="background:#546e7a"></i>animal 497</span><span><i style="background:#ff6b6b"></i>n/d 9</span></div>
+        <div class="table-block" style="margin-top:14px">
+          <div class="table-name" style="color:#00e5ff">measurements.csv <span class="ttype">1,959 × 24</span></div>
+          <ul class="field-list">
+            <li class="fk"><span class="fname">oligo_id</span><span class="ftype">→ oligos.csv</span></li>
+            <li><span class="fname">subject_class</span><span class="ftype">splits the file</span></li>
+            <li><span class="fname">dose_or_conc_value</span><span class="ftype">211 are TBD</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-card" data-layer="haem" style="--sel-color:#00e5ff" onclick="openPanel('coag', this)">
+      <div class="card-header">
+        <div class="card-dot" style="background:#00e5ff"></div>
+        <div class="card-title">Coagulopathy</div>
+        <div class="card-tag" style="background:rgba(0,229,255,0.1);color:#00e5ff">2,685</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row">
+          <div class="stat"><div class="stat-v" style="color:#00e5ff">218</div><div class="stat-l">constructs</div></div>
+          <div class="stat"><div class="stat-v" style="color:#00e5ff">1,688</div><div class="stat-l">with sequence</div></div>
+          <div class="stat"><div class="stat-v" style="color:#69ff47">16</div><div class="stat-l">in the core</div></div>
+        </div>
+        <div class="split-bar">
+          <div class="split-seg" style="width:44.1%;background:#fb923c"></div>
+          <div class="split-seg" style="width:55.0%;background:#546e7a"></div>
+          <div class="split-seg" style="width:0.9%;background:#ff6b6b"></div>
+        </div>
+        <div class="split-key"><span><i style="background:#fb923c"></i>human 1,183</span><span><i style="background:#546e7a"></i>animal 1,476</span><span><i style="background:#ff6b6b"></i>n/d 26</span></div>
+        <div class="table-block" style="margin-top:14px">
+          <div class="table-name" style="color:#00e5ff">measurements.csv <span class="ttype">2,685 × 64</span></div>
+          <ul class="field-list">
+            <li class="fk"><span class="fname">oligo_id</span><span class="ftype">→ oligos.csv</span></li>
+            <li><span class="fname">species_class</span><span class="ftype">splits the file</span></li>
+            <li><span class="fname">rights_tier</span><span class="ftype">rights live here</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-card" data-layer="neuro" style="--sel-color:#c084fc" onclick="openPanel('hydro', this)">
+      <div class="card-header">
+        <div class="card-dot" style="background:#c084fc"></div>
+        <div class="card-title">Hydrocephalus</div>
+        <div class="card-tag" style="background:rgba(192,132,252,0.1);color:#c084fc">1,342</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row">
+          <div class="stat"><div class="stat-v" style="color:#c084fc">53</div><div class="stat-l">constructs</div></div>
+          <div class="stat"><div class="stat-v" style="color:#c084fc">701</div><div class="stat-l">with sequence</div></div>
+          <div class="stat"><div class="stat-v" style="color:#ff6b6b">0</div><div class="stat-l">in the core</div></div>
+        </div>
+        <div class="split-bar">
+          <div class="split-seg" style="width:99.3%;background:#fb923c"></div>
+          <div class="split-seg" style="width:0.7%;background:#546e7a"></div>
+        </div>
+        <div class="split-key"><span><i style="background:#fb923c"></i>human 1,332</span><span><i style="background:#546e7a"></i>animal 10</span></div>
+        <div class="table-block" style="margin-top:14px">
+          <div class="table-name" style="color:#c084fc">measurements.csv <span class="ttype">1,342 × 56</span></div>
+          <ul class="field-list">
+            <li class="fk"><span class="fname">oligo_id</span><span class="ftype">→ oligos.csv</span></li>
+            <li><span class="fname">dose_or_conc</span><span class="ftype">1,322 NOT_REPORTED</span></li>
+            <li><span class="fname">—</span><span class="ftype">no human in vitro rows</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-card" data-layer="organ" style="--sel-color:#69ff47" onclick="openPanel('hepatic', this)">
+      <div class="card-header">
+        <div class="card-dot" style="background:#69ff47"></div>
+        <div class="card-title">Hepatic</div>
+        <div class="card-tag" style="background:rgba(105,255,71,0.1);color:#69ff47">253</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row">
+          <div class="stat"><div class="stat-v" style="color:#69ff47">108</div><div class="stat-l">constructs</div></div>
+          <div class="stat"><div class="stat-v" style="color:#69ff47">209</div><div class="stat-l">with sequence</div></div>
+          <div class="stat"><div class="stat-v" style="color:#69ff47">42</div><div class="stat-l">in the core</div></div>
+        </div>
+        <div class="split-bar">
+          <div class="split-seg" style="width:29.2%;background:#fb923c"></div>
+          <div class="split-seg" style="width:70.8%;background:#546e7a"></div>
+        </div>
+        <div class="split-key"><span><i style="background:#fb923c"></i>human 74</span><span><i style="background:#546e7a"></i>animal 179</span></div>
+        <div class="table-block" style="margin-top:14px">
+          <div class="table-name" style="color:#69ff47">observations_human / _animal <span class="ttype">already split</span></div>
+          <ul class="field-list">
+            <li class="fk"><span class="fname">oligo_id</span><span class="ftype">→ constructs.csv</span></li>
+            <li><span class="fname">purity_pct</span><span class="ftype">0 of 108</span></li>
+            <li><span class="fname">curator_label</span><span class="ftype">no grades assigned</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-card" data-layer="organ" style="--sel-color:#69ff47" onclick="openPanel('kidney', this)">
+      <div class="card-header">
+        <div class="card-dot" style="background:#69ff47"></div>
+        <div class="card-title">Kidney</div>
+        <div class="card-tag" style="background:rgba(105,255,71,0.1);color:#69ff47">246</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row">
+          <div class="stat"><div class="stat-v" style="color:#69ff47">65</div><div class="stat-l">constructs</div></div>
+          <div class="stat"><div class="stat-v" style="color:#69ff47">224</div><div class="stat-l">with sequence</div></div>
+          <div class="stat"><div class="stat-v" style="color:#69ff47">55</div><div class="stat-l">in the core</div></div>
+        </div>
+        <div class="split-bar">
+          <div class="split-seg" style="width:44.3%;background:#fb923c"></div>
+          <div class="split-seg" style="width:55.7%;background:#546e7a"></div>
+        </div>
+        <div class="split-key"><span><i style="background:#fb923c"></i>human 109</span><span><i style="background:#546e7a"></i>animal 137</span></div>
+        <div class="table-block" style="margin-top:14px">
+          <div class="table-name" style="color:#69ff47">measurements.csv <span class="ttype">246 × 27</span></div>
+          <ul class="field-list">
+            <li class="fk"><span class="fname">oligo_id</span><span class="ftype">→ oligos.csv</span></li>
+            <li><span class="fname">is_kidney_strict</span><span class="ftype">true on all 246</span></li>
+            <li><span class="fname">dose_or_conc_value</span><span class="ftype">39 are TBD</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-card" data-layer="neuro" style="--sel-color:#c084fc" onclick="openPanel('cns', this)">
+      <div class="card-header">
+        <div class="card-dot" style="background:#c084fc"></div>
+        <div class="card-title">Chronic CNS · lineage B</div>
+        <div class="card-tag" style="background:rgba(192,132,252,0.1);color:#c084fc">80</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row">
+          <div class="stat"><div class="stat-v" style="color:#c084fc">33</div><div class="stat-l">constructs</div></div>
+          <div class="stat"><div class="stat-v" style="color:#c084fc">50</div><div class="stat-l">with sequence</div></div>
+          <div class="stat"><div class="stat-v" style="color:#ff6b6b">0</div><div class="stat-l">in the core</div></div>
+        </div>
+        <div class="split-bar"><div class="split-seg" style="width:100%;background:#fb923c"></div></div>
+        <div class="split-key"><span><i style="background:#fb923c"></i>human 80 — every row</span></div>
+        <div class="table-block" style="margin-top:14px">
+          <div class="table-name" style="color:#c084fc">measurements.csv <span class="ttype">80 × 44</span></div>
+          <ul class="field-list">
+            <li class="fk"><span class="fname">original_oligo_id</span><span class="ftype">construct key</span></li>
+            <li><span class="fname">_approval</span><span class="ftype">released for publication</span></li>
+            <li><span class="fname">—</span><span class="ftype">not model-eligible</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-card" data-layer="immune" style="--sel-color:#ffd166" onclick="openPanel('immuno', this)">
+      <div class="card-header">
+        <div class="card-dot" style="background:#ffd166"></div>
+        <div class="card-title">Immunotoxicity</div>
+        <div class="card-tag" style="background:rgba(255,209,102,0.1);color:#ffd166">119 mol</div>
+      </div>
+      <div class="card-body">
+        <div class="stat-row">
+          <div class="stat"><div class="stat-v" style="color:#ffd166">119</div><div class="stat-l">molecules</div></div>
+          <div class="stat"><div class="stat-v" style="color:#ffd166">113</div><div class="stat-l">with sequence</div></div>
+          <div class="stat"><div class="stat-v" style="color:#ff6b6b">0</div><div class="stat-l">outcome columns</div></div>
+        </div>
+        <div class="split-bar"><div class="split-seg" style="width:100%;background:#ff6b6b;opacity:.45"></div></div>
+        <div class="split-key"><span><i style="background:#ff6b6b;opacity:.45"></i>no outcome is released</span></div>
+        <div class="table-block" style="margin-top:14px">
+          <div class="table-name" style="color:#ffd166">molecules.csv <span class="ttype">119 × 31</span></div>
+          <ul class="field-list">
+            <li class="pk"><span class="fname">compound_id</span><span class="ftype">molecule key</span></li>
+            <li><span class="fname">sequence_5to3</span><span class="ftype">113 of 119</span></li>
+            <li><span class="fname">DECLARATION.md</span><span class="ftype">says why no labels</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PIPELINE -->
+  <div class="pipeline">
+    <div class="section-title">How a row got here</div>
+    <div class="pipeline-flow">
+      <div class="pipe-stage" style="border-color:rgba(0,229,255,0.3)">
+        <div class="pipe-stage-label" style="color:#00e5ff">① Locate</div>
+        <div class="pipe-stage-items">Paper, label, trial<br>registry or AE database<br>Exact locus recorded<br>Source checksummed</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-stage" style="border-color:rgba(251,146,60,0.3)">
+        <div class="pipe-stage-label" style="color:#fb923c">② Read out</div>
+        <div class="pipe-stage-items">Value as printed<br>Native notation kept<br>Nothing inferred<br>Verbatim quote stored</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-stage" style="border-color:rgba(255,209,102,0.3)">
+        <div class="pipe-stage-label" style="color:#ffd166">③ Write absence</div>
+        <div class="pipe-stage-items">TBD · NOT_REPORTED<br>NOT_APPLICABLE<br>observed zero<br>never left blank</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-stage" style="border-color:rgba(192,132,252,0.3)">
+        <div class="pipe-stage-label" style="color:#c084fc">④ Record rights</div>
+        <div class="pipe-stage-items">Licence at source<br>Per row, with basis<br>Unresolved ships flagged<br>Never cleared</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-stage" style="border-color:rgba(105,255,71,0.3)">
+        <div class="pipe-stage-label" style="color:#69ff47">⑤ Verify</div>
+        <div class="pipe-stage-items">29 checksums<br>Splits re-add exactly<br>73 gated facts<br>22 published checks</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT A ROW CARRIES -->
+  <div class="ml-section">
+    <div class="section-title">What every row carries</div>
+    <div class="feature-grid">
+      <div class="feature-group">
+        <div class="fg-title" style="color:#fb923c">Provenance</div>
+        <div class="fg-items"><b>source_id</b> · the document<br><b>source_ref</b> · the citation<br><b>source_location</b> · the exact place<br>retrieval date<br>checksum of the source file</div>
+      </div>
+      <div class="feature-group">
+        <div class="fg-title" style="color:#00e5ff">Identity</div>
+        <div class="fg-items"><b>oligo_id</b> joins to the construct<br>sequence 5′→3′ where disclosed<br>per-position chemistry<br>never merged on sequence alone<br>never merged on alias alone</div>
+      </div>
+      <div class="feature-group">
+        <div class="fg-title" style="color:#c084fc">Rights</div>
+        <div class="fg-items">recorded per row<br>licence as declared at source<br>basis written out in full<br>unresolved rows ship flagged<br><b>a record, not a clearance</b></div>
+      </div>
+      <div class="feature-group">
+        <div class="fg-title" style="color:#ffd166">Absence</div>
+        <div class="fg-items"><b>TBD</b> · stated but unreadable<br><b>NOT_REPORTED</b> · source states none<br><b>NOT_APPLICABLE</b> · question doesn't arise<br><b>0</b> · a measured zero, a result<br>258 doses are TBD</div>
+      </div>
+      <div class="feature-group">
+        <div class="fg-title" style="color:#69ff47">Subject</div>
+        <div class="fg-items">human · animal · undetermined<br>from one declared column<br>never a fallback guess<br>split into separate files<br>parts re-add to the parent exactly</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIMITS -->
+  <div class="ml-section">
+    <div class="section-title">What this dataset will not support</div>
+    <div class="limit-grid">
+      <div class="limit">
+        <div class="limit-t">No clinical prediction</div>
+        <div class="limit-d">Nothing here is validated for prospective human risk assessment.</div>
+      </div>
+      <div class="limit">
+        <div class="limit-t">No inference of human outcomes from animal data</div>
+        <div class="limit-d">The two are kept as distinct populations and never pooled, which is why the split files exist.</div>
+      </div>
+      <div class="limit">
+        <div class="limit-t">No concentration–response modelling, yet</div>
+        <div class="limit-d">Dose series exist in the literature but are published as figures. Digitised values are released as estimates, not measurements.</div>
+      </div>
+      <div class="limit">
+        <div class="limit-t">No stereochemistry modelling</div>
+        <div class="limit-d">The field is constant across the dataset, so it carries no signal.</div>
+      </div>
+      <div class="limit">
+        <div class="limit-t">No immunotoxicity labels</div>
+        <div class="limit-d">119 molecules ship without outcomes. The derived labelling rule was ruled non-validating, so releasing it would pass on a judgement the evidence does not carry.</div>
+      </div>
+      <div class="limit">
+        <div class="limit-t">No model, and no AUC</div>
+        <div class="limit-d">A score computed on labels this dataset does not stand behind would be the most quotable and least defensible thing in it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECK IT -->
+  <div class="ml-section">
+    <div class="section-title">Check it yourself</div>
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="si-role">Recompute</div>
+        <div class="si-tool">verify.py</div>
+        <div class="si-why">39 checks, standard library only, reads nothing but <code>data/</code>. Prints each published figure beside what the files actually say.</div>
+      </div>
+      <div class="stack-item">
+        <div class="si-role">Integrity</div>
+        <div class="si-tool">MANIFEST.csv</div>
+        <div class="si-why">29 files with rows, columns, SHA-256, origin commit, and whether the rows count towards the 6,565.</div>
+      </div>
+      <div class="stack-item">
+        <div class="si-role">Joins</div>
+        <div class="si-tool">oligo_id</div>
+        <div class="si-why">One key, everywhere. One row per construct, one row per observation, joined left.</div>
+      </div>
+      <div class="stack-item">
+        <div class="si-role">Not recomputed</div>
+        <div class="si-tool">Four figures</div>
+        <div class="si-why">4,290 · 1,065 · 297 · 81 of 455. Their rules live in the curation history, so a second implementation could agree by luck. The script says so itself.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong style="color:var(--text)">GOG Digital Lab</strong> · Prepared as a Phase 2 submission to the NIH/NCATS
+    OligoTox Open Data Challenge. Not endorsed by, and does not represent the views of, NIH or NCATS.<br>
+    Data and documentation under CC BY 4.0 · code under the MIT licence · third-party source files are not
+    redistributed, and the dataset ships citations, exact loci and checksums instead.
+  </footer>
+
+</div>
+
+<div class="detail-panel" id="detailPanel">
+  <button class="panel-close" onclick="closePanel()">✕</button>
+  <div id="panelContent"></div>
+</div>
+
+<script>
+const panels = {
+  thrombo: {
+    color: '#00e5ff', source: 'Haematological', title: 'Thrombocytopenia',
+    desc: 'The largest endpoint by construct count and the largest contributor to the modelling core: 184 of the 297. Every one of its 1,959 measurement rows has a key that resolves to one of 259 constructs, with no key drift.',
+    tables: [
+      { name: 'files', fields: [
+        {n:'oligos.csv', t:'259 × 30'},
+        {n:'measurements.csv', t:'1,959 × 24'},
+        {n:'measurements_human.csv', t:'1,453'},
+        {n:'measurements_animal.csv', t:'497'},
+        {n:'measurements_undetermined.csv', t:'9'},
+        {n:'row_rights.csv', t:'1,959 × 16'},
+      ]},
+      { name: 'what to know', fields: [
+        {n:'in the modelling core', t:'184'},
+        {n:'human in vitro', t:'451'},
+        {n:'doses marked TBD', t:'211'},
+        {n:'rows on a proposed rights basis', t:'244'},
+        {n:'modification notation', t:'curated_v1'},
+      ]},
+    ]
+  },
+  coag: {
+    color: '#00e5ff', source: 'Haematological', title: 'Coagulopathy',
+    desc: 'The largest endpoint by row count, and the one where the gap between rows and usable rows is widest: 2,685 observations yield 16 for the core. Most rows are clinical or label-derived, and 1,767 are deliberately left ungraded because CTCAE does not define a cut-off for the readout.',
+    tables: [
+      { name: 'files', fields: [
+        {n:'oligos.csv', t:'218 × 83'},
+        {n:'measurements.csv', t:'2,685 × 64'},
+        {n:'measurements_human.csv', t:'1,183'},
+        {n:'measurements_animal.csv', t:'1,476'},
+        {n:'measurements_undetermined.csv', t:'26'},
+      ]},
+      { name: 'what to know', fields: [
+        {n:'in the modelling core', t:'16'},
+        {n:'graded rows', t:'918 of 2,685'},
+        {n:'on-target pharmacology', t:'1,790'},
+        {n:'doses NOT_REPORTED', t:'189'},
+        {n:'rights', t:'in the measurements table'},
+      ]},
+    ]
+  },
+  hydro: {
+    color: '#c084fc', source: 'Neurological', title: 'Hydrocephalus',
+    desc: 'Almost entirely human and almost entirely clinical: 1,332 of 1,342 rows have a human subject, and none is a human laboratory measurement. It contributes nothing to the modelling core, and the dataset says so rather than padding the figure.',
+    tables: [
+      { name: 'files', fields: [
+        {n:'oligos.csv', t:'53 × 32'},
+        {n:'measurements.csv', t:'1,342 × 56'},
+        {n:'measurements_human.csv', t:'1,332'},
+        {n:'measurements_animal.csv', t:'10'},
+        {n:'row_rights.csv', t:'1,342 × 18'},
+      ]},
+      { name: 'what to know', fields: [
+        {n:'in the modelling core', t:'0'},
+        {n:'human in vitro', t:'0'},
+        {n:'doses NOT_REPORTED', t:'1,322'},
+        {n:'position-level records', t:'555 rows, 26 compounds'},
+        {n:'measured_null rows', t:'703'},
+      ]},
+    ]
+  },
+  hepatic: {
+    color: '#69ff47', source: 'Organ', title: 'Hepatotoxicity',
+    desc: 'The smallest endpoint by rows and the densest by usefulness: 42 of its 253 observations reach the modelling core, and all 42 of its human in vitro sequence-backed rows carry a value. It is the only endpoint that shipped human and animal as separate files from the start.',
+    tables: [
+      { name: 'files', fields: [
+        {n:'constructs.csv', t:'108 × 45'},
+        {n:'observations_human.csv', t:'74 × 100'},
+        {n:'observations_animal.csv', t:'179 × 100'},
+      ]},
+      { name: 'what to know', fields: [
+        {n:'in the modelling core', t:'42'},
+        {n:'with a published sequence', t:'106 of 108'},
+        {n:'with an analytical identity method', t:'0 of 108'},
+        {n:'purity reported', t:'0 of 108'},
+        {n:'doses NOT_REPORTED (animal)', t:'160'},
+      ]},
+    ]
+  },
+  kidney: {
+    color: '#69ff47', source: 'Organ', title: 'Nephrotoxicity',
+    desc: 'The highest sequence coverage of any endpoint — 224 of 246 rows carry a sequence — and the second densest contribution to the core at 55. Every row is verified kidney-strict rather than assumed.',
+    tables: [
+      { name: 'files', fields: [
+        {n:'oligos.csv', t:'65 × 20'},
+        {n:'measurements.csv', t:'246 × 27'},
+        {n:'measurements_human.csv', t:'109'},
+        {n:'measurements_animal.csv', t:'137'},
+        {n:'row_rights.csv', t:'246 × 24'},
+      ]},
+      { name: 'what to know', fields: [
+        {n:'in the modelling core', t:'55'},
+        {n:'human rows', t:'109 (44.3%)'},
+        {n:'doses marked TBD', t:'39'},
+        {n:'patent-derived rows', t:'81 + 69'},
+      ]},
+    ]
+  },
+  cns: {
+    color: '#c084fc', source: 'Neurological', title: 'Chronic CNS, lineage B',
+    desc: 'Eighty rows, every one human, released for publication by the team and confirmed in writing under five conditions. They are explicitly not model-eligible, and their rights stay exactly as recorded: 75 carry an unreviewed classification and 5 come from drug labels.',
+    tables: [
+      { name: 'files', fields: [
+        {n:'measurements.csv', t:'80 × 44'},
+      ]},
+      { name: 'what to know', fields: [
+        {n:'subject', t:'human, all 80'},
+        {n:'constructs', t:'33, with 17 sequences'},
+        {n:'model-eligible', t:'no'},
+        {n:'doses marked TBD', t:'8'},
+        {n:'counted in the 6,565', t:'yes'},
+      ]},
+    ]
+  },
+  immuno: {
+    color: '#ffd166', source: 'Immune', title: 'Immunotoxicity — molecules only',
+    desc: 'The one endpoint released without outcomes. The curated labels rested on a derived rule that was ruled non-validating, 134 of 276 zeros sat on cytokines the row\'s own readout does not name, and activity had been written into 53 compound names. Dropping the columns was not enough, so the names were rebuilt and the molecules ship alone.',
+    tables: [
+      { name: 'files', fields: [
+        {n:'molecules.csv', t:'119 × 31'},
+        {n:'molecules_dictionary.csv', t:'31 entries'},
+        {n:'DECLARATION.md', t:'the full account'},
+      ]},
+      { name: 'what to know', fields: [
+        {n:'outcome columns released', t:'0'},
+        {n:'with a strict sequence', t:'113 of 119'},
+        {n:'rows withheld of the curated 122', t:'3'},
+        {n:'counted in the 6,565', t:'no'},
+        {n:'constructs and sequences counted', t:'yes, in the 854 and 455'},
+      ]},
+    ]
+  }
+};
+
+function openPanel(key, el) {
+  const p = panels[key];
+  document.querySelectorAll('.source-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  let html = `
+    <div class="panel-source">${p.source}</div>
+    <div class="panel-title" style="color:${p.color}">${p.title}</div>
+    <div class="panel-desc">${p.desc}</div>`;
+  p.tables.forEach(t => {
+    html += `<div class="pt-item"><div class="pt-name" style="color:${p.color}">${t.name}</div>`;
+    t.fields.forEach(f => {
+      html += `<div class="pt-field"><span class="pf-name">${f.n}</span><span class="pf-type">${f.t}</span></div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById('panelContent').innerHTML = html;
+  document.getElementById('detailPanel').classList.add('open');
+}
+
+function closePanel() {
+  document.getElementById('detailPanel').classList.remove('open');
+  document.querySelectorAll('.source-card').forEach(c => c.classList.remove('selected'));
+}
+
+function filterLayer(el) {
+  el.classList.toggle('active');
+  el.classList.toggle('dim');
+  const active = [...document.querySelectorAll('.layer-pill.active')].map(p => p.dataset.layer);
+  document.querySelectorAll('.source-card').forEach(card => {
+    const visible = active.includes(card.dataset.layer);
+    card.style.opacity = visible ? '1' : '0.15';
+    card.style.pointerEvents = visible ? 'auto' : 'none';
+  });
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+</script>
+</body>
+</html>
