@@ -145,8 +145,9 @@ concentration-response regression.
    re-reads every committed source on every build: **1,876 of 1,876 readouts located**.
 3. **Adversarial verification** — an independent party instructed to refute the row: fetch the source,
    confirm the value at the claimed locus, confirm the row is about the endpoint it claims.
-   Thrombocytopenia **659 rows adversarially verified, 0 rejected**, with all 115 values in one in-vitro
-   block recomputed from the raw per-replicate workbook. Coagulopathy **174 rows** — 117 confirmed, 50
+   Thrombocytopenia **659 of its 1,959 rows (34 %), 0 rejected** — its two largest blocks verified in
+   full rather than a sample spread thinly, with all 115 values in one in-vitro block recomputed from
+   the raw per-replicate workbook. Coagulopathy **174 rows** — 117 confirmed, 50
    corrected, 2 refuted, 5 unverifiable, **no fabrication found**.
 
 **Structural validity and correctness are different properties.** Thrombocytopenia found two defects
