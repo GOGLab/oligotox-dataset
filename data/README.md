@@ -17,7 +17,7 @@ number stand for all of them.
 |---|---:|---|
 | Observations in the approved scope | **6,565** | everything below is drawn from these |
 | — whose subject is human | **4,231** | includes clinical records, labels and adverse-event reports |
-| — of those, from human laboratory systems | **1,034** | cells, blood and tissue, rather than patients |
+| — of those, from human laboratory systems | **1,065** | cells, blood and tissue, rather than patients |
 | — of those, sequence-backed and carrying a numeric outcome | **297** | the modelling core |
 | Observations whose subject is an animal | **2,299** | supplementary, and named as such |
 | Observations whose subject is not determined | 35 | neither stated nor inferred |
