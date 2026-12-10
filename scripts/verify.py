@@ -28,6 +28,7 @@ EXPECT = {
     "constructs": 854, "sequences": 455,
     "dose_tbd": 258,
     "immuno_rows": 119, "immuno_outcome_columns": 0,
+    "numeric_outcome": 4593,
 }
 ENDPOINT_ROWS = {"thrombocytopenia": 1959, "coagulopathy": 2685, "hydrocephalus": 1342,
                  "hepatic": 253, "kidney": 246, "chronic-cns-lineage-b": 80}
@@ -48,6 +49,22 @@ MEASUREMENTS = {"thrombocytopenia": "thrombocytopenia/measurements.csv",
 DOSE_TBD = {"thrombocytopenia": ("thrombocytopenia/measurements.csv", "dose_or_conc_value"),
             "kidney": ("kidney/measurements.csv", "dose_or_conc_value"),
             "chronic-cns-lineage-b": ("chronic-cns-lineage-b/measurements.csv", "dose_or_conc_original")}
+# The readout column each endpoint records its outcome in. A row carries a numeric outcome when one of
+# them parses as a number -- nothing else is consulted, no sentinel list and no status column, because
+# the published figure is a description of the data and not a judgement about it. Hepatic needs two:
+# `raw_value` holds the measured quantity and `readout_value` a coarse integer, and a row may carry
+# either. The 49 chronic-CNS rows are counted here although the 80 are not model-eligible: carrying a
+# number and being eligible to train on are different claims, and only the second was ruled on.
+NUMERIC_OUTCOME = {"thrombocytopenia": [("thrombocytopenia/measurements.csv", ("readout_value",))],
+                   "coagulopathy": [("coagulopathy/measurements.csv", ("readout_value",))],
+                   "hydrocephalus": [("hydrocephalus/measurements.csv", ("readout_value",))],
+                   "hepatic": [("hepatic/observations_human.csv", ("raw_value", "readout_value")),
+                               ("hepatic/observations_animal.csv", ("raw_value", "readout_value"))],
+                   "kidney": [("kidney/measurements.csv", ("readout_value",))],
+                   "chronic-cns-lineage-b": [("chronic-cns-lineage-b/measurements.csv",
+                                              ("readout_value_original",))]}
+ENDPOINT_NUMERIC = {"thrombocytopenia": 1473, "coagulopathy": 1507, "hydrocephalus": 1234,
+                    "hepatic": 174, "kidney": 156, "chronic-cns-lineage-b": 49}
 # Two constructs excluded from the sequence and construct counts, by name and with the reason, exactly as the
 # curation excluded them: a WHO name parse that captured one residue, and a mononucleotide reagent.
 EXCLUDE = {("hydrocephalus", "HYD-OLG-0050"), ("thrombocytopenia", "TOLG058")}
@@ -56,6 +73,7 @@ OUTCOME_COLUMNS = {"il6_binary", "tnf_binary", "ifn_alpha_binary", "immune_activ
                    "notes", "training_exclude", "assay_system", "species", "subject_class"}
 WITHDRAWN_MOLECULES = {"CpG-B-002", "nonCpG-001", "polyA-001"}
 NUC = re.compile(r"^[ACGTUacgtu]+$")
+NUM = re.compile(r"^-?(?:\d+\.?\d*|\.\d+)$")
 HUMAN, ANIMAL = ("human", "homo sapiens"), ("animal", "mus musculus", "mouse", "rat", "monkey", "minipig", "pig")
 
 results = []
@@ -244,14 +262,26 @@ def main():
         check(f"{ep}: columns described", len(want & got), len(want | got),
               "" if want == got else f"{len(want - got)} undescribed, {len(got - want)} stale")
 
+    # 10. the rows carrying a numeric outcome, per endpoint and in total
+    print("\nNumeric outcomes")
+    seen = 0
+    for ep in ENDPOINT_NUMERIC:
+        n = 0
+        for rel, cols in NUMERIC_OUTCOME[ep]:
+            n += sum(1 for r in rows(rel)
+                     if any(NUM.match((r.get(c) or "").strip()) for c in cols))
+        check(f"{ep}: rows with a number", n, ENDPOINT_NUMERIC[ep])
+        seen += n
+    check("rows with a numeric outcome", seen, EXPECT["numeric_outcome"])
+
     ok = sum(results)
     print(f"\n{'PASSED' if ok == len(results) else 'FAILED'}: {ok} of {len(results)} checks.\n")
     print("""Not checked here, and why. These figures depend on rules that live in the curation repository
 rather than in any single published column, so recomputing them here would mean writing a second rule that
-could agree with the published number by luck: the 4,290 observations carrying a sequence, the 4,544 carrying
-a numeric outcome, the 1,034 from human laboratory systems, the 297 of the modelling core, and the 81 of 455
-sequences with an identity method. The methodology states how each is derived, and the manifest lets you
-confirm that the files those figures were measured from are the files you have.""")
+could agree with the published number by luck: the 4,290 observations carrying a sequence, the 1,034 from
+human laboratory systems, the 297 of the modelling core, and the 81 of 455 sequences with an identity
+method. The methodology states how each is derived, and the manifest lets you confirm that the files those
+figures were measured from are the files you have.""")
     return 0 if ok == len(results) else 1
 
 

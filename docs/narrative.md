@@ -49,7 +49,7 @@ as molecules only** (§0 gives the exclusions):
 | — of which the five fully-reported endpoints | 6,485 |
 | — of which chronic CNS lineage B | 80 |
 | Observations carrying an oligonucleotide sequence | **4,290** (65.3%) |
-| Observations carrying a numeric outcome value | **4,544** |
+| Observations carrying a numeric outcome value | **4,593** |
 | Distinct constructs | **854**, carrying **455 distinct nucleotide strings** (measured, §4.3) |
 | — of those sequences, with an identity method on record | **81 (17.8%)** |
 | **Observations from human laboratory systems** | **1,034** (15.8%) |
@@ -70,17 +70,27 @@ Per endpoint (excluding acute neurotoxicity and complement activation):
 | hepatic | 253 | 209 | 174 | 66 | 42 | **42** |
 | kidney | 246 | 224 | 156 | 67 | 61 | **55** |
 | immunotoxicity, molecules only | 119 | 113 | — | — | — | — |
-| chronic CNS — the 80 approved rows | 80 | 50 | — | 50 | — | — |
-| **total, approved scope** | **6,565** | **4,290** | **4,544** | **1,034** | **585** | **297** |
+| chronic CNS — the 80 approved rows | 80 | 50 | 49 | 50 | — | — |
+| **total, approved scope** | **6,565** | **4,290** | **4,593** | **1,034** | **585** | **297** |
 | — *of which the five fully-reported endpoints* | *6,485* | *4,240* | *4,544* | *984* | *585* | *297* |
 
 **How these totals are formed.** The italic line sums the five endpoints with complete per-endpoint
 reporting: 1,959 + 2,685 + 1,342 + 253 + 246 = 6,485; the approved-scope row adds the 80
 chronic-CNS rows. Immunotoxicity is listed for visibility and **excluded from both** — including its
 113 sequence-backed rows would make the sequence column 4,403, not 4,290. **The 80 rows contribute
-rows and sequences but no modelling core**, so the 297 is
+rows, sequences and numeric outcomes, but no modelling core**, so the 297 is
 unchanged by them, and unchanged by lineage A's removal, which contributed nothing to it. Our own
 derivations, checked by the arithmetic gate.
+
+**Why three of the chronic-CNS cells are filled and three are not.** The first four columns describe
+the data, so they are measured and they are counted: 80 rows, 50 carrying a sequence, 49 carrying a
+number in `readout_value_original`, 50 human. The last two columns build the modelling core, and all
+80 rows are **not model-eligible** by ruling, recorded in `_approval` on every one of them, so they
+enter neither the 585 nor the 297. The numeric-outcome cell read `—` until 9 December 2026 and was
+wrong: it stated a blank where the files hold 49, and the approved-scope total it fed was corrected
+from 4,544 to 4,593. The five-endpoint line keeps 4,544, which was never wrong for the population it
+counts. The figure had never been recomputed by any script, which is why the verifier now recomputes
+it per endpoint.
 
 ### 1.2 The honest headline, stated first
 
