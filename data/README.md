@@ -9,9 +9,13 @@ an adverse-event database. No new experiment was performed.
 
 ## How much of this is human
 
-The Challenge asks for data from human-based systems, with animal and clinical data as what may supplement it.
-That is four different questions, and the dataset answers each one separately rather than letting the largest
-number stand for all of them.
+The announcement states the goal as datasets **"from in vitro human-based systems"**, and the Phase 2
+interest as **"Datasets based on in vitro human systems or able to extrapolate data between in vitro human
+systems and animal data are of particular interest."** That is an interest, not an eligibility rule: the one
+hard condition it sets on the dataset part is that **"Only open datasets that are or will be made publicly
+available will be considered for a prize."** So the questions below are answered separately rather than
+letting one number stand for all of them, and human and animal ship in separate files, which is what the
+second limb of that sentence — extrapolating between them — requires of a reader who wants to try it.
 
 | | rows | |
 |---|---:|---|
@@ -22,9 +26,11 @@ number stand for all of them.
 | Observations whose subject is an animal | **2,299** | supplementary, and named as such |
 | Observations whose subject is not determined | 35 | neither stated nor inferred |
 
-**297 is the number to judge the dataset by**, and the narrative leads with it for that reason. The 4,231 is
-not 4,231 experiments on human cells: most of the human rows are clinical or post-marketing records, which are
-real evidence of a different kind.
+**All 4,231 human rows are core evidence.** That is the team's ruling of 9 December 2026, and it is what
+the narrative now leads with. The 4,231 is not 4,231 experiments on human cells: most are clinical or
+post-marketing records, which are real evidence of a different kind and not a lesser one. The 1,065 from
+laboratory systems are set apart because they alone carry controlled exposure, and the 297 within them that
+are sequence-backed and numeric are the subset a model can be fitted on today.
 
 The 35 undetermined rows are `multi_species` 4 and `unspecified` 5 at thrombocytopenia, and `not_determined`
 26 at coagulopathy. Their sources do not say, so neither do we.
