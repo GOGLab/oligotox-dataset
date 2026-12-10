@@ -1,0 +1,41 @@
+{
+  "title": "OligoTox: a source-traceable dataset of oligonucleotide-induced toxicity observations",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "GOG Digital Lab"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": [
+    "oligonucleotide therapeutics",
+    "antisense oligonucleotide",
+    "siRNA",
+    "toxicology",
+    "predictive toxicology",
+    "thrombocytopenia",
+    "coagulopathy",
+    "hydrocephalus",
+    "hepatotoxicity",
+    "nephrotoxicity",
+    "immunotoxicity",
+    "chronic neurotoxicity",
+    "phosphorothioate",
+    "data curation",
+    "provenance",
+    "FAIR data",
+    "NCATS OligoTox Open Data Challenge"
+  ],
+  "description": "<p>6,565 graded or measured observations of oligonucleotide-induced toxicity across seven of the eight toxicities of interest named by the NIH/NCATS Oligonucleotide Toxicity (OligoTox) Open Data Challenge, curated from published papers, regulatory documents, drug labels, trial registries and adverse-event databases. No new experiment was performed.</p><p><strong>What it contains.</strong> 4,231 observations whose declared subject is human and 2,299 whose subject is an animal, shipped in separate files and never pooled, with 35 left undetermined because their sources do not say. 854 distinct constructs carrying 455 distinct nucleotide strings, with chemistry recorded position-resolved rather than as a molecule-level flag. A data dictionary per endpoint publishing every column, its fill rate and its controlled vocabulary in full. Source registers so that every row resolves to a document from the released files alone.</p><p><strong>What it does not claim.</strong> No model and no performance figure. One endpoint, immunotoxicity, ships as 119 molecules with no outcome column and no label, because its curated labels did not survive examination; that is reported as a result rather than removed. Missingness is written out and never imputed as zero, and figure-derived values are flagged as estimates. Identity is on record for 81 of the 455 sequences, so a populated sequence field is not validated identity.</p><p><strong>How to check it.</strong> A standard-library verifier ships with the data and recomputes the published figures from the released files alone; it passes 39 of 39 checks. Third-party source documents are not redistributed: the dataset ships citations, exact loci and per-file checksums so any value can be checked against its original, obtained from the publisher. A rights classification is a record, not a legal clearance.</p><p>Code is released under the MIT licence; the data and documentation under CC BY 4.0, subject to the exclusions named in the release manifest.</p>",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/GOGLab/oligotox-dataset",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Prepared as part 4 of the Phase 2 submission to the NIH/NCATS Oligonucleotide Toxicity (OligoTox) Open Data Challenge. The narrative, methodology and public access and dissemination plan accompany the dataset."
+}

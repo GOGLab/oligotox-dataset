@@ -121,7 +121,11 @@ asserts no fair-use conclusion and clears no row for release.
 
 ## How to cite
 
-*A DOI follows, once the archival deposit is made.*
+Citation metadata ships in [`CITATION.cff`](CITATION.cff), which GitHub reads, and the archival deposit's
+metadata in [`.zenodo.json`](.zenodo.json).
+
+*Neither file carries a DOI yet. One is added to both, and named here, once the archival deposit is
+published — a citation file holding an identifier that does not resolve is worse than one that omits it.*
 
 ## Origin
 

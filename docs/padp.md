@@ -146,8 +146,10 @@ from this repository at all** — source payloads are deliberately kept out of t
 lawful access to the originals, for which the record supplies the citation, exact locus, retrieval
 locator and a per-file checksum.
 
-**FAIR alignment.** *Findable* — stable primary keys per endpoint, an archival DOI, descriptive
-metadata. *Accessible* — open repository and archive, open formats, no gatekeeping. *Interoperable* —
+**FAIR alignment.** *Findable* — stable primary keys per endpoint, descriptive metadata, and an
+archival DOI once the deposit of §5 is published; the repository URL is the stable locator until then.
+Naming the identifier we do not yet have would be the one FAIR claim a reader could falsify in a
+second. *Accessible* — open repository and archive, open formats, no gatekeeping. *Interoperable* —
 controlled vocabularies and a normalised two-table schema shared across endpoints, with the crosswalks
 named above as remaining work. *Reusable* — CC BY 4.0 plus per-row provenance, so any value is
 re-verifiable against its exact locus.
@@ -185,14 +187,18 @@ proprietary service, or on any revocable permission.**
 
 ## 7. Version control, corrections and stewardship
 
-Versioned releases with a changelog, each archived under its own DOI so prior versions remain citable.
+Versioned releases with a changelog. From the first archival deposit onward each release is deposited
+under its own version DOI so prior versions remain citable; version 1.0.0 is the first, and no earlier
+release has been archived, because none existed.
 **A release is not described as fully verified while any block is outstanding** — rows verified against
 their primary source carry a marker, and provisional grades are flagged in-row. Corrections are tracked
 in the public changelog: where an earlier figure of ours was withdrawn, the previous value is shown
 rather than edited away, and this plan follows that rule about its own predecessors.
 
 **Maintainer:** the team, via the public repository. **Fallback steward:** the independent public
-archive, preserving the deposited snapshot and DOI irrespective of team status. **Challenge contact:**
+archive, which preserves the deposited snapshot and its DOI irrespective of team status from the moment
+the deposit is published. Until then the repository is the only locator, and §8 carries that as an open
+item rather than treating it as closed. **Challenge contact:**
 as listed in the Phase 2 submission record.
 
 ## 8. Compliance and verification checklist
