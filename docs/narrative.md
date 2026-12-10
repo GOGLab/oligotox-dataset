@@ -3,8 +3,8 @@
 ## A human-centered, chemistry-resolved evidence resource
 
 **GOG Digital Lab** (going forward, "the team") | NIH/NCATS OligoTox Open Data Challenge, Phase 2
-Part 1 of 4. Sources are listed in the companion **Annex: the sources the released data cites**, so
-these pages carry argument rather than citation.
+Part 1 of 4. Sources are listed in the companion **Annex: the sources the released data cites**, which
+ships inside the dataset part, so these pages carry argument rather than citation.
 
 ---
 
