@@ -7,6 +7,7 @@ authors:
 license: CC-BY-4.0
 version: 1.0.0
 date-released: "2026-12-31"
+doi: 10.5281/zenodo.25069915
 repository-code: "https://github.com/GOGLab/oligotox-dataset"
 abstract: >-
   6,565 graded or measured observations of oligonucleotide-induced toxicity across seven of the eight
@@ -24,5 +25,5 @@ keywords:
   - data curation
   - provenance
   - FAIR data
-# The DOI is added here once the archival deposit is published. It is deliberately absent rather than
-# placeheld: a citation file carrying an identifier that does not resolve is worse than one that omits it.
+# The DOI was reserved on the Zenodo draft before these files were packaged, so the deposit carries the
+# identifier that points at it. The record is public; its files are embargoed until 2026-12-31.

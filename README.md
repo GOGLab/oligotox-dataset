@@ -121,11 +121,15 @@ asserts no fair-use conclusion and clears no row for release.
 
 ## How to cite
 
-Citation metadata ships in [`CITATION.cff`](CITATION.cff), which GitHub reads, and the archival deposit's
-metadata in [`.zenodo.json`](.zenodo.json).
+> GOG Digital Lab (2026). *OligoTox: a source-traceable dataset of oligonucleotide-induced toxicity
+> observations* (version 1.0.0) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.25069915>
 
-*Neither file carries a DOI yet. One is added to both, and named here, once the archival deposit is
-published — a citation file holding an identifier that does not resolve is worse than one that omits it.*
+Citation metadata ships in [`CITATION.cff`](CITATION.cff), which GitHub reads, and the archival deposit's
+metadata in [`.zenodo.json`](.zenodo.json). Both carry the DOI, which was reserved before these files were
+packaged so that the deposit points at itself.
+
+*The record and its metadata are public. The files it holds are embargoed until 31 December 2026 and are
+released automatically on that date, together with this repository.*
 
 ## Origin
 
