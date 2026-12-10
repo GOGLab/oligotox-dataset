@@ -128,6 +128,10 @@ Citation metadata ships in [`CITATION.cff`](CITATION.cff), which GitHub reads, a
 metadata in [`.zenodo.json`](.zenodo.json). Both carry the DOI, which was reserved before these files were
 packaged so that the deposit points at itself.
 
+The DOI above is the **version** DOI and cites version 1.0.0 exactly, which is what you want for
+reproducing a figure. To cite the dataset in general, use the **concept** DOI
+<https://doi.org/10.5281/zenodo.25069913>, which always resolves to the most recent version.
+
 *The record and its metadata are public. The files it holds are embargoed until 31 December 2026 and are
 released automatically on that date, together with this repository.*
 

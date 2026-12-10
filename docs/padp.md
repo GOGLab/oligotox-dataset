@@ -172,9 +172,10 @@ source locator for independently obtaining the original under its applicable acc
   release manifest.
 - **If the team ceases activity.** **No action by the team is required for continued public use.** The
   work is released under an irrevocable CC BY 4.0 licence over rights the team owns, and a copy is
-  deposited in an independent public archive with a DOI: Zenodo, **10.5281/zenodo.25069915**. The
-  deposit exists and the identifier resolves; its files are embargoed until 31 December 2026 and
-  release automatically on that date, so the mechanism is operative rather than planned.
+  deposited in an independent public archive under the concept DOI **10.5281/zenodo.25069913**, which
+  resolves to the current version whichever that becomes and so does not depend on anyone updating a
+  link. The deposit exists and both identifiers resolve; its files are embargoed until 31 December
+  2026 and release automatically on that date, so the mechanism is operative rather than planned.
 - **Explicit government grant.** The team grants the U.S. Government a non-exclusive, irrevocable,
   royalty-free, worldwide right to use, reproduce, distribute, publicly display, host copies of and
   **authorise others to use** the dataset and its documentation. The right survives any cessation of
@@ -187,8 +188,9 @@ proprietary service, or on any revocable permission.**
 ## 7. Version control, corrections and stewardship
 
 Versioned releases with a changelog, each deposited under its own version DOI so prior versions remain
-citable. Version 1.0.0 is the first, at **10.5281/zenodo.25069915**; no earlier release has been
-archived, because none existed.
+citable, beneath one concept DOI — **10.5281/zenodo.25069913** — that always resolves to the latest.
+Version 1.0.0 is the first, at **10.5281/zenodo.25069915**; no earlier release has been archived,
+because none existed.
 **A release is not described as fully verified while any block is outstanding** — rows verified against
 their primary source carry a marker, and provisional grades are flagged in-row. Corrections are tracked
 in the public changelog: where an earlier figure of ours was withdrawn, the previous value is shown
