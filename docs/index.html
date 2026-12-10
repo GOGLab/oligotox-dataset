@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OligoTox · An open dataset of oligonucleotide toxicity</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #07090f; --bg2: #0d1117; --bg3: #131a24; --border: #1e2d40;
+    --text: #cdd9e5; --muted: #546e7a;
+    --accent1: #00e5ff; --accent2: #69ff47; --accent3: #ff6b6b;
+    --accent4: #ffd166; --accent5: #c084fc; --accent6: #fb923c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; min-height: 100vh; overflow-x: hidden; }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events: none; z-index: 0;
+  }
+  .page { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 56px 24px 80px; }
+
+  /* HERO */
+  .hero { margin-bottom: 42px; }
+  .logo { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 5px; color: var(--muted); text-transform: uppercase; margin-bottom: 18px; }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5.4vw, 68px); font-weight: 800; line-height: 1.02; letter-spacing: -1px; }
+  h1 span { color: var(--accent1); }
+  .lead { margin-top: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.85; max-width: 760px; }
+  .lead strong { color: var(--text); }
+  .byline { margin-top: 20px; font-size: 11px; color: var(--muted); letter-spacing: 1.5px; }
+  .byline strong { color: var(--text); }
+
+  /* HEADLINE NUMBER */
+  .headline {
+    margin: 32px 0 0; border: 1px solid var(--border); border-left: 4px solid var(--accent2);
+    background: linear-gradient(90deg, rgba(105,255,71,0.06), transparent 60%);
+    border-radius: 10px; padding: 20px 24px; display: flex; gap: 22px; align-items: center; flex-wrap: wrap;
+  }
+  .headline-n { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(38px,5vw,56px); color: var(--accent2); line-height: 1; }
+  .headline-t { font-size: 12.5px; color: var(--muted); line-height: 1.8; flex: 1; min-width: 260px; }
+  .headline-t strong { color: var(--text); }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 28px 0 42px; }
+  .stat { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: var(--bg2); text-align: center; }
+  .stat-v { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 25px; }
+  .stat-l { font-size: 9.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+  /* ROUTE CARDS */
+  .section-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 42px; }
+  .route {
+    border: 1px solid var(--border); border-radius: 12px; background: var(--bg2); padding: 24px;
+    text-decoration: none; color: inherit; display: block; position: relative; overflow: hidden;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .route::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--rc); }
+  .route:hover { transform: translateY(-4px); border-color: var(--rc); box-shadow: 0 10px 34px -12px var(--rc); }
+  .route-n { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 30px; color: var(--rc); opacity: .35; line-height: 1; }
+  .route-t { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; margin: 8px 0 9px; color: var(--rc); }
+  .route-d { font-size: 11.5px; color: var(--muted); line-height: 1.8; }
+  .route-go { margin-top: 14px; font-size: 11px; color: var(--rc); letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
+
+  /* LINK ROW */
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; margin-bottom: 42px; }
+  .lnk { border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; background: var(--bg2); text-decoration: none; color: inherit; display: block; transition: border-color .2s, background .2s; }
+  .lnk:hover { border-color: var(--accent1); background: var(--bg3); }
+  .lnk-t { font-size: 12px; font-weight: 700; color: var(--accent1); margin-bottom: 5px; }
+  .lnk-d { font-size: 11px; color: var(--muted); line-height: 1.7; }
+
+  /* NOT */
+  .notbox { border: 1px solid rgba(255,107,107,0.28); background: rgba(255,107,107,0.04); border-radius: 10px; padding: 20px 22px; margin-bottom: 36px; }
+  .notbox-t { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13.5px; color: var(--accent3); margin-bottom: 10px; }
+  .notbox ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 7px 22px; }
+  .notbox li { font-size: 11.5px; color: var(--muted); line-height: 1.75; padding-left: 15px; position: relative; }
+  .notbox li::before { content: '—'; position: absolute; left: 0; color: var(--accent3); }
+
+  footer { padding-top: 22px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); line-height: 1.95; }
+  footer strong { color: var(--text); }
+  footer a { color: var(--accent1); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  code { background: var(--bg3); padding: 1px 5px; border-radius: 3px; font-size: 0.92em; color: var(--accent1); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="logo">GOG Digital Lab</div>
+    <h1>Oligonucleotide toxicity,<br>curated from <span>the record</span></h1>
+    <p class="lead">An open, machine-readable dataset of ASO and siRNA toxicity across seven endpoints.
+    <strong>Nothing here is a new experiment.</strong> Every observation was read out of a paper, a regulatory
+    document, a drug label, a trial registry or an adverse-event database, and carries a citation to the exact
+    place it came from, a record of what the source permits, and an explicit mark wherever a value is absent.</p>
+    <p class="byline">Phase 2 submission · NIH/NCATS OligoTox Open Data Challenge</p>
+
+    <div class="headline">
+      <div class="headline-n">1,610</div>
+      <div class="headline-t"><strong>All human evidence counts, and this is what a model can be built on.</strong>
+      Of 6,565 observations, 4,231 have a human subject, and 1,610 of those carry both a disclosed sequence and a
+      numeric outcome. Most human rows are clinical records, labels and adverse-event reports — real evidence of a
+      different kind from a cell assay, and not a lesser one. The dataset says which is which rather than letting
+      one number stand for all of them.</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-v" style="color:var(--accent1)">6,565</div><div class="stat-l">observations</div></div>
+    <div class="stat"><div class="stat-v" style="color:var(--accent6)">4,231</div><div class="stat-l">human subjects</div></div>
+    <div class="stat"><div class="stat-v" style="color:var(--accent5)">854</div><div class="stat-l">constructs</div></div>
+    <div class="stat"><div class="stat-v" style="color:var(--accent5)">455</div><div class="stat-l">distinct sequences</div></div>
+    <div class="stat"><div class="stat-v" style="color:var(--accent4)">7</div><div class="stat-l">endpoints</div></div>
+    <div class="stat"><div class="stat-v" style="color:var(--accent2)">39</div><div class="stat-l">files · 30 MB</div></div>
+  </div>
+
+  <div class="section-title">Three ways in</div>
+  <div class="routes">
+    <a class="route" href="01_dataset.html" style="--rc:var(--accent1)">
+      <div class="route-n">01</div>
+      <div class="route-t">The Dataset</div>
+      <div class="route-d">What is in it and how it is shaped. The ladder from 6,565 observations down to the
+      1,610 that carry a sequence and a value, a card for each of the seven endpoints with its real tables, row
+      counts and human/animal split, and how a single row got from a printed page into a CSV.</div>
+      <div class="route-go">Open →</div>
+    </a>
+    <a class="route" href="02_provenance.html" style="--rc:var(--accent6)">
+      <div class="route-n">02</div>
+      <div class="route-t">Provenance &amp; Rights</div>
+      <div class="route-d">Where every value came from and what may be done with it. How absence is written — and
+      the measured matrix showing the endpoints do not agree with each other. Why a rights classification is a
+      record and never a clearance, and the three mechanisms that keep the figures honest.</div>
+      <div class="route-go">Open →</div>
+    </a>
+    <a class="route" href="03_limits.html" style="--rc:var(--accent2)">
+      <div class="route-n">03</div>
+      <div class="route-t">What It Supports</div>
+      <div class="route-d">The shape of the limits. What co-occurrence costs endpoint by endpoint, why
+      immunotoxicity ships without a single outcome, the leakage structure that makes an honest split
+      impossible, and the four questions this release knows it has not settled.</div>
+      <div class="route-go">Open →</div>
+    </a>
+  </div>
+
+  <div class="section-title">Go straight to the data</div>
+  <div class="links">
+    <a class="lnk" href="https://github.com/GOGLab/oligotox-dataset">
+      <div class="lnk-t">The repository</div>
+      <div class="lnk-d">Everything: the CSVs, the documents, the verifier and the per-endpoint papers.</div>
+    </a>
+    <a class="lnk" href="https://github.com/GOGLab/oligotox-dataset/blob/main/data/README.md">
+      <div class="lnk-t">data/README.md</div>
+      <div class="lnk-d">Start here for the files themselves — counts, layout, absence, rights.</div>
+    </a>
+    <a class="lnk" href="https://github.com/GOGLab/oligotox-dataset/blob/main/scripts/verify.py">
+      <div class="lnk-t">scripts/verify.py</div>
+      <div class="lnk-d">Recompute every published figure yourself. 39 checks, standard library only.</div>
+    </a>
+    <a class="lnk" href="https://github.com/GOGLab/oligotox-dataset/tree/main/docs">
+      <div class="lnk-t">The documents</div>
+      <div class="lnk-d">Narrative, methodology and public-access plan, plus fifteen per-endpoint papers.</div>
+    </a>
+    <a class="lnk" href="annex.pdf">
+      <div class="lnk-t">The sources annex</div>
+      <div class="lnk-d">Every source the data cites, generated from the released files: 922 sources behind
+      6,684 rows. Two keys do not resolve, and it says which.</div>
+    </a>
+    <a class="lnk" href="https://github.com/GOGLab/oligotox-dataset/blob/main/data/thrombocytopenia/dictionary.csv">
+      <div class="lnk-t">The data dictionaries</div>
+      <div class="lnk-d">One per endpoint. Every column with its type, fill rate, range and full controlled
+      vocabulary, measured from the shipped data rather than described.</div>
+    </a>
+    <a class="lnk" href="https://github.com/GOGLab/oligotox-dataset/blob/main/data/coagulopathy/sources.csv">
+      <div class="lnk-t">The source registers</div>
+      <div class="lnk-d">Coagulopathy, hydrocephalus and kidney cite short internal keys; these resolve every
+      one of them. The verifier fails if a row cites a key no register defines.</div>
+    </a>
+  </div>
+
+  <div class="notbox">
+    <div class="notbox-t">What this dataset will not support</div>
+    <ul>
+      <li><strong style="color:var(--text)">No clinical prediction.</strong> Nothing here is validated for prospective human risk assessment.</li>
+      <li><strong style="color:var(--text)">No inference of human outcomes from animal data.</strong> The two are kept as distinct populations and never pooled.</li>
+      <li><strong style="color:var(--text)">No concentration–response modelling.</strong> Digitised dose values are released as estimates, not measurements.</li>
+      <li><strong style="color:var(--text)">No model, and no AUC.</strong> A score on labels this dataset does not stand behind would be its least defensible number.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <strong>GOG Digital Lab</strong> · Prepared as a Phase 2 submission to the NIH/NCATS OligoTox Open Data
+    Challenge. It is not endorsed by, and does not represent the views of, NIH or NCATS.<br>
+    Data and documentation under <strong>CC BY 4.0</strong> · code under the <strong>MIT licence</strong> ·
+    third-party source files are not redistributed: the dataset ships citations, exact loci and checksums so
+    any value can be checked against its original, which you obtain from the publisher.<br>
+    Archived at Zenodo: <a href="https://doi.org/10.5281/zenodo.25069915">10.5281/zenodo.25069915</a>
+    (version 1.0.0; <a href="https://doi.org/10.5281/zenodo.25069913">10.5281/zenodo.25069913</a> always resolves
+    to the latest). The deposited files are released on 31 December 2026.
+  </footer>
+
+</div>
+</body>
+</html>

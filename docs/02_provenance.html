@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OligoTox · Provenance &amp; Rights</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #07090f; --bg2: #0d1117; --bg3: #131a24; --border: #1e2d40;
+    --text: #cdd9e5; --muted: #546e7a;
+    --accent1: #00e5ff; --accent2: #69ff47; --accent3: #ff6b6b;
+    --accent4: #ffd166; --accent5: #c084fc; --accent6: #fb923c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; min-height: 100vh; overflow-x: hidden; }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events: none; z-index: 0;
+  }
+  .page { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* NAV */
+  .site-nav { display: flex; gap: 4px; margin-bottom: 30px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .site-nav a {
+    padding: 9px 18px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); text-decoration: none;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .2s;
+  }
+  .site-nav a:hover { color: var(--text); }
+  .site-nav a.here { color: var(--accent6); border-bottom-color: var(--accent6); }
+
+  header { margin-bottom: 36px; }
+  .logo { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 4px; color: var(--muted); text-transform: uppercase; margin-bottom: 12px; }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(26px, 3.6vw, 46px); font-weight: 800; line-height: 1.07; }
+  h1 span { color: var(--accent6); }
+  .subtitle { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.7; max-width: 740px; }
+  .byline { margin-top: 14px; font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+  .byline strong { color: var(--text); }
+
+  .section { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .section-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .lede { font-size: 12.5px; color: var(--muted); line-height: 1.8; margin-bottom: 18px; max-width: 860px; }
+  .lede strong { color: var(--text); }
+
+  /* TOKEN CARDS */
+  .tok-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .tok { border: 1px solid var(--border); border-left: 3px solid var(--tc); border-radius: 8px; padding: 14px 16px; background: var(--bg3); }
+  .tok-n { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px; color: var(--tc); margin-bottom: 5px; }
+  .tok-d { font-size: 11px; color: var(--muted); line-height: 1.7; }
+
+  /* MATRIX */
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .matrix { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 11px; }
+  .matrix th, .matrix td { padding: 8px 10px; border: 1px solid var(--border); text-align: center; }
+  .matrix th { background: var(--bg3); color: var(--muted); font-weight: 600; letter-spacing: .5px; }
+  .matrix td.ep { text-align: left; color: var(--text); font-weight: 600; white-space: nowrap; }
+  .matrix .y { background: rgba(105,255,71,0.10); color: var(--accent2); font-weight: 600; }
+  .matrix .n { color: var(--muted); opacity: .4; }
+  .matrix .odd { background: rgba(255,107,107,0.12); color: var(--accent3); font-weight: 600; }
+  .mnote { font-size: 11px; color: var(--muted); line-height: 1.8; margin-top: 12px; }
+  .mnote strong { color: var(--accent3); }
+
+  /* TIER STACK */
+  .tier-stack { display: flex; flex-direction: column; gap: 8px; }
+  .tier { border-radius: 8px; padding: 13px 16px; border-left: 4px solid var(--tc); background: var(--bg3); display: flex; gap: 14px; align-items: flex-start; }
+  .tier-k { font-family: 'Syne', sans-serif; font-weight: 900; font-size: 19px; color: var(--tc); min-width: 24px; }
+  .tier-t { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12.5px; margin-bottom: 3px; }
+  .tier-d { font-size: 11px; color: var(--muted); line-height: 1.7; }
+
+  /* FLOW */
+  .flow { display: flex; flex-direction: column; }
+  .flow-step { display: flex; position: relative; }
+  .flow-step::before { content: ''; position: absolute; left: 17px; top: 40px; bottom: -8px; width: 2px; background: var(--border); }
+  .flow-step:last-child::before { display: none; }
+  .flow-num { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 900; font-size: 13px; flex-shrink: 0; position: relative; z-index: 1; }
+  .flow-body { padding: 0 0 22px 16px; flex: 1; }
+  .flow-t { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13.5px; margin-bottom: 4px; }
+  .flow-d { color: var(--muted); font-size: 11.5px; line-height: 1.75; }
+  .flow-d code { background: var(--bg3); padding: 1px 5px; border-radius: 3px; color: var(--accent1); font-size: .95em; }
+
+  /* STAT STRIP */
+  .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .strip-i { border: 1px solid var(--border); border-radius: 8px; padding: 14px; background: var(--bg3); text-align: center; }
+  .strip-v { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 24px; }
+  .strip-l { font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+
+  /* CODE */
+  .code-block { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 15px 17px; overflow-x: auto; font-size: 11.5px; line-height: 1.9; }
+  .code-block .c { color: var(--muted); }
+  .code-block .k { color: var(--accent1); font-weight: 600; }
+  .code-block .s { color: var(--accent2); }
+  .code-block .w { color: var(--accent3); }
+
+  /* ACCORDION */
+  .acc { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 14px; }
+  .acc-h { padding: 13px 17px; background: var(--bg3); cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12.5px; }
+  .acc-h:hover { background: var(--border); }
+  .acc-a { transition: transform .2s; font-size: 10px; }
+  .acc-h.open .acc-a { transform: rotate(180deg); }
+  .acc-b { display: none; padding: 16px 17px; border-top: 1px solid var(--border); }
+  .acc-b.open { display: block; }
+
+  .callout { border: 1px solid rgba(255,209,102,0.3); background: rgba(255,209,102,0.05); border-radius: 8px; padding: 15px 17px; font-size: 12px; line-height: 1.8; }
+  .callout strong { color: var(--accent4); }
+
+  footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); line-height: 1.9; }
+  footer strong { color: var(--text); }
+  code { background: var(--bg3); padding: 1px 5px; border-radius: 3px; font-size: 0.92em; color: var(--accent1); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="01_dataset.html">① The Dataset</a>
+    <a href="02_provenance.html" class="here">② Provenance &amp; Rights</a>
+    <a href="03_limits.html">③ What It Supports</a>
+  </nav>
+
+  <header>
+    <div class="logo">OligoTox · Provenance &amp; Rights · v1.0</div>
+    <h1>Where every value came from,<br>and what may be <span>done with it</span></h1>
+    <p class="subtitle">Two things are recorded for every row and never inferred: the exact place the value was
+    read from, and the licence the source declares over it. This page is how both are written down — including
+    the places where the endpoints disagree with each other, which are reported rather than harmonised away.</p>
+    <p class="byline">Submitted by <strong>GOG Digital Lab</strong> &nbsp;·&nbsp; Phase 2, NIH/NCATS OligoTox Open Data Challenge</p>
+  </header>
+
+  <!-- ABSENCE -->
+  <div class="section">
+    <div class="section-title">How absence is written</div>
+    <p class="lede">A blank cell is a question nobody can answer later: was the value missing, inapplicable,
+    unreadable, or genuinely zero? <strong>Absence is always recorded, never left blank to be guessed at.</strong></p>
+    <div class="tok-grid">
+      <div class="tok" style="--tc:var(--accent4)">
+        <div class="tok-n">TBD</div>
+        <div class="tok-d">The source states a value, and it could not be read — most often a dose printed only inside a figure. The row is kept so someone can supply it later.</div>
+      </div>
+      <div class="tok" style="--tc:var(--accent6)">
+        <div class="tok-n">NOT_REPORTED</div>
+        <div class="tok-d">The source does not state it at all. Nothing was lost in transcription; there was nothing to transcribe.</div>
+      </div>
+      <div class="tok" style="--tc:var(--accent5)">
+        <div class="tok-n">NOT_APPLICABLE</div>
+        <div class="tok-d">The question does not arise for this row — a dose on an untreated control, a tissue field on a cell-free assay.</div>
+      </div>
+      <div class="tok" style="--tc:var(--accent2)">
+        <div class="tok-n">0</div>
+        <div class="tok-d">A measured zero. This is a result, not an absence, and it is never written as any of the three above.</div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="strip-i"><div class="strip-v" style="color:var(--accent4)">258</div><div class="strip-l">doses marked TBD</div></div>
+      <div class="strip-i"><div class="strip-v" style="color:var(--accent4)">211</div><div class="strip-l">of them thrombocytopenia</div></div>
+      <div class="strip-i"><div class="strip-v" style="color:var(--accent6)">1,322</div><div class="strip-l">hydrocephalus doses NOT_REPORTED</div></div>
+      <div class="strip-i"><div class="strip-v" style="color:var(--accent6)">189</div><div class="strip-l">coagulopathy doses NOT_REPORTED</div></div>
+      <div class="strip-i"><div class="strip-v" style="color:var(--accent6)">160</div><div class="strip-l">hepatic animal doses NOT_REPORTED</div></div>
+    </div>
+
+    <div class="tbl-wrap"><table class="matrix">
+      <thead>
+        <tr><th style="text-align:left">endpoint</th><th>TBD</th><th>NOT_REPORTED</th><th>NOT_APPLICABLE</th><th>other</th><th>tokens in the file</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="ep">thrombocytopenia</td><td class="y">1,123</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td>TBD only</td></tr>
+        <tr><td class="ep">kidney</td><td class="y">70</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td>TBD only</td></tr>
+        <tr><td class="ep">coagulopathy</td><td class="n">—</td><td class="y">8,792</td><td class="y">22,933</td><td class="n">—</td><td>multi-state</td></tr>
+        <tr><td class="ep">hepatic</td><td class="n">—</td><td class="y">166</td><td class="y">4,530</td><td class="n">—</td><td>multi-state</td></tr>
+        <tr><td class="ep">hydrocephalus</td><td class="n">—</td><td class="y">9,357</td><td class="y">10,805</td><td class="odd">NOT_ASSESSED&nbsp;1</td><td>multi-state</td></tr>
+        <tr><td class="ep">chronic CNS</td><td class="y">133</td><td class="y">74</td><td class="n">—</td><td class="n">—</td><td>both</td></tr>
+        <tr><td class="ep">immunotoxicity</td><td class="n">—</td><td class="y">583</td><td class="n">—</td><td class="n">—</td><td>NOT_REPORTED only</td></tr>
+      </tbody>
+    </table></div>
+    <p class="mnote"><strong>The vocabularies are not identical across the endpoints.</strong> Two use <code>TBD</code>
+    alone, three use the multi-state set, one uses both, and immunotoxicity uses <code>NOT_REPORTED</code> alone.
+    A union across all seven needs a published crosswalk, and that crosswalk does not exist yet — so this is
+    stated rather than fixed after the fact. One further outlier is visible above: a single
+    <code>NOT_ASSESSED</code> in the hydrocephalus <code>ascertainment</code> column, a token no other row in the
+    dataset uses. It is left exactly where it was found.</p>
+  </div>
+
+  <!-- RIGHTS -->
+  <div class="section">
+    <div class="section-title">Rights, recorded per row</div>
+    <p class="lede"><strong>A rights classification is a record, not a clearance.</strong> It states the licence
+    declared at the source, read from the source's own licence field. It asserts no fair-use conclusion and it
+    clears no row for release. Every hydrocephalus row carries this literally, in a column of its own:
+    <code>determination_status = PROPOSED_OBSERVATION_NOT_CLEARANCE</code>, on all 1,342.</p>
+
+    <div class="tier-stack" style="margin-bottom:18px">
+      <div class="tier" style="--tc:var(--accent2)">
+        <div class="tier-k">A</div>
+        <div><div class="tier-t">Public domain</div>
+        <div class="tier-d">US federal works and equivalents. The largest single class: 1,274 coagulopathy rows, 512 thrombocytopenia, 456 hydrocephalus, 157 kidney.</div></div>
+      </div>
+      <div class="tier" style="--tc:var(--accent1)">
+        <div class="tier-k">B</div>
+        <div><div class="tier-t">Open licensed, or reuse with attribution</div>
+        <div class="tier-d">CC BY and equivalents. Reusable, with the attribution the source asks for.</div></div>
+      </div>
+      <div class="tier" style="--tc:var(--accent4)">
+        <div class="tier-k">C</div>
+        <div><div class="tier-t">Restricted licence</div>
+        <div class="tier-d">NC or ND terms. 758 thrombocytopenia rows sit here. They ship flagged, with the restriction named, not quietly dropped and not quietly cleared.</div></div>
+      </div>
+      <div class="tier" style="--tc:var(--accent3)">
+        <div class="tier-k">D</div>
+        <div><div class="tier-t">No licence declared, or basis unresolved</div>
+        <div class="tier-d">767 hydrocephalus rows, 224 thrombocytopenia, 113 coagulopathy, 58 kidney. The publisher declares nothing; extracted values are facts rather than expression, and that position is written into the row instead of assumed.</div></div>
+      </div>
+      <div class="tier" style="--tc:var(--muted)">
+        <div class="tier-k">U</div>
+        <div><div class="tier-t">Unresolved — coagulopathy's own label</div>
+        <div class="tier-d">1,230 rows. Coagulopathy uses single-letter tiers where the other endpoints use descriptive ones, so its <code>U</code> has no counterpart elsewhere and is not folded into D.</div></div>
+      </div>
+    </div>
+
+    <p class="mnote">Hepatic and chronic CNS record rights differently again — hepatic in its observation tables
+    with a separate ruling column, chronic CNS in its approval field. <strong>Nothing here is summed across
+    endpoints</strong>, because adding a <code>D_basis_unresolved</code> to a <code>U</code> would invent an
+    equivalence the sources never agreed to.</p>
+
+    <div class="callout" style="margin-top:16px">
+      <strong>Third-party source files are not redistributed.</strong> The dataset ships citations, exact loci and
+      per-file checksums instead, so any value can be checked against its original — which you obtain from the
+      publisher, under whatever terms the publisher sets.
+    </div>
+  </div>
+
+  <!-- VERIFICATION -->
+  <div class="section">
+    <div class="section-title">How the figures are kept honest</div>
+    <p class="lede">Three independent mechanisms, each catching something the others cannot. None of them is a
+    claim about the science; they are claims about whether the documents and the files still agree.</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num" style="background:rgba(0,229,255,0.15);color:var(--accent1);border:2px solid var(--accent1)">1</div>
+        <div class="flow-body">
+          <div class="flow-t" style="color:var(--accent1)">A gate over the written documents — 73 facts</div>
+          <div class="flow-d">Every number that appears in the narrative, the methodology, the plan and the dataset
+          README is registered with its kind: <code>MEASURED</code> (recomputed from the files),
+          <code>RELAYED</code> (quoted from a source), <code>DERIVED</code> (computed from other registered facts),
+          or <code>WITHDRAWN</code> (a figure the project retired, which must appear nowhere). The gate fails if a
+          figure drifts, vanishes, or if a withdrawn one reappears. Currently <strong>73 of 73</strong>.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num" style="background:rgba(192,132,252,0.15);color:var(--accent5);border:2px solid var(--accent5)">2</div>
+        <div class="flow-body">
+          <div class="flow-t" style="color:var(--accent5)">Tamper tests on the gate itself — 9 of 9</div>
+          <div class="flow-d">A verifier that passes everything is worse than none. Nine deliberate corruptions are
+          injected into copies of the corpus — a changed figure, a deleted one, a withdrawn phrase reinstated — and
+          the gate must fail on each. It does.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num" style="background:rgba(105,255,71,0.15);color:var(--accent2);border:2px solid var(--accent2)">3</div>
+        <div class="flow-body">
+          <div class="flow-t" style="color:var(--accent2)">A verifier anyone can run — 39 checks</div>
+          <div class="flow-d"><code>scripts/verify.py</code> reads nothing but <code>data/</code>, uses the standard
+          library only, and recomputes the published figures from a different code path than the curation used. It
+          checks all 29 checksums, every row and column count, the human and animal totals, that each split file
+          re-adds to its parent exactly, the construct and sequence counts, the 258 TBD doses, and that the
+          immunotoxicity table carries no outcome column.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-h" onclick="toggleAcc(this)"><span>What the verifier deliberately does <em>not</em> check, and why</span><span class="acc-a">▼</span></div>
+      <div class="acc-b">
+        <div class="code-block">
+<span class="c">Not checked here, and why. These figures depend on rules that live in the curation</span>
+<span class="c">repository rather than in any single published column, so recomputing them here</span>
+<span class="c">would mean writing a second rule that could agree with the published number by luck:</span>
+
+  <span class="w">4,290</span>  observations carrying a sequence
+  <span class="w">1,065</span>  observations from human laboratory systems
+  <span class="w">  297</span>  the modelling core
+  <span class="w">   81</span>  of 455 sequences with an identity method on record
+
+<span class="c">The methodology states how each is derived, and the manifest lets you confirm that</span>
+<span class="c">the files those figures were measured from are the files you have.</span>
+        </div>
+        <p class="mnote" style="margin-top:12px">Naming the gaps is the point. A verifier that implied coverage it
+        does not have would be the most dangerous file in the repository.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAMING -->
+  <div class="section">
+    <div class="section-title">Who decided what</div>
+    <p class="lede">Several columns record a decision rather than a measurement: which licence basis was adopted,
+    which rows were held, when a ruling was made and when it was ratified. <strong>Those columns name the team,
+    not individuals.</strong> A published row records the decision, not the individual who took it and not
+    the day it was taken. Dates that are evidence are kept — when a source was published, a patent granted,
+    a study&rsquo;s data cut-off, and the date a licence page was read, since a licence can change and that
+    date is what makes the rights record falsifiable.</p>
+    <div class="code-block">
+<span class="c">// as published</span>
+rights_ruling: <span class="s">"The team, ratified: no blanket public-domain classification for</span>
+<span class="s">                ClinicalTrials.gov; preserve source-specific terms and</span>
+<span class="s">                sponsor-submitted provenance"</span>
+    </div>
+    <p class="mnote" style="margin-top:12px">The transformation runs on the way out of the curation history and is
+    idempotent, so the public release stays reproducible rather than hand-edited. Authors of cited papers are of
+    course still named: they are sources, not us.</p>
+  </div>
+
+  <footer>
+    <strong>GOG Digital Lab</strong> · Prepared as a Phase 2 submission to the NIH/NCATS OligoTox Open Data
+    Challenge. Not endorsed by, and does not represent the views of, NIH or NCATS.<br>
+    Data and documentation under CC BY 4.0 · code under the MIT licence.
+  </footer>
+
+</div>
+<script>
+function toggleAcc(h) { h.classList.toggle('open'); h.nextElementSibling.classList.toggle('open'); }
+</script>
+</body>
+</html>
