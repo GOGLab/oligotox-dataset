@@ -149,6 +149,38 @@ reported as clinical outcome.
 
 ---
 
+## How the data were produced
+
+**This is a curation study, and the design says so.** No new wet-lab experiment was performed. Every
+observation is read out of a published paper, a regulatory document, a drug label, a trial registry or an
+adverse-event database, against a schema fixed before extraction began. Its validity therefore rests on
+provenance and reproducibility rather than on experimental control, and the two kinds of method are kept
+strictly apart: the experimental methods of the source studies, recorded as each source states them, and
+the curation methods used here. Conflating them would let a curation choice pass as experimental fact.
+
+**Acquisition was deliberately redundant**, across source classes chosen to have *different* blind spots
+rather than to be exhaustive. A literature search finds published positives; a trial registry finds
+protocol-collected events including explicit zeros; a spontaneous-reporting system finds post-marketing
+signals; a label finds regulator-adjudicated risk; a matched cohort study supplies the untreated baseline.
+Sources were ranked by extractable per-measurement content, not by topicality — a table of values per
+compound per dose outranks a review stating that a toxicity "has been reported" — and reviews were used to
+find primary sources, never cited for a value. Every candidate had to be retrieved and opened before it
+could be proposed, so no citation here is unverifiable. **Acquisition limits were honoured rather than
+worked around:** no paywall circumvention and no User-Agent spoofing, and where a host served an automated
+client differently from a browser the document is recorded as unheld instead of obtained by impersonation.
+Six FDA nonclinical reviews remain unheld on exactly that basis and are declared rather than quietly
+dropped.
+
+**Processing is build-time, not hand-time.** The grain is two normalised tables joined on `oligo_id`: one
+row per construct carrying identity and design predictors, one row per oligo × system or subject ×
+delivery × concentration or dose × readout, so one oligo at one dose read on two biomarkers is two rows.
+Every derived field is computed when the dataset is built and never hand-set, which is why tiering and
+eligibility are queries rather than stored columns — a value cannot be promoted by editing a cell.
+Figure-derived values are flagged as estimates and the flag is write-once, because the natural edit would
+turn "figure only" into "extracted numeric" using legitimate vocabulary that no dictionary check would
+catch. Missingness is written out and never imputed as zero. The per-endpoint detail, including the four
+places where the endpoints genuinely diverge, is in the methodology document.
+
 ## Predictors and indicators, organized by mechanism
 
 The resource is built so that each mechanism's predictors sit beside the readouts that can test them.
