@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "OligoTox: a source-traceable dataset of oligonucleotide-induced toxicity observations"
+type: dataset
+authors:
+  - name: "GOG Digital Lab"
+license: CC-BY-4.0
+version: 1.0.0
+date-released: "2026-12-31"
+doi: 10.5281/zenodo.25069915
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25069913
+    description: >-
+      Concept DOI. Resolves to the latest version of the deposit, whichever that is. Cite this one
+      for the dataset in general, and the version DOI above for this exact snapshot.
+repository-code: "https://github.com/GOGLab/oligotox-dataset"
+abstract: >-
+  6,565 graded or measured observations of oligonucleotide-induced toxicity across seven of the eight
+  toxicities of interest named by the NIH/NCATS Oligonucleotide Toxicity (OligoTox) Open Data Challenge,
+  curated from published papers, regulatory documents, drug labels, trial registries and adverse-event
+  databases. No new experiment was performed. Human and animal observations ship in separate files and
+  are never pooled. Chemistry is recorded position-resolved rather than as a molecule-level flag. Every
+  row resolves to a document from the released files alone, and a standard-library verifier ships with
+  the data to recompute the published figures.
+keywords:
+  - oligonucleotide therapeutics
+  - antisense oligonucleotide
+  - toxicology
+  - predictive toxicology
+  - data curation
+  - provenance
+  - FAIR data
+# The DOI was reserved on the Zenodo draft before these files were packaged, so the deposit carries the
+# identifier that points at it. The record is public; its files are embargoed until 2026-12-31.

@@ -127,9 +127,10 @@ making the stronger claim.
   the team-created tables, schema, data dictionaries, permitted derived views, documentation, source
   references and code. Access requires no account and no proprietary software. Public release is
   verified at the destination rather than described as complete because a repository path is planned.
-- **A versioned independent archive** — Zenodo or an NIH-designated repository — holds a citable
-  snapshot and a persistent identifier. DOI registration and the deposit are confirmed against the
-  published files before any submission claim describes them as complete.
+- **A versioned independent archive** holds the citable snapshot: Zenodo, under
+  **DOI 10.5281/zenodo.25069915**, which resolves to a public record. Its files are embargoed until
+  **31 December 2026** and are released automatically on that date, alongside the public repository.
+  The deposit is confirmed against the published files rather than described from the plan.
 - **Non-proprietary formats throughout:** UTF-8 CSV for data, Markdown for documentation, JSON for the
   curation record, all openable with free and ubiquitous tooling.
 
@@ -146,8 +147,8 @@ from this repository at all** — source payloads are deliberately kept out of t
 lawful access to the originals, for which the record supplies the citation, exact locus, retrieval
 locator and a per-file checksum.
 
-**FAIR alignment.** *Findable* — stable primary keys per endpoint, an archival DOI, descriptive
-metadata. *Accessible* — open repository and archive, open formats, no gatekeeping. *Interoperable* —
+**FAIR alignment.** *Findable* — stable primary keys per endpoint, descriptive metadata, and the
+archival DOI **10.5281/zenodo.25069915**. *Accessible* — open repository and archive, open formats, no gatekeeping. *Interoperable* —
 controlled vocabularies and a normalised two-table schema shared across endpoints, with the crosswalks
 named above as remaining work. *Reusable* — CC BY 4.0 plus per-row provenance, so any value is
 re-verifiable against its exact locus.
@@ -171,9 +172,10 @@ source locator for independently obtaining the original under its applicable acc
   release manifest.
 - **If the team ceases activity.** **No action by the team is required for continued public use.** The
   work is released under an irrevocable CC BY 4.0 licence over rights the team owns, and a copy is
-  deposited in an independent public archive with a DOI. This mechanism becomes operative once the
-  snapshot and identifiers are deposited and verified; the plan does not claim that a future deposit
-  has already occurred.
+  deposited in an independent public archive under the concept DOI **10.5281/zenodo.25069913**, which
+  resolves to the current version whichever that becomes and so does not depend on anyone updating a
+  link. The deposit exists and both identifiers resolve; its files are embargoed until 31 December
+  2026 and release automatically on that date, so the mechanism is operative rather than planned.
 - **Explicit government grant.** The team grants the U.S. Government a non-exclusive, irrevocable,
   royalty-free, worldwide right to use, reproduce, distribute, publicly display, host copies of and
   **authorise others to use** the dataset and its documentation. The right survives any cessation of
@@ -185,14 +187,17 @@ proprietary service, or on any revocable permission.**
 
 ## 7. Version control, corrections and stewardship
 
-Versioned releases with a changelog, each archived under its own DOI so prior versions remain citable.
+Versioned releases with a changelog, each deposited under its own version DOI so prior versions remain
+citable, beneath one concept DOI — **10.5281/zenodo.25069913** — that always resolves to the latest.
+Version 1.0.0 is the first, at **10.5281/zenodo.25069915**; no earlier release has been archived,
+because none existed.
 **A release is not described as fully verified while any block is outstanding** — rows verified against
 their primary source carry a marker, and provisional grades are flagged in-row. Corrections are tracked
 in the public changelog: where an earlier figure of ours was withdrawn, the previous value is shown
 rather than edited away, and this plan follows that rule about its own predecessors.
 
-**Maintainer:** the team, via the public repository. **Fallback steward:** the independent public
-archive, preserving the deposited snapshot and DOI irrespective of team status. **Challenge contact:**
+**Maintainer:** the team, via the public repository. **Fallback steward:** Zenodo, which preserves the
+deposited snapshot and its DOI irrespective of team status. **Challenge contact:**
 as listed in the Phase 2 submission record.
 
 ## 8. Compliance and verification checklist
@@ -206,9 +211,10 @@ as listed in the Phase 2 submission record.
 - **Provenance and rights recorded per row**, auditable record by record, with unresolved bases flagged
   in place. The immunotoxicity molecular table expressly lacks a populated row-level rights field, and
   that absence is disclosed rather than treated as a grant of unrestricted reuse.
-- **Before any final public-distribution claim:** verify the endpoint-rights crosswalk, resolve or
-  appropriately constrain the publication form of review-pending material, and confirm the persistent
-  archival deposit and the government-use rights statement. Neither open item affects §6.
+- **Before any final public-distribution claim:** verify the endpoint-rights crosswalk, and resolve or
+  appropriately constrain the publication form of review-pending material. The persistent archival
+  deposit is no longer among these — it exists, at 10.5281/zenodo.25069915. Neither remaining item
+  affects §6.
 
 ---
 
