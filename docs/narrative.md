@@ -281,7 +281,7 @@ Immunotoxicity had labels. They were examined before release and withdrawn.
 | Finding | Detail |
 |---|---|
 | The labelling rule does not validate | Labels came from a derived rule — a composite of cytokine readings at or above a fixed cut-off — which was found not to validate the labels it produced |
-| **134 of 276** zero values | Sat on cytokines the row's own declared readout does not name. A zero there is an absence wearing a result's clothing |
+| **134 of the 276 zeros** in immunotoxicity's three cytokine columns | Sat on a cytokine the row's own declared readout does not name. A zero there is an absence wearing a result's clothing. Those columns are not released, so this count cannot be reproduced from the shipped files: it is the evidence for withholding them |
 | **24** rows | Attributed a value to a cytokine the cited paper never measured |
 | **53** compound names | Carried curation's own activity annotations, so a model reading names would have scored its own labels back. The names were rebuilt before release |
 
@@ -333,15 +333,9 @@ exactly where such a series is missing.
 
 ## How to check any of this
 
-The following table shows how to check any of this:
-
-| Mechanism | What it does | Status |
-|---|---|---|
-| A gate over the written documents | Every figure registered as measured, relayed, derived or withdrawn; fails if one drifts, vanishes, or if a withdrawn figure reappears | **73 of 73** |
-| Tamper tests on the gate | Nine deliberate corruptions injected into copies of the corpus; the gate must fail on each | **9 of 9** |
-| A verifier shipped with the data | Recomputes the published figures from the released files alone, standard library only | **39 of 39** |
-
-The verifier checks every checksum in the manifest, the row counts per endpoint, the human and animal
+**Run the verifier.** `scripts/verify.py` ships with the data, needs no installation, reads nothing but
+`data/`, uses the standard library only, and recomputes the published figures from the released files:
+**39 checks, all passing.** It checks every checksum in the manifest, the row counts per endpoint, the human and animal
 totals, that every split file re-adds to its parent exactly, the construct and sequence counts, the rows
 carrying a numeric outcome at each endpoint, the 258 doses marked `TBD`, that every short source key a
 row cites resolves in its endpoint's register, and that every column of every data file is described in
@@ -351,6 +345,10 @@ It also names the four figures it deliberately does **not** recompute — 4,290,
 81 of 455 — because their rules live in the curation record rather than in a single published column,
 and a second implementation could agree with the published number by luck. Naming that gap is the
 point: a verifier implying more coverage than it has would be worse than none.
+
+*The checks we run over our own documents, rather than over the data — a gate that fails if a registered
+figure drifts from its source, and tamper tests that prove the gate can fail — are described in the
+methodology.*
 
 Every observation carries its source identifier, exact locus, retrieval date and a checksum of the
 source file. Third-party source documents are not redistributed; the dataset ships citations, loci and
