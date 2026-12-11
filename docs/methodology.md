@@ -160,11 +160,13 @@ caught by asking whether the assembled data still reproduced a relationship the 
 
 Three further mechanisms operate over the written record rather than the rows. A gate registers every
 figure in the documents as measured, relayed, derived or withdrawn, and fails if one drifts, vanishes,
-or if a withdrawn figure reappears: currently **73 of 73**. Nine deliberate corruptions are injected
-into copies of the corpus and the gate must fail on each: **9 of 9**. A verifier shipped with the data
-recomputes the published figures from the released files alone, standard library only: **22 of 22**. It
-names the five figures it deliberately does not recompute, because their rules live in the curation
-history rather than in a single published column and a second implementation could agree by luck.
+or if a withdrawn figure reappears: currently **73 of 73**. Eight deliberate corruptions are injected
+into copies of the corpus and the gate must fail on each; a ninth copy is left untouched and the gate
+must pass it, so the suite proves the gate discriminates rather than merely refuses: **9 of 9**. A
+verifier shipped with the data recomputes the published figures from the released files alone, standard
+library only: **39 of 39**. It names the four figures it deliberately does not recompute, because their
+rules live in the curation history rather than in a single published column and a second implementation
+could agree by luck.
 
 ## 6. Correction log and the limits of interpretation
 
@@ -184,8 +186,8 @@ Representative corrections, each found by one curator checking another's work:
 
 One endpoint's labels did not survive this process and were withdrawn rather than repaired.
 Immunotoxicity's curated labels rested on a derived rule combining cytokine readings at or above a fixed
-cut-off, which was found not to validate the labels it produced. Separately, 134 of 276 zero values sat
-on cytokines the row's own declared readout does not name, and 24 rows attributed a value to a cytokine
+cut-off, which was found not to validate the labels it produced. Separately, of the 276 zeros held in immunotoxicity's
+three cytokine columns, 134 sat on a cytokine the row's own declared readout does not name, and 24 rows attributed a value to a cytokine
 the cited paper never measured. Removing the outcome columns was insufficient because activity
 annotations had been written into 53 compound names, so the names were rebuilt. The endpoint ships as
 **119 molecules with no outcome column and no label**.
