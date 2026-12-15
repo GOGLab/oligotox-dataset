@@ -1,6 +1,4 @@
-# Public Access and Dissemination Plan
-
-Submission. OligoTox Phase 2, Part 3 of 4 — **GOG Digital Lab** (going forward, "the team"). Public-access plan for the submission data, documentation and reproducible processing scripts.
+# Public Access and Dissemination Plan submission. OligoTox Phase 2, Part 3 of 4 — GOG Digital Lab (going forward, "the team") | Public-access plan for the submission data, documentation and reproducible processing scripts.
 
 The objective is durable, practical public reuse of the team-created dataset and documentation,
 without claiming ownership of third-party material the team may not be entitled to license. Three
@@ -107,25 +105,25 @@ stay visible. Nothing in this plan is summed across endpoints, because adding on
 "basis unresolved" to another's "unresolved" would invent an equivalence the sources never agreed
 to.
 
-### 2.6 Some reuse terms are still being checked, and those rows say so
+### 2.6 Rows we do not claim to have cleared
 
-A legal review of reuse terms is still under way. It does not hold up this submission, and no row
-waits for it. Where the right to republish a row is not yet settled, the row is released with that
-fact recorded on it, rather than being described as cleared or quietly left out.
+Every released row carries a rights status. For most, the source's terms are clear. For some, the
+terms do not settle whether the row may be redistributed, and the row records exactly that —
+rather than being described as cleared or dropped from the release to avoid the question.
 
-Four groups carry that note today: rows taken from drug labels; twelve rows from a source whose
-licence forbids derivative works; the 80 chronic-CNS rows; and the 119 immunotoxicity molecules,
+Four groups carry that status: rows taken from drug labels; twelve rows from a source whose
+license forbid derivative works; the 80 chronic-CNS rows; and the 119 immunotoxicity molecules,
 whose rights field is empty and is published empty rather than filled in by assumption. A further
 group of roughly eight hundred rows raises the same no-derivatives question and is marked the same
 way.
 
-One question stays open with the review: whether a regulator approving a drug label makes the
-manufacturer's own words freely reusable. We have assumed it does not, and held those rows rather
-than treating them as public domain. If that reading changes, those rows become more open, not
-less.
+One point of interpretation is recorded with them: whether a regulator approving a drug label
+makes the manufacturer's own words freely reusable. We have taken the position that it does not
+and marked those rows accordingly rather than treating them as public domain. A different reading
+would make those rows more open, not less.
 
-Knowing which rows we may republish, and saying which ones we are unsure about, is a stronger
-position than claiming all of them are clear.
+A dataset that states which rows it can place in the public domain, and which it cannot, is making
+a narrower claim than one asserting clearance for all of them — and a checkable one.
 
 ## 3. Public repositories and long-term preservation
 
