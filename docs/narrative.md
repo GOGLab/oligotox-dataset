@@ -399,48 +399,47 @@ below references were limited due to the 12-page constraint of the Challenge, bu
 listed above can be found on the Annex included as part of the dataset. (c) 2026 GOG Digital Lab.
 Data and documentation under CC BY 4.0, code under the MIT licence. DOI 10.5281/zenodo.25069913.
 
----
-
 ## References
 
-These are the works this narrative's own argument rests on. Every source the **data** cites — 922 of
-them — is in the companion Annex, which ships inside the dataset part and is generated from the
-released files rather than compiled by hand.
+These are the works this narrative's own argument rests on. Every source the data cites — 922 of them — is in the companion Annex, which ships inside the dataset part and is generated from the released files.
 
 1. Crooke ST, Baker BF, Witztum JL, Kwoh TJ, Pham NC, Salgado N, McEvoy BW, Cheng W, Hughes SG,
-   Bhanot S, Geary RS. The effects of 2′-O-methoxyethyl containing antisense oligonucleotides on
-   platelets in human clinical trials. *Nucleic Acid Ther.* 2017;27(3):121–129.
-   PMID 28145801 · PMC5467133 · doi:10.1089/nat.2016.0650
-2. Lundberg Slingsby MH, Vijey P, Tsai I-T, Roweth H, Couldwell G, Wilkie AR, Gaus H, Goolsby JM,
-   Okazaki R, Terkovich BE, Semple JW, Thon JN, Henry SP, Narayanan P, Italiano JE Jr.
-   Sequence-specific 2′-O-methoxyethyl antisense oligonucleotides activate human platelets through
-   glycoprotein VI, triggering formation of platelet-leukocyte aggregates. *Haematologica.*
-   2022;107(2):519–531. PMID 33567808 · PMC8804562 · doi:10.3324/haematol.2020.260059
-3. Sewing S, Roth AB, Winter M, Dieckmann A, Bertinetti-Lapatki C, Tessier Y, McGinnis C, Huber S,
-   Koller E, Ploix C, Reed JC, Singer T, Rothfuss A. Assessing single-stranded oligonucleotide
-   drug-induced effects in vitro reveals key risk factors for thrombocytopenia. *PLoS One.*
-   2017;12(11):e0187574. PMID 29107969 · PMC5673186 · doi:10.1371/journal.pone.0187574
+Bhanot S, Geary RS. The effects of 2′-O-methoxyethyl containing antisense oligonucleotides on
+platelets in human clinical trials. Nucleic Acid Ther. 2017;27(3):121–129. PMID 28145801 ·
+PMC5467133 · doi:10.1089/nat.2016.0650
+2. Lundberg Slingsby MH, Vijey P, Tsai I-T, Roweth H, Couldwell G, Wilkie AR, Gaus H, Goolsby
+JM, Okazaki R, Terkovich BE, Semple JW, Thon JN, Henry SP, Narayanan P, Italiano JE Jr.
+Sequence-specific 2′-O-methoxyethyl antisense oligonucleotides activate human platelets through
+glycoprotein VI, triggering formation of platelet-leukocyte aggregates. Haematologica.
+2022;107(2):519–531. PMID 33567808 · PMC8804562 · doi:10.3324/haematol.2020.260059
+3. Sewing S, Roth AB, Winter M, Dieckmann A, Bertinetti-Lapatki C, Tessier Y, McGinnis C, Huber
+S, Koller E, Ploix C, Reed JC, Singer T, Rothfuss A. Assessing single-stranded oligonucleotide
+drug-induced effects in vitro reveals key risk factors for thrombocytopenia. PLoS One.
+2017;12(11):e0187574. PMID 29107969 · PMC5673186 · doi:10.1371/journal.pone.0187574
 4. Flierl U, Nero TL, Lim B, Arthur JF, Yao Y, Jung SM, Gitz E, Pollitt AY, Zaldivia MTK,
-   Jandrot-Perrus M, Schäfer A, Nieswandt B, Andrews RK, Parker MW, Gardiner EE, Peter K.
-   Phosphorothioate backbone modifications of nucleotide-based drugs are potent platelet
-   activators. *J Exp Med.* 2015;212(2):129–137. PMID 25646267 · PMC4322051 · doi:10.1084/jem.20140391
-5. Burel SA, Machemer T, Baker BF, Kwoh TJ, Paz S, Younis H, Henry SP. Early-stage identification
-   and avoidance of antisense oligonucleotides causing species-specific inflammatory responses in
-   human volunteer peripheral blood mononuclear cells. *Nucleic Acid Ther.* 2022;32(6):457–472.
-   PMID 35976085 · doi:10.1089/nat.2022.0033
-6. Karikó K, Buckstein M, Ni H, Weissman D. Suppression of RNA recognition by Toll-like receptors:
-   the impact of nucleoside modification and the evolutionary origin of RNA. *Immunity.*
-   2005;23(2):165–175. PMID 16111635 · doi:10.1016/j.immuni.2005.06.008
-7. Calcaterra IL, Santoro R, Vitelli N, Cirillo F, D'Errico G, Guerrino C, Cardiero G, Di Taranto
-   MD, Fortunato G, Iannuzzo G, Di Minno MND. Assessment of platelet aggregation and thrombin
-   generation in patients with familial chylomicronemia syndrome treated with volanesorsen: a
-   cross-sectional study. *Biomedicines.* 2024;12(9):2017.
-   PMID 39335531 · PMC11428464 · doi:10.3390/biomedicines12092017
-8. European Medicines Agency, Committee for Medicinal Products for Human Use. Assessment report:
-   Tegsedi (inotersen). Procedure No. EMEA/H/C/004782/0000. 2018. EMA/411876/2018.
-9. European Medicines Agency, Committee for Medicinal Products for Human Use. Assessment report:
-   Waylivra (volanesorsen). Procedure No. EMEA/H/C/004538/0000. 28 February 2019. EMA/180717/2019.
+Jandrot-Perrus M, Schäfer A, Nieswandt B, Andrews RK, Parker MW, Gardiner EE, Peter K.
+Phosphorothioate backbone modifications of nucleotide-based drugs are potent platelet
+activators. J Exp Med. 2015;212(2):129–137. PMID 25646267 · PMC4322051 ·
+   doi:10.1084/jem.20140391
+5. Burel SA, Machemer T, Baker BF, Kwoh TJ, Paz S, Younis H, Henry SP. Early-stage
+identification and avoidance of antisense oligonucleotides causing species-specific
+inflammatory responses in human volunteer peripheral blood mononuclear cells. Nucleic Acid
+Ther. 2022;32(6):457–472. PMID 35976085 · doi:10.1089/nat.2022.0033
+6. Karikó K, Buckstein M, Ni H, Weissman D. Suppression of RNA recognition by Toll-like
+receptors: the impact of nucleoside modification and the evolutionary origin of RNA. Immunity.
+2005;23(2):165–175. PMID 16111635 · doi:10.1016/j.immuni.2005.06.008
+7. Calcaterra IL, Santoro R, Vitelli N, Cirillo F, D'Errico G, Guerrino C, Cardiero G, Di
+Taranto MD, Fortunato G, Iannuzzo G, Di Minno MND. Assessment of platelet aggregation and
+thrombin generation in patients with familial chylomicronemia syndrome treated with
+volanesorsen: a cross-sectional study. Biomedicines. 2024;12(9):2017. PMID 39335531 ·
+PMC11428464 · doi:10.3390/biomedicines12092017
+8. European Medicines Agency, Committee for Medicinal Products for Human Use. Assessment
+report: Tegsedi (inotersen). Procedure No. EMEA/H/C/004782/0000. 2018. EMA/411876/2018.
+9. European Medicines Agency, Committee for Medicinal Products for Human Use. Assessment
+report: Waylivra (volanesorsen). Procedure No. EMEA/H/C/004538/0000. 28 February 2019.
+   EMA/180717/2019.
 
 The inotersen and eplontersen chemistry difference was read residue by residue from the WHO
 International Nonproprietary Names lists rather than from a secondary description; the INN entries
 are identified per construct in the released data.
+

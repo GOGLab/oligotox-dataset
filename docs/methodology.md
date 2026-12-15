@@ -162,10 +162,10 @@ Cross-verification: we introduced an independent party that has been instructed 
 fetch the source, confirm the value at the claimed locus, confirm the row is about the endpoint it
 claims.
 
-**What it found.** In thrombocytopenia, 659 rows were checked this way and none had to be removed.
-In coagulopathy, 174 rows were checked: 117 were confirmed as written, 50 had an error corrected, 2
-were removed because the source did not support them, and 5 could not be checked because the source
-could not be obtained. No invented value was found in either endpoint.
+What it found is (1) in thrombocytopenia, 659 rows were checked this way, and none had to be
+removed. (2) In coagulopathy, 174 rows were checked: 117 were confirmed as written, 50 had an
+error corrected, 2 were removed because the source did not support them, and 5 could not be
+checked because the source could not be obtained. No invented value was found in either endpoint.
 
 **Structural validity and correctness are different properties.** Thrombocytopenia found two
 defects after rows had passed schema QC, both producing structurally valid data that pointed the
