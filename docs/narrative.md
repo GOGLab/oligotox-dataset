@@ -282,7 +282,7 @@ One endpoint holds well over half the sequence-linked laboratory evidence in the
 **Every observation resolves to a document.** Each row carries an identifier that resolves from
 the released files alone — a DOI, a PubMed identifier, a trial registration, a patent number, a
 named regulatory document, or a short key defined in its own endpoint's source register.
-Coagulopathy's rows cite internal keys such as COG-S035,. The registers included beside the data,
+Coagulopathy's rows cite internal keys such as COG-S035. The registers are included beside the data,
 carrying the citation, the identifier, the retrieval route and the license declared at source. The
 verifier fails the run if any row cites a key no register defines, so a register that falls behind
 its data cannot rot quietly. Coagulopathy was also verified row by row against its sources:
