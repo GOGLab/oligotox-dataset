@@ -55,7 +55,11 @@ research.
 
 **Acquisition was not uniform across endpoints, and the dataset says so.** In kidney, restricted
 network access increased reliance on previously supplied primary documents and on search-derived
-candidates. Retrieved primary evidence and source-search leads are therefore distinguished, and
+candidates: 36 of its 246 rows remain search-derived, and that endpoint found the resulting
+confound itself: provenance predicted outcome almost perfectly, with 0 of 20 search-derived rows
+reaching grade ≥ 2 against 11 of 22 anchor-sourced rows.
+
+Retrieved primary evidence and source-search leads are therefore distinguished, and
 their biological outcomes are not presented as equally verified. Both classes may coexist in the
 evidence store under different eligibility constraints.
 
