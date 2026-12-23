@@ -4,23 +4,23 @@ The objective is durable, practical public reuse of the team-created dataset and
 without claiming ownership of third-party material the team may not be entitled to license. Three
 decisions are kept separate throughout: whether a scientific observation belongs in the dataset,
 whether its source permits a particular form of redistribution, and whether the record is eligible
-for modelling. **A rights flag is not a substitute for legal clearance.**
+for modelling. A rights flag is not a substitute for legal clearance.
 
 The continuity guarantee the Challenge requires — that the U.S. Government can allow interested
 parties to use the dataset even if the team does not — is satisfied by point 6 below.
 
 ## 1. Scope of the public resource
 
-The release comprises **6,565 observation records** in the approved evidence scope, with construct
+The release comprises 6,565 observation records in the approved evidence scope, with construct
 tables, source registers, provenance fields, rights assessments, schemas, dictionaries and
-reproducibility files. These span the five principal measured endpoints and **80 chronic-CNS
-observations** retained as non-model-eligible descriptive evidence. The immunotoxicity companion
-resource contains **119 molecular descriptions with outcomes withheld**. Complement activation and
+reproducibility files. These span the five principal measured endpoints and 80 chronic-CNS
+observations retained as non-model-eligible descriptive evidence. The immunotoxicity companion
+resource contains 119 molecular descriptions with outcomes withheld. Complement activation and
 acute neurotoxicity are excluded from the released observation scope.
 
 Supporting documentation identifies which rows derive from human laboratory systems, human
-clinical evidence, animal models or undetermined subjects: **4,231 observations have a human
-subject**, 2,299 an animal subject and 35 are undetermined. Split-by-subject files are filtered
+clinical evidence, animal models or undetermined subjects: 4,231 observations have a human
+subject, 2,299 an animal subject and 35 are undetermined. Split-by-subject files are filtered
 views of the canonical records and are not counted again. Every observation can be traced to its
 source, with missing information and uncertainty preserved.
 
@@ -35,8 +35,8 @@ source conditions.
 
 ### 2.1 Team-authored content
 
-Documentation and team-authored curated materials are licensed **Creative Commons Attribution 4.0
-(CC BY 4.0)**, limited to rights the team owns or can license. This is not a blanket sublicense of
+Documentation and team-authored curated materials are licensed Creative Commons Attribution 4.0
+(CC BY 4.0), limited to rights the team owns or can license. This is not a blanket sublicense of
 third-party source texts, supplementary files or restricted database content. License notices
 describe excluded rights explicitly and accompany every deposited release.
 
@@ -50,12 +50,12 @@ which remain governed by their respective rights holders.
 
 ### 2.2 Third-party material: source files and extracted observations
 
-**Source-file republication and reuse of extracted facts require distinct assessments.**
-Third-party PDFs, datasets and supplementary archives are not republished merely because they were
-consulted. The release provides source citations, persistent locators where available, retrieval
-metadata and per-file checksums rather than copies of restricted files. One declared exception is
-named: one endpoint commits a single supplementary workbook in full, on its article's own CC BY
-license field, because it is the direct input to a scientist-approved lane.
+Source-file republication and reuse of extracted facts require distinct assessments. Third-party
+PDFs, datasets and supplementary archives are not republished merely because they were consulted.
+The release provides source citations, persistent locators where available, retrieval metadata and
+per-file checksums rather than copies of restricted files. One declared exception is named: one
+endpoint commits a single supplementary workbook in full, on its article's own CC BY license
+field, because it is the direct input to a scientist-approved lane.
 
 Extracted observations retain a per-row source classification, with an explicit review status for
 records whose legal basis is unresolved. No automatic public-domain label is inferred from
@@ -73,8 +73,7 @@ review-pending and metadata-only records rather than assigning them one implied 
 
 Where a value or passage lacks a sufficiently established redistribution basis, the substitute is
 a permitted locator, citation and metadata record until clearance or a narrower lawful publication
-path is established. **Rows whose basis is unresolved ship flagged rather than cleared or
-withdrawn.**
+path is established. Rows whose basis is unresolved ship flagged rather than cleared or withdrawn.
 
 ### 2.4 Trial registries, regulatory assessments and drug labels
 
@@ -91,7 +90,7 @@ sources and regulatory documents are preserved with provenance, and reuse of sou
 figures and compiled lists is assessed separately. Scientific citation is not a blanket permission
 to republish copyrighted expression.
 
-**No source family is exempted from rights review merely because its observations are valuable.**
+No source family is exempted from rights review merely because its observations are valuable.
 
 ### 2.5 Four rights vocabularies, and the crosswalk they need
 
@@ -99,11 +98,10 @@ The endpoints do not share one rights vocabulary. One uses eight named classes; 
 with the license read per article from the publisher's own record; two carry row-level rights
 files; one records per-row status alongside preserved historical classes. All four are defensible
 and none maps cleanly onto another. A crosswalk mapping local terminology to a consistent release
-vocabulary, while retaining each original field, is **a release-quality requirement and not a
-reason to fabricate missing legal certainty**. Unknown, conflicting and review-pending classes
-stay visible. Nothing in this plan is summed across endpoints, because adding one endpoint's
-"basis unresolved" to another's "unresolved" would invent an equivalence the sources never agreed
-to.
+vocabulary, while retaining each original field, is a release-quality requirement and not a reason
+to fabricate missing legal certainty. Unknown, conflicting and review-pending classes stay
+visible. Nothing in this plan is summed across endpoints, because adding one endpoint's "basis
+unresolved" to another's "unresolved" would invent an equivalence the sources never agreed to.
 
 ### 2.6 Rows we do not claim to have cleared
 
@@ -122,13 +120,14 @@ makes the manufacturer's own words freely reusable. We have taken the position t
 and marked those rows accordingly rather than treating them as public domain. A different reading
 would make those rows more open, not less.
 
-A dataset that states which rows it can place in the public domain, and which it cannot, is making
-a narrower claim than one asserting clearance for all of them — and a checkable one.
+A dataset that transparently distinguishes records with established redistribution rights from
+those requiring further review makes a narrower, more defensible claim than one asserting
+unrestricted reuse of every record.
 
 ## 3. Public repositories and long-term preservation
 
-**Primary distribution** is the public repository github.com/GOGLab/oligotox-dataset, containing
-the team-created tables, schema, data dictionaries, permitted derived views, documentation, source
+Primary distribution is the public repository github.com/GOGLab/oligotox-dataset, containing the
+team-created tables, schema, data dictionaries, permitted derived views, documentation, source
 references and code. Access requires no account and no proprietary software. Public release is
 verified at the destination rather than described as complete because a repository path is
 planned.
@@ -147,16 +146,16 @@ Documentation for reuse ships with the data: a per-endpoint README, schema, meth
 registry, plus this plan and the integrated narrative. Every derived artefact regenerates from the
 committed canonical tables by committed scripts.
 
-**What is reproducible, stated precisely.** Assembly from the committed record regenerates the row
-set and the stable key assignment exactly, but **not byte-identically** where named enrichment
-passes add columns afterwards. **Re-extraction from the original sources is a third thing and is
-not reproducible from this repository at all** — source payloads are deliberately kept out of the
+What is reproducible, stated precisely. Assembly from the committed record regenerates the row set
+and the stable key assignment exactly, but not byte-identically where named enrichment passes add
+columns afterwards. Re-extraction from the original sources is a third thing and is not
+reproducible from this repository at all — source payloads are deliberately kept out of the
 release — so it needs lawful access to the originals, for which the record supplies the citation,
 exact locus, retrieval locator and a per-file checksum.
 
-**FAIR alignment.** Findable — stable primary keys per endpoint, descriptive metadata, and the
-archival DOI **10.5281/zenodo.25069915**. Accessible — open repository and archive, open formats,
-no gatekeeping. Interoperable — controlled vocabularies and a normalized two-table schema shared
+FAIR alignment. Findable — stable primary keys per endpoint, descriptive metadata, and the
+archival DOI 10.5281/zenodo.25069915. Accessible — open repository and archive, open formats, no
+gatekeeping. Interoperable — controlled vocabularies and a normalized two-table schema shared
 across endpoints. Reusable — CC BY 4.0 plus per-row provenance, so any value is re-verifiable
 against its exact locus.
 
@@ -168,13 +167,13 @@ selected prescribing-information records, material under restrictive article lic
 chronic-CNS observations. The final release manifest identifies the public disposition of each
 class, including records supplied as permitted metadata-only references.
 
-**The priority is an accurate partial release over an unsupported universal assertion** that all
+The priority is an accurate partial release over an unsupported universal assertion that all
 third-party material is cleared. Every restriction and exception is intelligible to a user, with a
 source locator for independently obtaining the original under its applicable access terms.
 
 ## 6. Continuity and U.S. Government use
 
-**Normal operation.** The team maintains the public repository and the archived snapshots. Third
+Normal operation. The team maintains the public repository and the archived snapshots. Third
 parties use the dataset under CC BY 4.0 and the code under MIT, subject to the exclusions in the
 release manifest.
 
@@ -191,32 +190,38 @@ authorize others to use the dataset and its documentation. The right survives an
 team's activity. A grant conveys only rights the team owns or may lawfully license; third-party
 rights cannot be granted without authority from their holders.
 
-**In no scenario does third-party or Government use depend on the team's ongoing involvement, on a
-proprietary service, or on any revocable permission.**
+In no scenario does third-party or Government use depend on the team's ongoing involvement, on a
+proprietary service, or on any revocable permission.
 
 ## 7. Version control, corrections and stewardship
 
 Versioned releases with a changelog, each deposited under its own version DOI so prior versions
-remain citable, beneath one concept DOI — **10.5281/zenodo.25069913** — that always resolves to
-the latest. Version 1.0.0 is the first, at **10.5281/zenodo.25069915**; no earlier release has
-been archived, because none existed. **A release is not described as fully verified while any
-block is outstanding** — rows verified against their primary source carry a marker, and
-provisional grades are flagged in-row. Corrections are tracked in the public changelog: where an
-earlier figure of ours was withdrawn, the previous value is shown rather than edited away, and
-this plan follows that rule about its own predecessors.
+remain citable, beneath one concept DOI — 10.5281/zenodo.25069913 — that always resolves to the
+latest. Version 1.0.0 is the first, at 10.5281/zenodo.25069915; no earlier release has been
+archived, because none existed. A release is not described as fully verified while any block is
+outstanding — rows verified against their primary source carry a marker, and provisional grades
+are flagged in-row. Corrections are tracked in the public changelog: where an earlier figure of
+ours was withdrawn, the previous value is shown rather than edited away, and this plan follows
+that rule about its own predecessors.
 
-**Maintainer:** the team, via the public repository. **Fallback steward:** Zenodo, which preserves
-the deposited snapshot and its DOI irrespective of team status. **Challenge contact:** as listed
-in the Phase 2 submission record.
+Maintainer: the team, via the public repository. Fallback steward: Zenodo, which preserves the
+deposited snapshot and its DOI irrespective of team status. Challenge contact: as listed in the
+Phase 2 submission record.
 
 ## 8. Compliance and verification checklist
 
-Consistent with **NIH Scientific Data Sharing / Public Access policy** and **FAIR**.
+Consistent with NIH Scientific Data Sharing / Public Access policy and FAIR.
 
 Open, irrevocable licensing and independent preservation support long-term reuse of team-authored
 material. Their effectiveness depends on completing the actual publication, including valid
 license files, and shipping a manifest that distinguishes material the team can sublicense from
 content governed by third parties.
+
+The released dataset contains published clinical observations and experimental measurements from
+human-derived biological systems. It does not intentionally include identifiable individual-level
+patient information, personally identifiable information (PII), or protected health information
+(PHI). Only source information appropriate for public dissemination is included, subject to
+applicable privacy, consent, and source-use restrictions.
 
 No PII, no PHI, no human-subjects’ data, therefore no privacy or consent barriers.
 
