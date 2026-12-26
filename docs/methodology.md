@@ -37,7 +37,7 @@ characteristics and assessment reports; granted US patents; ClinicalTrials.gov p
 INN chemical nomenclature; and, for hydrocephalus, openFDA adverse-event data together with a
 matched-cohort epidemiological study supplying the untreated-population baseline.
 
-We found redundancy, ten parallel lanes for thrombocytopenia, nine for chronic neurotoxicity,
+We built in redundancy: ten parallel lanes for thrombocytopenia, nine for chronic neurotoxicity,
 eight for coagulopathy, five source modalities for hydrocephalus — chosen to have different blind
 spots rather than to be exhaustive. A literature search finds published positives; a registry
 finds protocol-collected events including explicit zeros; a spontaneous-reporting system finds
@@ -191,7 +191,7 @@ Cross-verification: we introduced an independent party that has been instructed 
 fetch the source, confirm the value at the claimed locus, confirm the row is about the endpoint it
 claims.
 
-What it found is (1) in thrombocytopenia, 659 rows were checked this way, and none had to be
+What it found: (1) in thrombocytopenia, 659 rows were checked this way, and none had to be
 removed. (2) In coagulopathy, 174 rows were checked: 117 were confirmed as written, 50 had an
 error corrected, 2 were removed because the source did not support them, and 5 could not be
 checked because the source could not be obtained. No invented value was found in either endpoint.
