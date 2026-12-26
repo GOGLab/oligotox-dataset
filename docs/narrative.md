@@ -45,7 +45,7 @@ carry both a disclosed sequence and a numeric outcome; 956 carry a non-zero valu
 human laboratory systems are distinguished because they alone carry controlled exposure, not
 because the rest are discounted.
 
-Immunotoxicity dataset includes 119 molecules only, with no outcome column and no label, because
+The Immunotoxicity dataset includes 119 molecules only, with no outcome column and no label, because
 its curated labels did not survive our examination. We report that as a finding rather than
 removing the endpoint.
 
@@ -203,7 +203,7 @@ them.
 
 | Hybridization-dependent | Nucleotide sequence; strand state and orientation; gap length and architecture; target transcript | Off-target knockdown; hepatic enzyme change; viability and cytotoxicity readouts |
 
-| Hybridization-independent | Phosphorothioate density and per-linkage pattern; sugar modification by position; base modification by position; conjugation; stereochemistry were known | Complement split products; platelet activation markers and counts; clotting times; cytokine concentrations |
+| Hybridization-independent | Phosphorothioate density and per-linkage pattern; sugar modification by position; base modification by position; conjugation; stereochemistry where known | Complement split products; platelet activation markers and counts; clotting times; cytokine concentrations |
 
 | Sequence-specific motifs | CpG content and density; G-rich regions; uridine fraction; palindromes | IL-6, TNF-α and IFN-α responses; innate-immune assay readouts |
 

@@ -135,7 +135,7 @@ planned.
 A versioned independent archive holds the citable snapshot: Zenodo, under DOI
 10.5281/zenodo.25069915, which resolves to a public record. Its files are embargoed until 31
 December 2026 and are released automatically on that date, alongside the public repository. The
-deposit is confirmed against the published.
+deposit is confirmed against the published record.
 
 Non-proprietary formats throughout: UTF-8 CSV for data, Markdown for documentation, JSON for the
 curation record, all openable with free and ubiquitous tooling.
@@ -223,17 +223,15 @@ patient information, personally identifiable information (PII), or protected hea
 (PHI). Only source information appropriate for public dissemination is included, subject to
 applicable privacy, consent, and source-use restrictions.
 
-No PII, no PHI, no human-subjects’ data, therefore no privacy or consent barriers.
-
 Provenance and rights recorded per row, auditable record by record, with unresolved bases flagged
 in place. The immunotoxicity molecular table expressly lacks a populated row-level rights field,
 and that absence is disclosed rather than treated as a grant of unrestricted reuse.
 
-Before any final public-distribution claim resolve or appropriately constrain the publication form
-of review-pending material. The persistent archival deposit is no longer among these — it exists,
-at 10.5281/zenodo.25069915. Neither remaining item affects Point 6.
+Before any final public-distribution claim, resolve or appropriately constrain the publication
+form of review-pending material. The persistent archival deposit is no longer among these — it
+exists, at 10.5281/zenodo.25069915. The remaining item does not affect Point 6.
 
 Prepared for the OligoTox Phase 2 submission. Counts are measured from the committed data, not
 transcribed, and the figures this plan shares with the integrated narrative are verified against
-it on every build. This plan states the cautious position wherever two endpoints differ, and names
+it on every build. This plan states the cautious position wherever two endpoints differ and names
 the endpoint on each side rather than averaging them.
