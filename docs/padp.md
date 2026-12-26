@@ -110,7 +110,7 @@ terms do not settle whether the row may be redistributed, and the row records ex
 rather than being described as cleared or dropped from the release to avoid the question.
 
 Four groups carry that status: rows taken from drug labels; twelve rows from a source whose
-license forbid derivative works; the 80 chronic-CNS rows; and the 119 immunotoxicity molecules,
+license forbids derivative works; the 80 chronic-CNS rows; and the 119 immunotoxicity molecules,
 whose rights field is empty and is published empty rather than filled in by assumption. A further
 group of roughly eight hundred rows raises the same no-derivatives question and is marked the same
 way.

@@ -45,7 +45,7 @@ carry both a disclosed sequence and a numeric outcome; 956 carry a non-zero valu
 human laboratory systems are distinguished because they alone carry controlled exposure, not
 because the rest are discounted.
 
-The Immunotoxicity dataset includes 119 molecules only, with no outcome column and no label, because
+The immunotoxicity dataset includes 119 molecules only, with no outcome column and no label, because
 its curated labels did not survive our examination. We report that as a finding rather than
 removing the endpoint.
 
