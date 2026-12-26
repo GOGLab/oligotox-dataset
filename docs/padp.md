@@ -133,9 +133,9 @@ verified at the destination rather than described as complete because a reposito
 planned.
 
 A versioned independent archive holds the citable snapshot: Zenodo, under DOI
-10.5281/zenodo.25069915, which resolves to a public record. Its files are embargoed until 31
-December 2026 and are released automatically on that date, alongside the public repository. The
-deposit is confirmed against the published record.
+10.5281/zenodo.25069913, which always resolves to the current version. Its files are embargoed
+until 31 December 2026 and are released automatically on that date, alongside the public
+repository. The deposit is confirmed against the published record.
 
 Non-proprietary formats throughout: UTF-8 CSV for data, Markdown for documentation, JSON for the
 curation record, all openable with free and ubiquitous tooling.
@@ -154,7 +154,7 @@ release — so it needs lawful access to the originals, for which the record sup
 exact locus, retrieval locator and a per-file checksum.
 
 FAIR alignment. Findable — stable primary keys per endpoint, descriptive metadata, and the
-archival DOI 10.5281/zenodo.25069915. Accessible — open repository and archive, open formats, no
+archival DOI 10.5281/zenodo.25069913. Accessible — open repository and archive, open formats, no
 gatekeeping. Interoperable — controlled vocabularies and a normalized two-table schema shared
 across endpoints. Reusable — CC BY 4.0 plus per-row provenance, so any value is re-verifiable
 against its exact locus.
@@ -229,7 +229,7 @@ and that absence is disclosed rather than treated as a grant of unrestricted reu
 
 Before any final public-distribution claim, resolve or appropriately constrain the publication
 form of review-pending material. The persistent archival deposit is no longer among these — it
-exists, at 10.5281/zenodo.25069915. The remaining item does not affect Point 6.
+exists, at 10.5281/zenodo.25069913. The remaining item does not affect Point 6.
 
 Prepared for the OligoTox Phase 2 submission. Counts are measured from the committed data, not
 transcribed, and the figures this plan shares with the integrated narrative are verified against

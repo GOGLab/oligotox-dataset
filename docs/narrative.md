@@ -45,9 +45,9 @@ carry both a disclosed sequence and a numeric outcome; 956 carry a non-zero valu
 human laboratory systems are distinguished because they alone carry controlled exposure, not
 because the rest are discounted.
 
-The immunotoxicity dataset includes 119 molecules only, with no outcome column and no label, because
-its curated labels did not survive our examination. We report that as a finding rather than
-removing the endpoint.
+The immunotoxicity dataset includes 119 molecules only, with no outcome column and no label,
+because its curated labels did not survive our examination. We report that as a finding rather
+than removing the endpoint.
 
 ## Beyond the sequence as description of a drug
 
@@ -393,15 +393,18 @@ validity that has not been demonstrated.
 
 Note: References and sources are listed below and in the companion Annex, generated from the
 released files: 153 peer-reviewed sources, 19 granted patents, 25 EMA assessments, 77 FDA
-documents and labels, 164 trial registrations and 457 adverse-event records. Counts in Annex are
-measured from the committed data, not transcribed, and are verified against it on every build. The
-below references were limited due to the 12-page constraint of the Challenge, but further sources
-listed above can be found on the Annex included as part of the dataset. (c) 2026 GOG Digital Lab.
-Data and documentation under CC BY 4.0, code under the MIT licence. DOI 10.5281/zenodo.25069913.
+documents and labels, 164 trial registrations, 457 adverse-event records, and 27 more in three
+smaller classes the Annex names. Counts in Annex are measured from the committed data, not
+transcribed, and are verified against it on every build. The below references were limited due to
+the 12-page constraint of the Challenge, but further sources listed above can be found on the
+Annex included as part of the dataset. (c) 2026 GOG Digital Lab. Data and documentation under CC
+BY 4.0, code under the MIT licence. DOI 10.5281/zenodo.25069913.
 
 ## References
 
-These are the works this narrative's own argument rests on. Every source the data cites — 922 of them — is in the companion Annex, which ships inside the dataset part and is generated from the released files.
+These are the works this narrative's own argument rests on. Every source the data cites — 922,
+across all seven endpoints — is in the companion Annex, which ships inside the dataset part and is
+generated from the released files.
 
 1. Crooke ST, Baker BF, Witztum JL, Kwoh TJ, Pham NC, Salgado N, McEvoy BW, Cheng W, Hughes SG,
 Bhanot S, Geary RS. The effects of 2′-O-methoxyethyl containing antisense oligonucleotides on
