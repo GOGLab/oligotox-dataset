@@ -34,8 +34,9 @@ view, not a second opinion.
 Source classes. Primary literature and supplementary files via PMC and Europe PMC; FDA prescribing
 information via DailyMed structured product labels; FDA review documents; EMA summaries of product
 characteristics and assessment reports; granted US patents; ClinicalTrials.gov posted results; WHO
-INN chemical nomenclature; and, for hydrocephalus, openFDA adverse-event data together with a
-matched-cohort epidemiological study supplying the untreated-population baseline.
+INN chemical nomenclature; and, for hydrocephalus and coagulopathy, openFDA adverse-event data,
+with a matched-cohort epidemiological study supplying hydrocephalus's untreated-population
+baseline.
 
 We built in redundancy: ten parallel lanes for thrombocytopenia, nine for chronic neurotoxicity,
 eight for coagulopathy, five source modalities for hydrocephalus — chosen to have different blind
