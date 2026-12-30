@@ -1,0 +1,20 @@
+{
+  "endpoint": "thrombocytopenia",
+  "measurements_total": 1959,
+  "oligos_total": 259,
+  "rows_with_usable_sequence": 1418,
+  "rows_in_scope": 704,
+  "scope_rule": "readout_category == platelet_count AND usable sequence",
+  "n_features": 93,
+  "n_groups": 123,
+  "n_oligos": 158,
+  "class_balance_grade_ge1": {
+    "pos": 368,
+    "neg": 336
+  },
+  "class_balance_grade_ge2": {
+    "pos": 181,
+    "neg": 523
+  },
+  "groups_with_positive_ge1": 61
+}

@@ -1,0 +1,9 @@
+{
+  "model": "Random Forest",
+  "honest_auc": 0.734,
+  "leaky_auc": 0.9511,
+  "leaky_balanced_acc": 0.8901,
+  "leaky_column": "effect_direction",
+  "note": "364 of the 365 platelet-count rows marked no_change carry grade 0, while 475 of 522 rows marked decrease carry grade 1 or higher. It is the label written another way, not a property of the molecule, and it is unknowable before the experiment is run.",
+  "protocol": "identical grouped nested CV, 2 repeats x 5 folds"
+}
