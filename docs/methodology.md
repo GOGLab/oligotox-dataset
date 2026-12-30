@@ -43,8 +43,8 @@ eight for coagulopathy, five source modalities for hydrocephalus — chosen to h
 spots rather than to be exhaustive. A literature search finds published positives; a registry
 finds protocol-collected events including explicit zeros; a spontaneous-reporting system finds
 post-marketing signals; a label finds regulator-adjudicated risk; and a cohort study finds the
-disease baseline. Every axis had to retrieve and open a candidate before proposing it, so no
-citation is unverifiable.
+disease baseline. Every axis had to retrieve and open a candidate before proposing it; rows whose
+source could not be obtained say so.
 
 Primary tables and quantitative supplements were preferred over reviews or qualitative statements.
 For each eligible candidate, curators recorded an exact source location and documented whether a

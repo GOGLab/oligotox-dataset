@@ -344,9 +344,9 @@ Naming them tells a contributor where effort would pay. The binding constraint i
 not volume**: of 4,231 human observations, 1,610 carry both a disclosed sequence and a numeric
 outcome, and 956 of those carry a non-zero value. Only **81 of 455** sequences carry an identity
 method, so a populated sequence field is not validated identity. Pooling endpoints safely needs
-the **absence crosswalk** that does not exist. An additional **258 dose entries** remain
-designated as TBD because the reported values have not been reliably recovered or verified from
-the available source materials.
+the **absence crosswalk** that does not exist. Those **258 dose entries** remain designated as TBD
+because the reported values have not been reliably recovered or verified from the available source
+materials.
 
 The most valuable single experiment this resource points to is an **isosequential series**
 (closely matched sequences varying one defined chemical feature) tested in one human-cell model
