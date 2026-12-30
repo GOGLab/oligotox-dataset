@@ -179,8 +179,7 @@ finds post-marketing signals; a label finds regulator-adjudicated risk; a matche
 supplies the untreated baseline. Sources were ranked by extractable per-measurement content, not
 by topicality — a table of values per compound per dose outranks a review stating that a toxicity
 "has been reported" — and reviews were used to find primary sources, never cited for a value.
-Every candidate had to be retrieved and opened before it could be proposed, so no citation here is
-unverifiable.
+Primary source documents were retrieved and examined whenever accessible, with quantitative observations linked to their original tables, figures, or text passages. When original documents could not be obtained, candidate observations were retained with explicit source-access and verification limitations rather than represented as independently confirmed. Source-derived evidence and search-derived records remain distinguishable, allowing researchers to assess the reliability and appropriate use of each observation.
 
 The dataset has two normalized tables joined on oligo_id: one row per construct carrying identity
 and design predictors, one row per oligo × system or subject × delivery × concentration or dose ×
@@ -241,7 +240,7 @@ Absence is therefore written out, never left blank:
 
 |---|---|
 
-| TBD | The source states a value; it could not be read. 258 doses, kept so a future contributor can supply them |
+| TBD | A total of **258 dose entries** have been reported without a verifiable numeric value. They should not be treated as zero. We kept them since the data might be found by others in the future. |
 
 | NOT_REPORTED | The source states none |
 
@@ -345,8 +344,9 @@ Naming them tells a contributor where effort would pay. The binding constraint i
 not volume**: of 4,231 human observations, 1,610 carry both a disclosed sequence and a numeric
 outcome, and 956 of those carry a non-zero value. Only **81 of 455** sequences carry an identity
 method, so a populated sequence field is not validated identity. Pooling endpoints safely needs
-the **absence crosswalk** that does not exist. And **258 doses** are TBD because the value lives
-only inside a figure.
+the **absence crosswalk** that does not exist. An additional **258 dose entries** remain
+designated as TBD because the reported values have not been reliably recovered or verified from
+the available source materials.
 
 The most valuable single experiment this resource points to is an **isosequential series**
 (closely matched sequences varying one defined chemical feature) tested in one human-cell model
