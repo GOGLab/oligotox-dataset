@@ -199,9 +199,6 @@ function renderDatasetClaim() {
   const ml = (REPORT[key]?.molecule_level || []).slice().sort((a, b) => b.auc - a.auc);
   const mlBest = ml.find(r => !/Baseline/.test(r.model));
   const mlDummy = ml.find(r => /Baseline/.test(r.model));
-  const hyd = REPORT.hydrocephalus_grade_ge1?.audit;
-  const hydMl = (REPORT.hydrocephalus_grade_ge1?.molecule_level || [])
-    .slice().sort((a, b) => b.auc - a.auc)[0];
   const lk = REPORT.leakage_exhibit;
   const lc = REPORT[key]?.learningcurve || [];
   const lcFirst = lc[0], lcLast = lc[lc.length - 1];
@@ -233,14 +230,11 @@ function renderDatasetClaim() {
        worth more than one that quietly rewards it.`],
 
     [`Its limits are legible rather than hidden.`,
-      `The identical pipeline run on hydrocephalus returns an honest negative:
-       ${hyd?.oligos_with_usable_sequence} of ${hyd?.oligos_total} molecules carry a usable
-       sequence and ${hyd?.groups_with_positive_ge1} ever show an event, giving a
-       molecule-level CI of
-       ${hydMl ? `${fmt(hydMl.auc_ci_lo, 2)}&ndash;${fmt(hydMl.auc_ci_hi, 2)}` : 'n/a'}
-       &mdash; too wide to support any claim. No predictor is offered for it. The same
-       applies to severity, which fails its permutation test. Both are reported here in
-       full.`],
+      `The corpus does not support every question asked of it, and the pipeline reports that
+       rather than producing a number anyway. Asked how <em>severe</em> the drop will be
+       rather than whether it happens, the model fails its permutation test outright:
+       shuffled labels score higher than the real ones. That result is published here beside
+       the one that worked, and no severity predictor is offered.`],
 
     [`It has not been exhausted.`,
       `Performance was still climbing when the molecules ran out:
@@ -637,7 +631,10 @@ const CMP_COLS = [
 ];
 
 function renderComparison() {
-  const keys = Object.keys(REPORT).filter(k => REPORT[k]?.table);
+  // This site is the thrombocytopenia predictor. Other endpoints the pipeline was run
+  // on are not shown here; their outputs are in the repository under ml/results/.
+  const keys = Object.keys(REPORT)
+    .filter(k => REPORT[k]?.table && k.startsWith(BUNDLE.endpoint));
   $('cmptables').innerHTML = keys.map(k => {
     const d = REPORT[k], a = d.audit || {};
     const best = d.table[0]?.model;
@@ -662,7 +659,6 @@ function renderComparison() {
 function titleFor(k) {
   if (k.startsWith('thrombocytopenia_grade_ge1')) return 'Thrombocytopenia, any grade (CTCAE ≥1)';
   if (k.startsWith('thrombocytopenia_grade_ge2')) return 'Thrombocytopenia, moderate to severe (≥2)';
-  if (k.startsWith('hydrocephalus')) return 'Hydrocephalus, any grade';
   return k;
 }
 
@@ -897,9 +893,6 @@ function renderLimits() {
   const key = `${BUNDLE.endpoint}_${BUNDLE.target}`;
   const ab = REPORT[key]?.ablation || [];
   const seqOnly = ab.find(r => /SEQ only/.test(r.feature_set));
-  const hyd = REPORT.hydrocephalus_grade_ge1?.audit;
-  const hydMl = (REPORT.hydrocephalus_grade_ge1?.molecule_level || [])
-    .slice().sort((a, b) => b.auc - a.auc)[0];
   const sev = (REPORT.thrombocytopenia_grade_ge2?.molecule_level || [])
     .slice().sort((a, b) => b.auc - a.auc);
   const sevBest = sev.find(r => !/Baseline/.test(r.model));
@@ -935,19 +928,6 @@ function renderLimits() {
       not evidence of signal. This page predicts <em>whether</em> a platelet signal appears,
       never how severe it will be, and section 02 shows the grade &ge;2 table so that
       conclusion can be checked rather than taken on trust.</li>` : ''}
-      ${hyd ? `<li><strong>Hydrocephalus is out of scope, and that is a finding.</strong> Only
-      ${hyd.oligos_with_usable_sequence} of the ${hyd.oligos_total} curated molecules carry a
-      usable sequence, and only ${hyd.groups_with_positive_ge1} of those ever show a positive
-      event. Run through this identical pipeline it scores an apparent row-level ROC-AUC of
-      0.87, which collapses to ${hydMl ? fmt(hydMl.auc) : '0.66'} at the molecule level with a
-      confidence interval of
-      ${hydMl ? `${fmt(hydMl.auc_ci_lo, 2)}&ndash;${fmt(hydMl.auc_ci_hi, 2)}` : '0.39&ndash;0.90'}
-      &mdash; spanning from worse than chance to near-perfect. The permutation test cannot
-      even be run on it: shuffling labels across ${hyd.groups_with_positive_ge1} positive
-      molecules leaves folds with only one class in them, so there is no null to compare
-      against. Twenty-one molecules cannot settle the question either way. No hydrocephalus
-      predictor is offered here, and the 0.87 is shown in section 02 only as the evidence
-      for refusing to offer one.</li>` : ''}
       <li><strong>No target-gene or off-target term.</strong> Hybridisation-dependent effects
       and the identity of the silenced transcript are not represented. Two molecules with the
       same chemistry and different targets get the same prediction.</li>

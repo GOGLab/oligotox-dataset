@@ -17,14 +17,18 @@ Nothing here is a clinical tool. It is evidence about a dataset.
 | Sequence + chemistry alone | **0.737** (95% CI 0.66–0.81) over 158 independent molecules, against 0.497 for chance |
 | Permutation test | shuffled labels give 0.386, **p < 0.0001** |
 
-**Two further questions were tested and could not be answered.** Both sit beside the
-released endpoint rather than replacing it: the model says *whether* a platelet drop is
-likely, not *how far* it drops, and it says nothing about hydrocephalus.
-Severity (grade ≥2) fails its permutation
-test outright: shuffled labels score 0.69 against 0.65 for the real ones, p = 0.76.
-Hydrocephalus has 22 sequence-bearing molecules of which 9 ever show an event, giving a
-molecule-level confidence interval of 0.39–0.90 — consistent with anything. Both are
-reported in full on the site and in [`results/REPORT.md`](results/REPORT.md).
+**Severity is not released.** The model says *whether* a platelet drop is likely, not *how
+far* it drops. Asked to predict grade ≥2, it fails its permutation test outright: shuffled
+labels score 0.69 against 0.65 for the real ones, p = 0.76. That is published on the site
+beside the result that worked, because it bounds what the released score means.
+
+**The pipeline is not specific to this endpoint.** It takes an endpoint name and runs the
+same grouped protocol over whichever of the dataset's folders is asked for. Outputs from
+other endpoints it has been run against are in [`results/`](results/) and in
+[`results/REPORT.md`](results/REPORT.md) for anyone who wants to look; the site publishes
+the thrombocytopenia model only. Before reading any of those numbers, read the note on
+row-level against molecule-level scoring below — it is the difference between a result and
+an artefact, and on a small endpoint it is a large difference.
 
 ## How the numbers were kept honest
 
@@ -32,8 +36,12 @@ reported in full on the site and in [`results/REPORT.md`](results/REPORT.md).
   in both training and test. The corpus holds several measurements per molecule; ungrouped
   splits let a model recognise one it has already seen, which is worth about a tenth of an
   AUC point here (0.734 → 0.835).
-- **Grouping is not enough.** With few, large groups, row-level scores still flatter a
-  model. Hydrocephalus scores 0.866 on rows and 0.657 on molecules. Every endpoint is
+- **Grouping is not enough.** Grouped splits stop a molecule appearing on both sides, but
+  they do not stop a test fold holding only a handful of molecules, where ranking hundreds
+  of rows correctly follows from getting one or two molecules right. On a small endpoint
+  the gap is wide: one of the endpoints in `results/` scores 0.866 on rows and 0.657 on
+  molecules, with a confidence interval running from worse than chance to near-perfect.
+  Every endpoint is
   therefore reported at both levels, and the molecule-level metric collapses the corpus to
   one row per molecule rather than averaging predictions — averaging smuggles in group
   size, which correlates with ever-being-positive and gave a stratified dummy an apparent
