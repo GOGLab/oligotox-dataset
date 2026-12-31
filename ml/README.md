@@ -17,7 +17,10 @@ Nothing here is a clinical tool. It is evidence about a dataset.
 | Sequence + chemistry alone | **0.737** (95% CI 0.66–0.81) over 158 independent molecules, against 0.497 for chance |
 | Permutation test | shuffled labels give 0.386, **p < 0.0001** |
 
-**Two endpoints were tested and not released.** Severity (grade ≥2) fails its permutation
+**Two further questions were tested and could not be answered.** Both sit beside the
+released endpoint rather than replacing it: the model says *whether* a platelet drop is
+likely, not *how far* it drops, and it says nothing about hydrocephalus.
+Severity (grade ≥2) fails its permutation
 test outright: shuffled labels score 0.69 against 0.65 for the real ones, p = 0.76.
 Hydrocephalus has 22 sequence-bearing molecules of which 9 ever show an event, giving a
 molecule-level confidence interval of 0.39–0.90 — consistent with anything. Both are
