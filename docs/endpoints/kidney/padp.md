@@ -64,7 +64,7 @@ to use the dataset does **not** depend on the team's continued participation.
 ## 3. Public access — hosting and persistence
 
 - **Primary distribution:** a public code-hosting repository (GitHub —
-  `naviero1/Oligos`), openly accessible without registration.
+  `GOGLab/oligotox-dataset`), openly accessible without registration.
 - **Independent archival persistence + citable identifier:** a versioned snapshot
   of each release will be **deposited in a public, long-term archive** (e.g.,
   **Zenodo** or an **NIH-designated repository**) and assigned a **DOI**. This

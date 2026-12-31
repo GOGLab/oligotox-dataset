@@ -51,6 +51,12 @@ and one of them — the hepatic methodology — named a person three times. Thos
 transformation applied to the data, and every published PDF here has been checked by extracting its text
 again afterwards. Authors of cited papers are of course still named: they are sources.
 
+The same rule reached one repository address. Two of these plans — kidney's and
+thrombocytopenia's — named `naviero1/Oligos` as the primary distribution, a private
+repository under an individual's account that was never the release. Both now name
+`GOGLab/oligotox-dataset`, which is where the data actually is. That is the only change to
+their text.
+
 ## What is not here, and why
 
 **The chronic-CNS document set.** Those three documents describe a dataset of 1,879 compounds and 4,428
