@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oligo thrombocytopenia risk</title>
+<meta name="claude:search" content="A tool for estimating whether an antisense oligonucleotide is likely to cause a drop in platelet count. Paste a sequence, pick its backbone chemistry and how it would be dosed, and it returns a 0-100 risk score with the share of real measurements at that score that showed a platelet drop, plus a warning when the molecule is unlike anything in the data. A second tab holds the full validation evidence: model comparison, cross-validation protocol, leakage exhibit and ablation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a lab report - instrument panel up top, evidence stacked beneath it. */
+:root{
+  --paper:#f3f6f7; --surface:#ffffff; --surface-2:#eef2f4;
+  --ink:#10151a; --muted:#5a6a75; --line:#d3dbe0;
+  --accent:#1d4e89; --accent-soft:#e4edf7;
+  --ok:#146b56; --warn:#8f5600; --crit:#9c2a2a;
+  --display:"Spectral",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1115; --surface:#151b21; --surface-2:#1b232a;
+    --ink:#e6ecf0; --muted:#94a3ae; --line:#2a333b;
+    --accent:#74a9db; --accent-soft:#17283a;
+    --ok:#4fb496; --warn:#d49a3c; --crit:#e08585;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1115; --surface:#151b21; --surface-2:#1b232a;
+  --ink:#e6ecf0; --muted:#94a3ae; --line:#2a333b;
+  --accent:#74a9db; --accent-soft:#17283a;
+  --ok:#4fb496; --warn:#d49a3c; --crit:#e08585;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--body); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px; margin:0 auto; padding:0 20px 80px}
+h1,h2,h3{font-family:var(--display); font-weight:600; text-wrap:balance; margin:0}
+h1{font-size:clamp(1.9rem,4vw,2.6rem); line-height:1.15; letter-spacing:-.01em}
+h2{font-size:1.45rem; margin:0 0 .3rem}
+h3{font-size:1.08rem; margin:0 0 .25rem}
+p{margin:.5rem 0}
+a{color:var(--accent)}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.xs{font-size:.79rem}
+
+header.top{border-bottom:1px solid var(--line); padding:38px 0 26px; margin-bottom:28px}
+.eyebrow{font-family:var(--mono); font-size:.72rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:10px}
+.lede{font-size:1.06rem; color:var(--muted); max-width:62ch; margin-top:.7rem}
+.provenance{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:16px;
+  font-family:var(--mono); font-size:.76rem; color:var(--muted)}
+.provenance span{white-space:nowrap}
+
+.badge{display:inline-flex; align-items:center; gap:7px; border-radius:3px;
+  padding:4px 9px; font-family:var(--mono); font-size:.73rem; font-weight:500;
+  border:1px solid var(--line); background:var(--surface-2)}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.badge.pass{color:var(--ok); border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.badge.pass .dot{background:var(--ok)}
+.badge.fail{color:var(--crit); border-color:color-mix(in srgb,var(--crit) 45%,transparent)}
+.badge.fail .dot{background:var(--crit)}
+
+section{margin:38px 0 0}
+.section-head{display:flex; align-items:baseline; justify-content:space-between;
+  gap:16px; flex-wrap:wrap; border-bottom:1px solid var(--line);
+  padding-bottom:9px; margin-bottom:18px}
+.section-head .n{font-family:var(--mono); font-size:.72rem; color:var(--muted);
+  letter-spacing:.1em}
+
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px}
+.tile{background:var(--surface); border:1px solid var(--line); border-radius:4px;
+  padding:14px 15px}
+.tile .k{font-family:var(--mono); font-size:.7rem; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-size:1.6rem; font-weight:500;
+  font-variant-numeric:tabular-nums; margin-top:3px; letter-spacing:-.02em}
+.tile .s{font-size:.78rem; color:var(--muted); margin-top:1px}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:5px;
+  padding:20px}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+@media(max-width:780px){.grid2{grid-template-columns:1fr}}
+
+label{display:block; font-size:.8rem; font-weight:500; color:var(--muted);
+  margin-bottom:4px; letter-spacing:.01em}
+input,select,textarea{width:100%; font-family:var(--body); font-size:.92rem;
+  padding:8px 10px; border:1px solid var(--line); border-radius:3px;
+  background:var(--surface-2); color:var(--ink)}
+textarea{font-family:var(--mono); font-size:.9rem; letter-spacing:.055em;
+  resize:vertical; min-height:74px; line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);
+  outline-offset:1px; border-color:var(--accent)}
+.field{margin-bottom:13px}
+.row{display:grid; gap:12px}
+.row.c2{grid-template-columns:1fr 1fr}
+.row.c3{grid-template-columns:1.2fr .9fr .9fr}
+@media(max-width:620px){.row.c2,.row.c3{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line); border-radius:3px; padding:10px 12px 4px;
+  margin:0 0 13px; background:var(--surface-2)}
+legend{font-size:.76rem; color:var(--muted); padding:0 5px; font-weight:500}
+.checks{display:flex; flex-wrap:wrap; gap:4px 14px}
+.checks label{display:flex; align-items:center; gap:5px; font-size:.84rem;
+  color:var(--ink); font-weight:400; margin:0 0 6px; cursor:pointer}
+.checks input{width:auto; margin:0}
+
+button.run{width:100%; padding:11px 18px; border:none; border-radius:3px;
+  background:var(--accent); color:#fff; font-family:var(--body);
+  font-size:.95rem; font-weight:600; cursor:pointer; letter-spacing:.01em}
+button.run:hover{filter:brightness(1.09)}
+button.run:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+button.ghost{background:none; border:1px solid var(--line); color:var(--muted);
+  padding:6px 11px; border-radius:3px; font-size:.8rem; cursor:pointer;
+  font-family:var(--body)}
+button.ghost:hover{color:var(--ink); border-color:var(--accent)}
+.examples{display:flex; flex-wrap:wrap; gap:7px; margin-top:9px}
+
+#result{margin-top:0}
+.verdict{display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap}
+.gauge{flex:0 0 auto}
+.vmain{flex:1 1 220px; min-width:200px}
+.prob{font-family:var(--mono); font-size:2.5rem; font-weight:500;
+  font-variant-numeric:tabular-nums; line-height:1; letter-spacing:-.03em}
+.band{display:inline-block; font-family:var(--mono); font-size:.74rem;
+  font-weight:500; letter-spacing:.08em; text-transform:uppercase;
+  padding:3px 8px; border-radius:2px; margin-top:7px}
+.band.low{background:color-mix(in srgb,var(--ok) 16%,transparent); color:var(--ok)}
+.band.mid{background:color-mix(in srgb,var(--warn) 18%,transparent); color:var(--warn)}
+.band.high{background:color-mix(in srgb,var(--crit) 15%,transparent); color:var(--crit)}
+.stripe{height:3px; border-radius:2px; margin:14px 0}
+
+table{width:100%; border-collapse:collapse; font-size:.85rem}
+.tscroll{overflow-x:auto; border:1px solid var(--line); border-radius:4px;
+  background:var(--surface)}
+th,td{padding:7px 11px; text-align:right; white-space:nowrap;
+  border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--mono); font-size:.7rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--muted); font-weight:500;
+  background:var(--surface-2); position:sticky; top:0}
+tbody tr:last-child td{border-bottom:none}
+tbody td{font-family:var(--mono); font-variant-numeric:tabular-nums}
+tbody td:first-child{font-family:var(--body)}
+tr.best td{background:var(--accent-soft)}
+tr.best td:first-child{font-weight:600}
+tr.baseline td{color:var(--muted); font-style:italic}
+
+.note{border-left:3px solid var(--accent); background:var(--surface);
+  padding:12px 16px; margin:14px 0; border-radius:0 3px 3px 0}
+.note.warn{border-left-color:var(--warn)}
+.note.crit{border-left-color:var(--crit)}
+.note h3{margin-bottom:5px}
+.note p{margin:.3rem 0; font-size:.9rem}
+
+ul.tight{margin:.4rem 0; padding-left:1.15rem}
+ul.tight li{margin:.28rem 0; font-size:.9rem}
+dl.kv{display:grid; grid-template-columns:auto 1fr; gap:4px 14px; margin:.5rem 0;
+  font-size:.86rem}
+dl.kv dt{font-family:var(--mono); color:var(--muted); font-size:.8rem}
+dl.kv dd{margin:0}
+
+svg .ax{stroke:var(--line); stroke-width:1}
+svg .gridl{stroke:var(--line); stroke-width:.5; stroke-dasharray:2 3}
+svg text{fill:var(--muted); font-family:var(--mono); font-size:9px}
+svg .lbl{fill:var(--ink)}
+.bar{fill:var(--accent)}
+.bar.dim{fill:var(--muted); opacity:.55}
+
+nav.views{display:flex; gap:2px; margin-top:20px; border-bottom:1px solid var(--line)}
+nav.views a{padding:9px 15px; font-size:.91rem; font-weight:500; text-decoration:none;
+  color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-1px}
+nav.views a:hover{color:var(--ink)}
+nav.views a[aria-current="page"]{color:var(--ink); border-bottom-color:var(--accent)}
+nav.views a:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.view[hidden]{display:none}
+
+.readout{display:grid; grid-template-columns:auto 1fr; gap:3px 12px; margin:0;
+  font-size:.92rem; align-items:baseline}
+.readout dt{color:var(--muted); font-size:.82rem}
+.readout dd{margin:0}
+.plain li{font-size:.93rem; margin:.45rem 0}
+.jump{display:inline-flex; align-items:center; gap:6px; margin-top:4px;
+  font-size:.9rem; font-weight:500}
+
+footer{margin-top:52px; padding-top:20px; border-top:1px solid var(--line);
+  font-size:.8rem; color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">GOG Digital Lab &middot; OligoTox</div>
+  <h1>Oligonucleotide thrombocytopenia risk</h1>
+  <p class="lede">Paste an oligonucleotide sequence and describe how it would be given. The
+    tool estimates how likely that molecule is to show a drop in platelet count, based on
+    704 graded measurements from 158 published oligonucleotides.</p>
+  <nav class="views" aria-label="Views">
+    <a href="#predict" id="nav-predict">Predict</a>
+    <a href="#evidence" id="nav-evidence">How this was validated</a>
+    <a href="../" style="margin-left:auto;border-bottom-color:transparent">The dataset &rarr;</a>
+  </nav>
+</header>
+
+<div class="view" id="view-predict">
+
+<section id="predict" style="margin-top:26px">
+  <div class="grid2">
+    <div class="card">
+      <form id="form" autocomplete="off">
+        <div class="field">
+          <label for="seq">Sequence, 5&prime; &rarr; 3&prime; (DNA or RNA letters)</label>
+          <textarea id="seq" spellcheck="false" placeholder="GCCTCAGTCTGCTTCGCACC"></textarea>
+          <div class="xs muted mono" id="seqinfo">&nbsp;</div>
+          <div class="examples" id="examples"></div>
+        </div>
+
+        <fieldset>
+          <legend>Chemistry</legend>
+          <div class="row c2">
+            <div class="field">
+              <label for="cls">Class</label>
+              <select id="cls"></select>
+            </div>
+            <div class="field">
+              <label for="bb">Backbone</label>
+              <select id="bb"></select>
+            </div>
+          </div>
+          <div class="row c3">
+            <div class="field">
+              <label for="gapmer">Gapmer design</label>
+              <input id="gapmer" class="mono" placeholder="5-10-5">
+            </div>
+            <div class="field">
+              <label for="ps">PS linkages</label>
+              <input id="ps" class="mono" inputmode="numeric" placeholder="19">
+            </div>
+            <div class="field">
+              <label for="conj">Conjugate</label>
+              <select id="conj">
+                <option value="">none</option>
+                <option value="GalNAc">GalNAc</option>
+                <option value="other">other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:6px">
+            <label>Sugar modifications</label>
+            <div class="checks" id="sugars"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>How it would be given</legend>
+          <div class="row c2">
+            <div class="field">
+              <label for="study">Setting</label>
+              <select id="study"></select>
+            </div>
+            <div class="field">
+              <label for="species">Species</label>
+              <select id="species"></select>
+            </div>
+          </div>
+          <div class="row c3">
+            <div class="field">
+              <label for="route">Route</label>
+              <select id="route"></select>
+            </div>
+            <div class="field">
+              <label for="dose">Dose</label>
+              <input id="dose" class="mono" placeholder="20">
+            </div>
+            <div class="field">
+              <label for="doseunit">Unit</label>
+              <select id="doseunit">
+                <option value="">not stated</option>
+                <option value="mg/kg">mg/kg</option>
+                <option value="mg">mg (flat)</option>
+                <option value="uM">&micro;M</option>
+                <option value="nM">nM</option>
+                <option value="mg/m2">mg/m&sup2;</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:6px">
+            <label for="dur">Exposure duration</label>
+            <input id="dur" class="mono" placeholder="13 weeks">
+          </div>
+        </fieldset>
+
+        <button type="submit" class="run" id="runbtn">Score this molecule</button>
+      </form>
+    </div>
+
+    <div>
+      <div class="card" id="result">
+        <p class="muted small" style="margin:0">Paste a sequence to begin. The score updates as
+          you change anything &mdash; there is no need to press the button. Nothing you type
+          leaves your browser.</p>
+      </div>
+      <div id="contrib"></div>
+    </div>
+  </div>
+</section>
+
+<section id="plain">
+  <div class="section-head"><h2>How much to trust the score</h2></div>
+  <div class="grid2">
+    <div class="card"><div id="plain-good"></div></div>
+    <div class="card"><div id="plain-bad"></div></div>
+  </div>
+  <p class="small" style="margin-top:16px">
+    <a class="jump" href="#evidence">See how this was validated &rarr;</a>
+    <span class="muted">&nbsp; the fourteen-model comparison, the validation protocol, and
+    the leakage a reviewer should look for.</span>
+  </p>
+</section>
+
+</div><!-- /view-predict -->
+
+<div class="view" id="view-evidence" hidden>
+
+<section id="dataset-claim" style="margin-top:26px">
+  <div class="section-head"><h2>What this demonstrates about the dataset</h2></div>
+  <div id="claimbox"></div>
+</section>
+
+<section id="evidence-top">
+  <div class="section-head"><h2>The model behind the score</h2></div>
+  <div class="provenance" id="prov"></div>
+  <div style="margin:14px 0 20px"><span class="badge" id="selftest"><span class="dot"></span>checking model integrity&hellip;</span></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="note" id="headline-note"></div>
+</section>
+
+<section id="comparison">
+  <div class="section-head"><h2>Model comparison</h2><span class="n">01</span></div>
+  <p class="small muted" style="max-width:68ch">Every model was tuned and scored under the
+    same nested, sequence-grouped cross-validation. The figure quoted is the mean over
+    held-out folds, with the spread across folds beside it &mdash; not a single lucky split.</p>
+  <div id="cmptables"></div>
+</section>
+
+<section id="validation">
+  <div class="section-head"><h2>How we know the number is real</h2><span class="n">02</span></div>
+  <div id="valblocks"></div>
+</section>
+
+<section id="limits">
+  <div class="section-head"><h2>What this model cannot do</h2><span class="n">03</span></div>
+  <div class="card" id="limitbox"></div>
+</section>
+
+<p class="small" style="margin-top:26px">
+  <a class="jump" href="#predict">&larr; Back to the predictor</a>
+</p>
+
+</div><!-- /view-evidence -->
+
+<footer>
+  <p>Built from the <span class="mono">GOGLab/oligotox-dataset</span> curated corpus.
+  Research tool for hypothesis generation and screening triage. Not a medical device,
+  not a regulatory submission, and not a substitute for a platelet-count study.</p>
+</footer>
+
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

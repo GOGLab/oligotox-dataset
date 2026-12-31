@@ -1,0 +1,45 @@
+{
+  "endpoint": "thrombocytopenia",
+  "target": "grade_ge1",
+  "model": "Extra Trees",
+  "n_rows": 704,
+  "n_groups": 123,
+  "n_oligos": 158,
+  "oof_roc_auc": 0.7336291622427267,
+  "roc_auc_per_repeat_mean": 0.7876059459109731,
+  "roc_auc_per_repeat_sd": 0.016172270134463786,
+  "roc_auc_5repeat_ensemble_not_reported": 0.8065476190476191,
+  "youden_threshold": 0.525,
+  "at_youden": {
+    "roc_auc": 0.7883949598861284,
+    "pr_auc": 0.788140884900806,
+    "balanced_acc": 0.7375517598343685,
+    "mcc": 0.5029047175119716,
+    "f1": 0.6845593108018555,
+    "brier": 0.20011836122874227,
+    "sensitivity": 0.5614130434782608,
+    "specificity": 0.9136904761904762,
+    "threshold": 0.525,
+    "youden": 0.475103519668737
+  },
+  "audit": {
+    "endpoint": "thrombocytopenia",
+    "measurements_total": 1959,
+    "oligos_total": 259,
+    "rows_with_usable_sequence": 1418,
+    "rows_in_scope": 704,
+    "scope_rule": "readout_category == platelet_count AND usable sequence",
+    "n_features": 93,
+    "n_groups": 123,
+    "n_oligos": 158,
+    "class_balance_grade_ge1": {
+      "pos": 368,
+      "neg": 336
+    },
+    "class_balance_grade_ge2": {
+      "pos": 181,
+      "neg": 523
+    },
+    "groups_with_positive_ge1": 61
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "endpoint": "hydrocephalus",
+  "measurements_total": 1342,
+  "oligos_total": 53,
+  "rows_with_usable_sequence": 701,
+  "oligos_with_usable_sequence": 22,
+  "rows_in_scope": 681,
+  "scope_rule": "gradeable hydroceph_grade AND usable sequence",
+  "n_features": 96,
+  "n_groups": 19,
+  "n_oligos": 21,
+  "class_balance_grade_ge1": {
+    "pos": 135,
+    "neg": 546
+  },
+  "groups_with_positive_ge1": 9
+}
