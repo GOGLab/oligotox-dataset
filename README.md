@@ -122,18 +122,14 @@ asserts no fair-use conclusion and clears no row for release.
 ## How to cite
 
 > GOG Digital Lab (2026). *OligoTox: a source-traceable dataset of oligonucleotide-induced toxicity
-> observations* (version 1.0.0) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.25069915>
+> observations* (version 1.1.0) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.25069913>
 
 Citation metadata ships in [`CITATION.cff`](CITATION.cff), which GitHub reads, and the archival deposit's
-metadata in [`.zenodo.json`](.zenodo.json). Both carry the DOI, which was reserved before these files were
-packaged so that the deposit points at itself.
+metadata in [`.zenodo.json`](.zenodo.json).
 
-The DOI above is the **version** DOI and cites version 1.0.0 exactly, which is what you want for
-reproducing a figure. To cite the dataset in general, use the **concept** DOI
-<https://doi.org/10.5281/zenodo.25069913>, which always resolves to the most recent version.
-
-*The record and its metadata are public. The files it holds are embargoed until 31 December 2026 and are
-released automatically on that date, together with this repository.*
+The DOI above is the **concept** DOI: it always resolves to the most recent version, so it is the one to
+cite for the dataset in general. Each released version also carries its own **version** DOI, shown on that
+version's page on Zenodo, and that is the one to cite when reproducing a specific figure.
 
 ## Origin
 
