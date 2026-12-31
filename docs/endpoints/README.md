@@ -11,14 +11,15 @@ them.
 
 | endpoint | narrative | methodology | PADP | observations released |
 |---|---|---|---|---:|
-| [thrombocytopenia](thrombocytopenia/) | [10 pp](thrombocytopenia/narrative.pdf) | [5 pp](thrombocytopenia/methodology.pdf) | [4 pp](thrombocytopenia/padp.pdf) · [md](thrombocytopenia/padp.md) | 1,959 |
+| [thrombocytopenia](thrombocytopenia/) | [10 pp](thrombocytopenia/narrative.pdf) | [5 pp](thrombocytopenia/methodology.pdf) | [md](thrombocytopenia/padp.md) | 1,959 |
 | [coagulopathy](coagulopathy/) | [6 pp](coagulopathy/narrative.pdf) | [5 pp](coagulopathy/methodology.pdf) · [md](coagulopathy/methodology.md) | [3 pp](coagulopathy/padp.pdf) · [md](coagulopathy/padp.md) | 2,685 |
-| [kidney](kidney/) | [7 pp](kidney/narrative.pdf) · [md](kidney/narrative.md) | [4 pp](kidney/methodology.pdf) · [md](kidney/methodology.md) | [3 pp](kidney/padp.pdf) · [md](kidney/padp.md) | 246 |
+| [kidney](kidney/) | [7 pp](kidney/narrative.pdf) · [md](kidney/narrative.md) | [4 pp](kidney/methodology.pdf) · [md](kidney/methodology.md) | [md](kidney/padp.md) | 246 |
 | [hydrocephalus](hydrocephalus/) | [6 pp](hydrocephalus/narrative.pdf) | [3 pp](hydrocephalus/methodology.pdf) | [2 pp](hydrocephalus/padp.pdf) | 1,342 |
 | [hepatic](hepatic/) | [8 pp](hepatic/narrative.pdf) · [md](hepatic/narrative.md) | [5 pp](hepatic/methodology.pdf) · [md](hepatic/methodology.md) | [5 pp](hepatic/padp.pdf) · [md](hepatic/padp.md) | 253 |
 
 The PDF is the document as the endpoint printed it. Where Markdown is given as well it is the same text,
-easier to read and search in a browser. Six are PDF only: four were never written in Markdown, and for the
+easier to read and search in a browser. Two plans — kidney's and thrombocytopenia's — are Markdown only:
+their PDFs were withdrawn, for the reason below. Six are PDF only: four were never written in Markdown, and for the
 thrombocytopenia and hydrocephalus methodologies the Markdown that exists is a different, longer document
 rather than the printed text — see *What is not here* below.
 
@@ -56,6 +57,15 @@ thrombocytopenia's — named `naviero1/Oligos` as the primary distribution, a pr
 repository under an individual's account that was never the release. Both now name
 `GOGLab/oligotox-dataset`, which is where the data actually is. That is the only change to
 their text.
+
+Their printed PDFs could not be corrected without regenerating them from sources not to hand, so
+those two files were withdrawn rather than left pointing at a repository nobody can open. The plans
+themselves still ship, as Markdown.
+
+**Four PDFs here still carry the old address** and are left as printed, because each is the only
+copy of its document: hydrocephalus's narrative and plan, and thrombocytopenia's narrative and
+methodology. Where they name `naviero1/Oligos`, read `GOGLab/oligotox-dataset`. They will be
+reissued.
 
 ## What is not here, and why
 
