@@ -139,7 +139,7 @@ function runSelfTest() {
 function renderProvenance() {
   const p = BUNDLE.provenance;
   $('prov').innerHTML = [
-    `dataset ${p.dataset_repo}@${p.dataset_commit}`,
+    `dataset ${p.dataset_repo}@${p.dataset_data_commit || p.dataset_commit}`,
     ...(p.data_fingerprint ? [`data sha256:${p.data_fingerprint}`] : []),
     `${p.n_rows} graded rows`,
     `${p.n_oligos} oligonucleotides`,

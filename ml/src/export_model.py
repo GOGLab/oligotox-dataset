@@ -241,9 +241,13 @@ def main(endpoint, model_name, target="grade_ge1", threshold=None):
         ts = pd.read_csv(OUT / f"thresholds_{tag}.csv")
         threshold = float(ts.loc[ts["youden"].idxmax(), "threshold"])
 
+    # The commit that last touched data/, not the repo HEAD. HEAD moves for every
+    # unrelated commit, which made each rebuild produce a spurious diff and meant
+    # the committed bundle always named the commit before its own.
     try:
-        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=DATA.parent,
-                                capture_output=True, text=True).stdout.strip()
+        commit = subprocess.run(["git", "log", "-1", "--format=%h", "--", "data"],
+                                cwd=DATA.parent, capture_output=True,
+                                text=True).stdout.strip() or "unknown"
     except Exception:
         commit = "unknown"
 
@@ -283,7 +287,7 @@ def main(endpoint, model_name, target="grade_ge1", threshold=None):
         "domain": domain_stats(X, meta, data["blocks"]),
         "provenance": {
             "dataset_repo": "GOGLab/oligotox-dataset",
-            "dataset_commit": commit,
+            "dataset_data_commit": commit,
             "data_fingerprint": data_fingerprint,
             "n_rows": int(len(y)),
             "n_groups": int(pd.unique(groups).size),
